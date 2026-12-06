@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,19 +20,21 @@ export const ArgocdAnonymousExposure$inboundSchema: z.ZodType<
   ArgocdAnonymousExposure,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_count: z.number().int().optional(),
-  applications_anonymously_readable: z.boolean().optional(),
-  cluster_count: z.number().int().optional(),
-  clusters_anonymously_readable: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_count": "applicationCount",
-    "applications_anonymously_readable": "applicationsAnonymouslyReadable",
-    "cluster_count": "clusterCount",
-    "clusters_anonymously_readable": "clustersAnonymouslyReadable",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_count: z.number().int().optional(),
+    applications_anonymously_readable: z.boolean().optional(),
+    cluster_count: z.number().int().optional(),
+    clusters_anonymously_readable: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_count": "applicationCount",
+      "applications_anonymously_readable": "applicationsAnonymouslyReadable",
+      "cluster_count": "clusterCount",
+      "clusters_anonymously_readable": "clustersAnonymouslyReadable",
+    });
+  })
+);
 
 export function argocdAnonymousExposureFromJSON(
   jsonString: string,

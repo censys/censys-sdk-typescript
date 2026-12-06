@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { SapientError, SapientError$inboundSchema } from "./sapienterror.js";
@@ -22,16 +22,18 @@ export type Sapient = {
 
 /** @internal */
 export const Sapient$inboundSchema: z.ZodType<Sapient, z.ZodTypeDef, unknown> =
-  z.object({
-    error: SapientError$inboundSchema.optional(),
-    payload: z.string().optional(),
-    registration_ack: SapientRegistrationAck$inboundSchema.optional(),
-    unknown: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "registration_ack": "registrationAck",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: SapientError$inboundSchema.optional(),
+      payload: z.string().optional(),
+      registration_ack: SapientRegistrationAck$inboundSchema.optional(),
+      unknown: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "registration_ack": "registrationAck",
+      });
+    })
+  );
 
 export function sapientFromJSON(
   jsonString: string,

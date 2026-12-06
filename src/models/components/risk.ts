@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -58,41 +58,43 @@ export const RiskSource$inboundSchema: z.ZodType<
   RiskSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RiskSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RiskSource));
 
 /** @internal */
 export const Severity$inboundSchema: z.ZodType<
   Severity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Severity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Severity));
 
 /** @internal */
 export const RiskSource1$inboundSchema: z.ZodType<
   RiskSource1,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RiskSource1);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RiskSource1));
 
 /** @internal */
-export const Risk$inboundSchema: z.ZodType<Risk, z.ZodTypeDef, unknown> = z
-  .object({
-    confidence: z.number().optional(),
-    cvss: Cvss$inboundSchema.optional(),
-    evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
-    id: z.string().optional(),
-    metrics: Metrics$inboundSchema.optional(),
-    name: z.string().optional(),
-    risk_source: RiskSource$inboundSchema.optional(),
-    severity: Severity$inboundSchema.optional(),
-    source: RiskSource1$inboundSchema.optional(),
-    type: z.nullable(z.array(z.string())).optional(),
-    year: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "risk_source": "riskSource",
-    });
-  });
+export const Risk$inboundSchema: z.ZodType<Risk, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      confidence: z.number().optional(),
+      cvss: Cvss$inboundSchema.optional(),
+      evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
+      id: z.string().optional(),
+      metrics: Metrics$inboundSchema.optional(),
+      name: z.string().optional(),
+      risk_source: RiskSource$inboundSchema.optional(),
+      severity: Severity$inboundSchema.optional(),
+      source: RiskSource1$inboundSchema.optional(),
+      type: z.nullable(z.array(z.string())).optional(),
+      year: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "risk_source": "riskSource",
+      });
+    })
+  );
 
 export function riskFromJSON(
   jsonString: string,

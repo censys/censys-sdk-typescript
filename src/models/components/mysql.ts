@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -56,34 +56,36 @@ export type Mysql = {
 };
 
 /** @internal */
-export const Mysql$inboundSchema: z.ZodType<Mysql, z.ZodTypeDef, unknown> = z
-  .object({
-    auth_plugin_data: z.string().optional(),
-    auth_plugin_name: z.string().optional(),
-    capability_flags: z.record(z.boolean()).optional(),
-    character_set: z.number().int().optional(),
-    connection_id: z.number().int().optional(),
-    error_code: z.number().int().optional(),
-    error_id: z.string().optional(),
-    error_message: z.string().optional(),
-    protocol_version: z.number().int().optional(),
-    server_version: z.string().optional(),
-    status_flags: z.record(z.boolean()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "auth_plugin_data": "authPluginData",
-      "auth_plugin_name": "authPluginName",
-      "capability_flags": "capabilityFlags",
-      "character_set": "characterSet",
-      "connection_id": "connectionId",
-      "error_code": "errorCode",
-      "error_id": "errorId",
-      "error_message": "errorMessage",
-      "protocol_version": "protocolVersion",
-      "server_version": "serverVersion",
-      "status_flags": "statusFlags",
-    });
-  });
+export const Mysql$inboundSchema: z.ZodType<Mysql, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth_plugin_data: z.string().optional(),
+      auth_plugin_name: z.string().optional(),
+      capability_flags: z.record(z.boolean()).optional(),
+      character_set: z.number().int().optional(),
+      connection_id: z.number().int().optional(),
+      error_code: z.number().int().optional(),
+      error_id: z.string().optional(),
+      error_message: z.string().optional(),
+      protocol_version: z.number().int().optional(),
+      server_version: z.string().optional(),
+      status_flags: z.record(z.boolean()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "auth_plugin_data": "authPluginData",
+        "auth_plugin_name": "authPluginName",
+        "capability_flags": "capabilityFlags",
+        "character_set": "characterSet",
+        "connection_id": "connectionId",
+        "error_code": "errorCode",
+        "error_id": "errorId",
+        "error_message": "errorMessage",
+        "protocol_version": "protocolVersion",
+        "server_version": "serverVersion",
+        "status_flags": "statusFlags",
+      });
+    })
+  );
 
 export function mysqlFromJSON(
   jsonString: string,

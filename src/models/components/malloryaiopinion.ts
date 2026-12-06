@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -32,29 +32,31 @@ export const MalloryAIOpinion$inboundSchema: z.ZodType<
   MalloryAIOpinion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attributes: MalloryAIOpinionAttributes$inboundSchema.optional(),
-  confidence: z.string().optional(),
-  created_at: z.string().optional(),
-  description: z.string().optional(),
-  published_at: z.string().optional(),
-  reference_source_slug: z.string().optional(),
-  reference_url: z.string().optional(),
-  reference_uuid: z.string().optional(),
-  source: z.string().optional(),
-  updated_at: z.string().optional(),
-  uuid: z.string().optional(),
-  verdict: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "published_at": "publishedAt",
-    "reference_source_slug": "referenceSourceSlug",
-    "reference_url": "referenceUrl",
-    "reference_uuid": "referenceUuid",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attributes: MalloryAIOpinionAttributes$inboundSchema.optional(),
+    confidence: z.string().optional(),
+    created_at: z.string().optional(),
+    description: z.string().optional(),
+    published_at: z.string().optional(),
+    reference_source_slug: z.string().optional(),
+    reference_url: z.string().optional(),
+    reference_uuid: z.string().optional(),
+    source: z.string().optional(),
+    updated_at: z.string().optional(),
+    uuid: z.string().optional(),
+    verdict: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "published_at": "publishedAt",
+      "reference_source_slug": "referenceSourceSlug",
+      "reference_url": "referenceUrl",
+      "reference_uuid": "referenceUuid",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function malloryAIOpinionFromJSON(
   jsonString: string,

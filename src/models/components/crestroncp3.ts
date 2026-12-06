@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const CrestronCp3$inboundSchema: z.ZodType<
   CrestronCp3,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version_string: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "version_string": "versionString",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version_string: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "version_string": "versionString",
+    });
+  })
+);
 
 export function crestronCp3FromJSON(
   jsonString: string,

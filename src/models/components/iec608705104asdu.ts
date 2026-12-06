@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const Iec608705104Asdu$inboundSchema: z.ZodType<
   Iec608705104Asdu,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  common_address: z.number().int().optional(),
-  cot_name: z.string().optional(),
-  type_id_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "common_address": "commonAddress",
-    "cot_name": "cotName",
-    "type_id_name": "typeIdName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    common_address: z.number().int().optional(),
+    cot_name: z.string().optional(),
+    type_id_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "common_address": "commonAddress",
+      "cot_name": "cotName",
+      "type_id_name": "typeIdName",
+    });
+  })
+);
 
 export function iec608705104AsduFromJSON(
   jsonString: string,

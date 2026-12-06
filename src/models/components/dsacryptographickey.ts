@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,12 +19,14 @@ export const DSACryptographicKey$inboundSchema: z.ZodType<
   DSACryptographicKey,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  g: z.string().optional(),
-  p: z.string().optional(),
-  q: z.string().optional(),
-  y: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    g: z.string().optional(),
+    p: z.string().optional(),
+    q: z.string().optional(),
+    y: z.string().optional(),
+  })
+);
 
 export function dsaCryptographicKeyFromJSON(
   jsonString: string,

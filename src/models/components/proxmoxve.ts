@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,14 +22,16 @@ export const ProxmoxVe$inboundSchema: z.ZodType<
   ProxmoxVe,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  api_daemon_version: z.string().optional(),
-  realms: z.nullable(z.array(ProxmoxVeRealm$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "api_daemon_version": "apiDaemonVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    api_daemon_version: z.string().optional(),
+    realms: z.nullable(z.array(ProxmoxVeRealm$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "api_daemon_version": "apiDaemonVersion",
+    });
+  })
+);
 
 export function proxmoxVeFromJSON(
   jsonString: string,

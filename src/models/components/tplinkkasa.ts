@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,36 +31,38 @@ export const TplinkKasa$inboundSchema: z.ZodType<
   TplinkKasa,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active_mode: z.string().optional(),
-  brightness: z.number().int().optional(),
-  dev_name: z.string().optional(),
-  err_code: z.number().int().optional(),
-  feature: z.string().optional(),
-  hw_ver: z.string().optional(),
-  icon_hash: z.string().optional(),
-  led_off: z.number().int().optional(),
-  mic_type: z.string().optional(),
-  model: z.string().optional(),
-  on_time: z.number().int().optional(),
-  relay_state: z.number().int().optional(),
-  rssi: z.number().int().optional(),
-  sw_ver: z.string().optional(),
-  updating: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "active_mode": "activeMode",
-    "dev_name": "devName",
-    "err_code": "errCode",
-    "hw_ver": "hwVer",
-    "icon_hash": "iconHash",
-    "led_off": "ledOff",
-    "mic_type": "micType",
-    "on_time": "onTime",
-    "relay_state": "relayState",
-    "sw_ver": "swVer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active_mode: z.string().optional(),
+    brightness: z.number().int().optional(),
+    dev_name: z.string().optional(),
+    err_code: z.number().int().optional(),
+    feature: z.string().optional(),
+    hw_ver: z.string().optional(),
+    icon_hash: z.string().optional(),
+    led_off: z.number().int().optional(),
+    mic_type: z.string().optional(),
+    model: z.string().optional(),
+    on_time: z.number().int().optional(),
+    relay_state: z.number().int().optional(),
+    rssi: z.number().int().optional(),
+    sw_ver: z.string().optional(),
+    updating: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "active_mode": "activeMode",
+      "dev_name": "devName",
+      "err_code": "errCode",
+      "hw_ver": "hwVer",
+      "icon_hash": "iconHash",
+      "led_off": "ledOff",
+      "mic_type": "micType",
+      "on_time": "onTime",
+      "relay_state": "relayState",
+      "sw_ver": "swVer",
+    });
+  })
+);
 
 export function tplinkKasaFromJSON(
   jsonString: string,

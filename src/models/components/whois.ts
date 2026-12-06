@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Network, Network$inboundSchema } from "./network.js";
@@ -15,11 +15,13 @@ export type Whois = {
 };
 
 /** @internal */
-export const Whois$inboundSchema: z.ZodType<Whois, z.ZodTypeDef, unknown> = z
-  .object({
-    network: Network$inboundSchema.optional(),
-    organization: Organization$inboundSchema.optional(),
-  });
+export const Whois$inboundSchema: z.ZodType<Whois, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      network: Network$inboundSchema.optional(),
+      organization: Organization$inboundSchema.optional(),
+    })
+  );
 
 export function whoisFromJSON(
   jsonString: string,

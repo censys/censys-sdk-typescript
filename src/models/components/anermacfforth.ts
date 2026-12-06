@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,18 +21,20 @@ export const AnermaCfForth$inboundSchema: z.ZodType<
   AnermaCfForth,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ip: z.string().optional(),
-  product: z.string().optional(),
-  serial_number: z.string().optional(),
-  unit_name: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "serial_number": "serialNumber",
-    "unit_name": "unitName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ip: z.string().optional(),
+    product: z.string().optional(),
+    serial_number: z.string().optional(),
+    unit_name: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "serial_number": "serialNumber",
+      "unit_name": "unitName",
+    });
+  })
+);
 
 export function anermaCfForthFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type CreateTagAssignmentInputBody = {
   /**
@@ -22,13 +23,15 @@ export const CreateTagAssignmentInputBody$outboundSchema: z.ZodType<
   CreateTagAssignmentInputBody$Outbound,
   z.ZodTypeDef,
   CreateTagAssignmentInputBody
-> = z.object({
-  assetId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    assetId: "asset_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assetId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      assetId: "asset_id",
+    });
+  })
+);
 
 export function createTagAssignmentInputBodyToJSON(
   createTagAssignmentInputBody: CreateTagAssignmentInputBody,

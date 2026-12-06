@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { EipIdentity, EipIdentity$inboundSchema } from "./eipidentity.js";
@@ -17,12 +17,14 @@ export type Eip = {
 };
 
 /** @internal */
-export const Eip$inboundSchema: z.ZodType<Eip, z.ZodTypeDef, unknown> = z
-  .object({
-    identity: EipIdentity$inboundSchema.optional(),
-    interfaces: z.nullable(z.array(EipInterface$inboundSchema)).optional(),
-    services: z.nullable(z.array(EipService$inboundSchema)).optional(),
-  });
+export const Eip$inboundSchema: z.ZodType<Eip, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      identity: EipIdentity$inboundSchema.optional(),
+      interfaces: z.nullable(z.array(EipInterface$inboundSchema)).optional(),
+      services: z.nullable(z.array(EipService$inboundSchema)).optional(),
+    })
+  );
 
 export function eipFromJSON(
   jsonString: string,

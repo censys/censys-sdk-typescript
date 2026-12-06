@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,15 +18,17 @@ export const SearchCapabilities$inboundSchema: z.ZodType<
   SearchCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  general_start_events: z.boolean().optional(),
-  metadata_search: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "general_start_events": "generalStartEvents",
-    "metadata_search": "metadataSearch",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    general_start_events: z.boolean().optional(),
+    metadata_search: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "general_start_events": "generalStartEvents",
+      "metadata_search": "metadataSearch",
+    });
+  })
+);
 
 export function searchCapabilitiesFromJSON(
   jsonString: string,

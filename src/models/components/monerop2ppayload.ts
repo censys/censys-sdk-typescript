@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -20,9 +20,11 @@ export const MoneroP2PPayload$inboundSchema: z.ZodType<
   MoneroP2PPayload,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  entries: z.nullable(z.array(MoneroP2PEntry$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    entries: z.nullable(z.array(MoneroP2PEntry$inboundSchema)).optional(),
+  })
+);
 
 export function moneroP2PPayloadFromJSON(
   jsonString: string,

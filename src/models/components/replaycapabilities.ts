@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const ReplayCapabilities$inboundSchema: z.ZodType<
   ReplayCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  reverse_playback: z.boolean().optional(),
-  rtp_rtsp_tcp: z.boolean().optional(),
-  session_timeout_range: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "reverse_playback": "reversePlayback",
-    "rtp_rtsp_tcp": "rtpRtspTcp",
-    "session_timeout_range": "sessionTimeoutRange",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    reverse_playback: z.boolean().optional(),
+    rtp_rtsp_tcp: z.boolean().optional(),
+    session_timeout_range: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "reverse_playback": "reversePlayback",
+      "rtp_rtsp_tcp": "rtpRtspTcp",
+      "session_timeout_range": "sessionTimeoutRange",
+    });
+  })
+);
 
 export function replayCapabilitiesFromJSON(
   jsonString: string,

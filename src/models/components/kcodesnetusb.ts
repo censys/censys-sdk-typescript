@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,17 +20,19 @@ export const KcodesNetusb$inboundSchema: z.ZodType<
   KcodesNetusb,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  capabilities: z.nullable(z.array(z.string())).optional(),
-  device_id: z.string().optional(),
-  session_id: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_id": "deviceId",
-    "session_id": "sessionId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    capabilities: z.nullable(z.array(z.string())).optional(),
+    device_id: z.string().optional(),
+    session_id: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_id": "deviceId",
+      "session_id": "sessionId",
+    });
+  })
+);
 
 export function kcodesNetusbFromJSON(
   jsonString: string,

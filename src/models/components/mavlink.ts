@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { MavlinkFrame, MavlinkFrame$inboundSchema } from "./mavlinkframe.js";
@@ -16,14 +16,16 @@ export type Mavlink = {
 
 /** @internal */
 export const Mavlink$inboundSchema: z.ZodType<Mavlink, z.ZodTypeDef, unknown> =
-  z.object({
-    frames: z.nullable(z.array(MavlinkFrame$inboundSchema)).optional(),
-    saw_pong: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "saw_pong": "sawPong",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      frames: z.nullable(z.array(MavlinkFrame$inboundSchema)).optional(),
+      saw_pong: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "saw_pong": "sawPong",
+      });
+    })
+  );
 
 export function mavlinkFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,22 +21,24 @@ export const EventsCapabilities$inboundSchema: z.ZodType<
   EventsCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  max_notification_producers: z.number().int().optional(),
-  max_pull_points: z.number().int().optional(),
-  ws_pausable_subscription_manager_interface_support: z.boolean().optional(),
-  ws_pull_point_support: z.boolean().optional(),
-  ws_subscription_policy_support: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "max_notification_producers": "maxNotificationProducers",
-    "max_pull_points": "maxPullPoints",
-    "ws_pausable_subscription_manager_interface_support":
-      "wsPausableSubscriptionManagerInterfaceSupport",
-    "ws_pull_point_support": "wsPullPointSupport",
-    "ws_subscription_policy_support": "wsSubscriptionPolicySupport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    max_notification_producers: z.number().int().optional(),
+    max_pull_points: z.number().int().optional(),
+    ws_pausable_subscription_manager_interface_support: z.boolean().optional(),
+    ws_pull_point_support: z.boolean().optional(),
+    ws_subscription_policy_support: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "max_notification_producers": "maxNotificationProducers",
+      "max_pull_points": "maxPullPoints",
+      "ws_pausable_subscription_manager_interface_support":
+        "wsPausableSubscriptionManagerInterfaceSupport",
+      "ws_pull_point_support": "wsPullPointSupport",
+      "ws_subscription_policy_support": "wsSubscriptionPolicySupport",
+    });
+  })
+);
 
 export function eventsCapabilitiesFromJSON(
   jsonString: string,

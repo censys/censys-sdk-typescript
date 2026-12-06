@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,20 +23,22 @@ export const ElasticSearchResultsNodeInfoClusterCombinedInfoFilesystem$inboundSc
     ElasticSearchResultsNodeInfoClusterCombinedInfoFilesystem,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    available: z.string().optional(),
-    available_in_bytes: z.number().int().optional(),
-    free: z.string().optional(),
-    free_in_bytes: z.number().int().optional(),
-    total: z.string().optional(),
-    total_in_bytes: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "available_in_bytes": "availableInBytes",
-      "free_in_bytes": "freeInBytes",
-      "total_in_bytes": "totalInBytes",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      available: z.string().optional(),
+      available_in_bytes: z.number().int().optional(),
+      free: z.string().optional(),
+      free_in_bytes: z.number().int().optional(),
+      total: z.string().optional(),
+      total_in_bytes: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "available_in_bytes": "availableInBytes",
+        "free_in_bytes": "freeInBytes",
+        "total_in_bytes": "totalInBytes",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoClusterCombinedInfoFilesystemFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -56,22 +56,24 @@ export const NetworkLogResourceInfo$inboundSchema: z.ZodType<
   NetworkLogResourceInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  host: z.string().optional(),
-  md5: z.string().optional(),
-  mime_type: z.string().optional(),
-  path: z.string().optional(),
-  port: z.string().optional(),
-  scheme: z.string().optional(),
-  sha1: z.string().optional(),
-  sha256: z.string().optional(),
-  size: z.number().int().optional(),
-  url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "mime_type": "mimeType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host: z.string().optional(),
+    md5: z.string().optional(),
+    mime_type: z.string().optional(),
+    path: z.string().optional(),
+    port: z.string().optional(),
+    scheme: z.string().optional(),
+    sha1: z.string().optional(),
+    sha256: z.string().optional(),
+    size: z.number().int().optional(),
+    url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "mime_type": "mimeType",
+    });
+  })
+);
 
 export function networkLogResourceInfoFromJSON(
   jsonString: string,

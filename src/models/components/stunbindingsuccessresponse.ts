@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,16 +23,18 @@ export const StunBindingSuccessResponse$inboundSchema: z.ZodType<
   StunBindingSuccessResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  has_fingerprint: z.boolean().optional(),
-  other_address: StunMappedAddress$inboundSchema.optional(),
-  software: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "has_fingerprint": "hasFingerprint",
-    "other_address": "otherAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    has_fingerprint: z.boolean().optional(),
+    other_address: StunMappedAddress$inboundSchema.optional(),
+    software: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "has_fingerprint": "hasFingerprint",
+      "other_address": "otherAddress",
+    });
+  })
+);
 
 export function stunBindingSuccessResponseFromJSON(
   jsonString: string,

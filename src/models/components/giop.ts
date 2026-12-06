@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { GiopIor, GiopIor$inboundSchema } from "./giopior.js";
@@ -19,22 +19,24 @@ export type Giop = {
 };
 
 /** @internal */
-export const Giop$inboundSchema: z.ZodType<Giop, z.ZodTypeDef, unknown> = z
-  .object({
-    byte_order: z.string().optional(),
-    implementation_hints: z.nullable(z.array(z.string())).optional(),
-    ior: GiopIor$inboundSchema.optional(),
-    locate_status: z.string().optional(),
-    message_type: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "byte_order": "byteOrder",
-      "implementation_hints": "implementationHints",
-      "locate_status": "locateStatus",
-      "message_type": "messageType",
-    });
-  });
+export const Giop$inboundSchema: z.ZodType<Giop, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      byte_order: z.string().optional(),
+      implementation_hints: z.nullable(z.array(z.string())).optional(),
+      ior: GiopIor$inboundSchema.optional(),
+      locate_status: z.string().optional(),
+      message_type: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "byte_order": "byteOrder",
+        "implementation_hints": "implementationHints",
+        "locate_status": "locateStatus",
+        "message_type": "messageType",
+      });
+    })
+  );
 
 export function giopFromJSON(
   jsonString: string,

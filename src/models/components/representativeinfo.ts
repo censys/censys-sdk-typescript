@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -32,25 +32,29 @@ export const RepresentativeInfoReason$inboundSchema: z.ZodType<
   RepresentativeInfoReason,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RepresentativeInfoReason);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(RepresentativeInfoReason)
+);
 
 /** @internal */
 export const RepresentativeInfo$inboundSchema: z.ZodType<
   RepresentativeInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  excluded_ports: z.nullable(z.array(z.number().int())).optional(),
-  reason: RepresentativeInfoReason$inboundSchema.optional(),
-  represented_ports: z.nullable(z.array(z.number().int())).optional(),
-  sampled_port: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "excluded_ports": "excludedPorts",
-    "represented_ports": "representedPorts",
-    "sampled_port": "sampledPort",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    excluded_ports: z.nullable(z.array(z.number().int())).optional(),
+    reason: RepresentativeInfoReason$inboundSchema.optional(),
+    represented_ports: z.nullable(z.array(z.number().int())).optional(),
+    sampled_port: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "excluded_ports": "excludedPorts",
+      "represented_ports": "representedPorts",
+      "sampled_port": "sampledPort",
+    });
+  })
+);
 
 export function representativeInfoFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -36,17 +36,19 @@ export const DnsIpResolutionRangeResponse$inboundSchema: z.ZodType<
   DnsIpResolutionRangeResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ip: z.string(),
-  next_page_token: z.string(),
-  records: z.nullable(z.array(DnsIpResolutionRangeRecord$inboundSchema)),
-  total_records: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-    "total_records": "totalRecords",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ip: z.string(),
+    next_page_token: z.string(),
+    records: z.nullable(z.array(DnsIpResolutionRangeRecord$inboundSchema)),
+    total_records: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+      "total_records": "totalRecords",
+    });
+  })
+);
 
 export function dnsIpResolutionRangeResponseFromJSON(
   jsonString: string,

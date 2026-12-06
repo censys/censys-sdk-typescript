@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -58,29 +58,31 @@ export const TagPrivacy$inboundSchema: z.ZodType<
   TagPrivacy,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TagPrivacy);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TagPrivacy));
 
 /** @internal */
-export const Tag$inboundSchema: z.ZodType<Tag, z.ZodTypeDef, unknown> = z
-  .object({
-    created_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-    created_by: z.string(),
-    description: z.string().optional(),
-    id: z.string(),
-    name: z.string(),
-    privacy: TagPrivacy$inboundSchema,
-    updated_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "created_at": "createdAt",
-      "created_by": "createdBy",
-      "updated_at": "updatedAt",
-    });
-  });
+export const Tag$inboundSchema: z.ZodType<Tag, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      created_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+      created_by: z.string(),
+      description: z.string().optional(),
+      id: z.string(),
+      name: z.string(),
+      privacy: TagPrivacy$inboundSchema,
+      updated_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "created_at": "createdAt",
+        "created_by": "createdBy",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function tagFromJSON(
   jsonString: string,

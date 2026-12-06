@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,15 +17,17 @@ export type Ibmnje = {
 };
 
 /** @internal */
-export const Ibmnje$inboundSchema: z.ZodType<Ibmnje, z.ZodTypeDef, unknown> = z
-  .object({
-    ohost: z.string().optional(),
-    oip: z.string().optional(),
-    reason: z.number().int().optional(),
-    rhost: z.string().optional(),
-    rip: z.string().optional(),
-    type: z.string().optional(),
-  });
+export const Ibmnje$inboundSchema: z.ZodType<Ibmnje, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ohost: z.string().optional(),
+      oip: z.string().optional(),
+      reason: z.number().int().optional(),
+      rhost: z.string().optional(),
+      rip: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function ibmnjeFromJSON(
   jsonString: string,

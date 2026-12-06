@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,16 +32,18 @@ export const PrometheusResponseDroppedTarget$inboundSchema: z.ZodType<
   PrometheusResponseDroppedTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  address: z.string().optional(),
-  job: z.string().optional(),
-  metrics_path: z.string().optional(),
-  scheme: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "metrics_path": "metricsPath",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    address: z.string().optional(),
+    job: z.string().optional(),
+    metrics_path: z.string().optional(),
+    scheme: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "metrics_path": "metricsPath",
+    });
+  })
+);
 
 export function prometheusResponseDroppedTargetFromJSON(
   jsonString: string,

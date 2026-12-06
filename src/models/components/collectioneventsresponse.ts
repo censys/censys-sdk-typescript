@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,14 +22,16 @@ export const CollectionEventsResponse$inboundSchema: z.ZodType<
   CollectionEventsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  events: z.nullable(z.array(CollectionEvent$inboundSchema)),
-  next_page: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page": "nextPage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    events: z.nullable(z.array(CollectionEvent$inboundSchema)),
+    next_page: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page": "nextPage",
+    });
+  })
+);
 
 export function collectionEventsResponseFromJSON(
   jsonString: string,

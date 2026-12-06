@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -31,17 +31,19 @@ export const ElasticSearch$inboundSchema: z.ZodType<
   ElasticSearch,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_message: ElasticSearchErrorMessage$inboundSchema.optional(),
-  results_node_info: ElasticSearchResultsNodeInfo$inboundSchema.optional(),
-  system_info: ElasticSearchSystemInfo$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_message": "errorMessage",
-    "results_node_info": "resultsNodeInfo",
-    "system_info": "systemInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_message: ElasticSearchErrorMessage$inboundSchema.optional(),
+    results_node_info: ElasticSearchResultsNodeInfo$inboundSchema.optional(),
+    system_info: ElasticSearchSystemInfo$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_message": "errorMessage",
+      "results_node_info": "resultsNodeInfo",
+      "system_info": "systemInfo",
+    });
+  })
+);
 
 export function elasticSearchFromJSON(
   jsonString: string,

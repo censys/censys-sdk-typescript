@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,14 +24,16 @@ export const PcAnywhereStatus$inboundSchema: z.ZodType<
   PcAnywhereStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  in_use: z.boolean().optional(),
-  raw: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "in_use": "inUse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    in_use: z.boolean().optional(),
+    raw: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "in_use": "inUse",
+    });
+  })
+);
 
 export function pcAnywhereStatusFromJSON(
   jsonString: string,

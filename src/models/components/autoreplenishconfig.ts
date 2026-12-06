@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,11 +27,13 @@ export const AutoReplenishConfig$inboundSchema: z.ZodType<
   AutoReplenishConfig,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.number().int().optional(),
-  enabled: z.boolean(),
-  threshold: z.number().int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.number().int().optional(),
+    enabled: z.boolean(),
+    threshold: z.number().int().optional(),
+  })
+);
 
 export function autoReplenishConfigFromJSON(
   jsonString: string,

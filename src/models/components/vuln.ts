@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -60,42 +60,44 @@ export const VulnRiskSource$inboundSchema: z.ZodType<
   VulnRiskSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(VulnRiskSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(VulnRiskSource));
 
 /** @internal */
 export const VulnSeverity$inboundSchema: z.ZodType<
   VulnSeverity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(VulnSeverity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(VulnSeverity));
 
 /** @internal */
 export const VulnSource$inboundSchema: z.ZodType<
   VulnSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(VulnSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(VulnSource));
 
 /** @internal */
-export const Vuln$inboundSchema: z.ZodType<Vuln, z.ZodTypeDef, unknown> = z
-  .object({
-    confidence: z.number().optional(),
-    cwes: z.nullable(z.array(Cwe$inboundSchema)).optional(),
-    evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
-    id: z.string().optional(),
-    kev: z.nullable(z.array(Kev$inboundSchema)).optional(),
-    metrics: Metrics$inboundSchema.optional(),
-    name: z.string().optional(),
-    risk_source: VulnRiskSource$inboundSchema.optional(),
-    severity: VulnSeverity$inboundSchema.optional(),
-    source: VulnSource$inboundSchema.optional(),
-    type: z.nullable(z.array(z.string())).optional(),
-    year: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "risk_source": "riskSource",
-    });
-  });
+export const Vuln$inboundSchema: z.ZodType<Vuln, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      confidence: z.number().optional(),
+      cwes: z.nullable(z.array(Cwe$inboundSchema)).optional(),
+      evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
+      id: z.string().optional(),
+      kev: z.nullable(z.array(Kev$inboundSchema)).optional(),
+      metrics: Metrics$inboundSchema.optional(),
+      name: z.string().optional(),
+      risk_source: VulnRiskSource$inboundSchema.optional(),
+      severity: VulnSeverity$inboundSchema.optional(),
+      source: VulnSource$inboundSchema.optional(),
+      type: z.nullable(z.array(z.string())).optional(),
+      year: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "risk_source": "riskSource",
+      });
+    })
+  );
 
 export function vulnFromJSON(
   jsonString: string,

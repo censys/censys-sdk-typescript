@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,23 +24,25 @@ export const Evidence$inboundSchema: z.ZodType<
   Evidence,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data_path: z.string().optional(),
-  exists: z.boolean().optional(),
-  found_value: z.string().optional(),
-  literal_match: z.string().optional(),
-  negative: z.boolean().optional(),
-  proprietary: z.boolean().optional(),
-  regex: z.string().optional(),
-  semver_expression: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "data_path": "dataPath",
-    "found_value": "foundValue",
-    "literal_match": "literalMatch",
-    "semver_expression": "semverExpression",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data_path: z.string().optional(),
+    exists: z.boolean().optional(),
+    found_value: z.string().optional(),
+    literal_match: z.string().optional(),
+    negative: z.boolean().optional(),
+    proprietary: z.boolean().optional(),
+    regex: z.string().optional(),
+    semver_expression: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "data_path": "dataPath",
+      "found_value": "foundValue",
+      "literal_match": "literalMatch",
+      "semver_expression": "semverExpression",
+    });
+  })
+);
 
 export function evidenceFromJSON(
   jsonString: string,

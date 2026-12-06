@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -25,10 +25,12 @@ export const PerforceP4D$inboundSchema: z.ZodType<
   PerforceP4D,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  info: PerforceP4DInfo$inboundSchema.optional(),
-  protocol: PerforceP4DProtocol$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    info: PerforceP4DInfo$inboundSchema.optional(),
+    protocol: PerforceP4DProtocol$inboundSchema.optional(),
+  })
+);
 
 export function perforceP4DFromJSON(
   jsonString: string,

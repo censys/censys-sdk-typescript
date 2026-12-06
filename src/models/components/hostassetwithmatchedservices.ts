@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Host, Host$inboundSchema } from "./host.js";
@@ -27,16 +27,18 @@ export const HostAssetWithMatchedServices$inboundSchema: z.ZodType<
   HostAssetWithMatchedServices,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extensions: z.record(z.any()),
-  matched_services: z.nullable(z.array(MatchedService$inboundSchema))
-    .optional(),
-  resource: Host$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "matched_services": "matchedServices",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extensions: z.record(z.any()),
+    matched_services: z.nullable(z.array(MatchedService$inboundSchema))
+      .optional(),
+    resource: Host$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "matched_services": "matchedServices",
+    });
+  })
+);
 
 export function hostAssetWithMatchedServicesFromJSON(
   jsonString: string,

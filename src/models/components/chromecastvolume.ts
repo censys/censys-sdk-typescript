@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { FloatValue, FloatValue$inboundSchema } from "./floatvalue.js";
@@ -21,17 +21,19 @@ export const ChromecastVolume$inboundSchema: z.ZodType<
   ChromecastVolume,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  control_type: z.string().optional(),
-  level: z.number().optional(),
-  muted: z.boolean().optional(),
-  step_interval: FloatValue$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "control_type": "controlType",
-    "step_interval": "stepInterval",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    control_type: z.string().optional(),
+    level: z.number().optional(),
+    muted: z.boolean().optional(),
+    step_interval: FloatValue$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "control_type": "controlType",
+      "step_interval": "stepInterval",
+    });
+  })
+);
 
 export function chromecastVolumeFromJSON(
   jsonString: string,

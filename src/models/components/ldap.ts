@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { LdapAttribute, LdapAttribute$inboundSchema } from "./ldapattribute.js";
@@ -25,17 +25,19 @@ export type Ldap = {
 };
 
 /** @internal */
-export const Ldap$inboundSchema: z.ZodType<Ldap, z.ZodTypeDef, unknown> = z
-  .object({
-    allows_anonymous_bind: z.boolean().optional(),
-    attributes: z.nullable(z.array(LdapAttribute$inboundSchema)).optional(),
-    result_code: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "allows_anonymous_bind": "allowsAnonymousBind",
-      "result_code": "resultCode",
-    });
-  });
+export const Ldap$inboundSchema: z.ZodType<Ldap, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      allows_anonymous_bind: z.boolean().optional(),
+      attributes: z.nullable(z.array(LdapAttribute$inboundSchema)).optional(),
+      result_code: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "allows_anonymous_bind": "allowsAnonymousBind",
+        "result_code": "resultCode",
+      });
+    })
+  );
 
 export function ldapFromJSON(
   jsonString: string,

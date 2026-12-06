@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const SapientRegistrationAck$inboundSchema: z.ZodType<
   SapientRegistrationAck,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  acceptance: z.boolean().optional(),
-  ack_response_reason: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ack_response_reason": "ackResponseReason",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    acceptance: z.boolean().optional(),
+    ack_response_reason: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ack_response_reason": "ackResponseReason",
+    });
+  })
+);
 
 export function sapientRegistrationAckFromJSON(
   jsonString: string,

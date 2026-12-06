@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,22 +23,24 @@ export const NodeInfoV1$inboundSchema: z.ZodType<
   NodeInfoV1,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  confirmed_milestone_index: z.number().int().optional(),
-  features: z.nullable(z.array(z.string())).optional(),
-  is_healthy: z.boolean().optional(),
-  latest_milestone_index: z.number().int().optional(),
-  name: z.string().optional(),
-  network_id: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "confirmed_milestone_index": "confirmedMilestoneIndex",
-    "is_healthy": "isHealthy",
-    "latest_milestone_index": "latestMilestoneIndex",
-    "network_id": "networkId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    confirmed_milestone_index: z.number().int().optional(),
+    features: z.nullable(z.array(z.string())).optional(),
+    is_healthy: z.boolean().optional(),
+    latest_milestone_index: z.number().int().optional(),
+    name: z.string().optional(),
+    network_id: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "confirmed_milestone_index": "confirmedMilestoneIndex",
+      "is_healthy": "isHealthy",
+      "latest_milestone_index": "latestMilestoneIndex",
+      "network_id": "networkId",
+    });
+  })
+);
 
 export function nodeInfoV1FromJSON(
   jsonString: string,

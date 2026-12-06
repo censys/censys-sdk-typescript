@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -67,8 +67,8 @@ export type V3CommentsListCommentsResponse = {
 };
 
 /** @internal */
-export const OrderBy$outboundSchema: z.ZodNativeEnum<typeof OrderBy> = z
-  .nativeEnum(OrderBy);
+export const OrderBy$outboundSchema: z.ZodNativeEnum<typeof OrderBy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OrderBy));
 
 /** @internal */
 export type V3CommentsListCommentsRequest$Outbound = {
@@ -87,27 +87,29 @@ export const V3CommentsListCommentsRequest$outboundSchema: z.ZodType<
   V3CommentsListCommentsRequest$Outbound,
   z.ZodTypeDef,
   V3CommentsListCommentsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  pageSize: z.number().int().default(100),
-  pageToken: z.string().optional(),
-  orderBy: OrderBy$outboundSchema.default("create_time_desc"),
-  assetId: z.string().optional(),
-  createdBy: z.string().optional(),
-  createdBefore: z.date().transform(v => v.toISOString()).optional(),
-  createdAfter: z.date().transform(v => v.toISOString()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    orderBy: "order_by",
-    assetId: "asset_id",
-    createdBy: "created_by",
-    createdBefore: "created_before",
-    createdAfter: "created_after",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    pageSize: z.number().int().default(100),
+    pageToken: z.string().optional(),
+    orderBy: OrderBy$outboundSchema.default("create_time_desc"),
+    assetId: z.string().optional(),
+    createdBy: z.string().optional(),
+    createdBefore: z.date().transform(v => v.toISOString()).optional(),
+    createdAfter: z.date().transform(v => v.toISOString()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      orderBy: "order_by",
+      assetId: "asset_id",
+      createdBy: "created_by",
+      createdBefore: "created_before",
+      createdAfter: "created_after",
+    });
+  })
+);
 
 export function v3CommentsListCommentsRequestToJSON(
   v3CommentsListCommentsRequest: V3CommentsListCommentsRequest,
@@ -124,15 +126,17 @@ export const V3CommentsListCommentsResponse$inboundSchema: z.ZodType<
   V3CommentsListCommentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeCommentsList$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeCommentsList$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CommentsListCommentsResponseFromJSON(
   jsonString: string,

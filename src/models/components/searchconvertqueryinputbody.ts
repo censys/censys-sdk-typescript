@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SearchConvertQueryInputBody = {
   /**
@@ -21,9 +22,11 @@ export const SearchConvertQueryInputBody$outboundSchema: z.ZodType<
   SearchConvertQueryInputBody$Outbound,
   z.ZodTypeDef,
   SearchConvertQueryInputBody
-> = z.object({
-  queries: z.nullable(z.array(z.string())),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    queries: z.nullable(z.array(z.string())),
+  })
+);
 
 export function searchConvertQueryInputBodyToJSON(
   searchConvertQueryInputBody: SearchConvertQueryInputBody,

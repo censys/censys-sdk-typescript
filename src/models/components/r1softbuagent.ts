@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const R1SoftBuagent$inboundSchema: z.ZodType<
   R1SoftBuagent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cpu_hypervisor_signature: z.string().optional(),
-  rsa_public_key_bits: z.number().int().optional(),
-  rsa_public_key_sha256: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cpu_hypervisor_signature": "cpuHypervisorSignature",
-    "rsa_public_key_bits": "rsaPublicKeyBits",
-    "rsa_public_key_sha256": "rsaPublicKeySha256",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cpu_hypervisor_signature: z.string().optional(),
+    rsa_public_key_bits: z.number().int().optional(),
+    rsa_public_key_sha256: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cpu_hypervisor_signature": "cpuHypervisorSignature",
+      "rsa_public_key_bits": "rsaPublicKeyBits",
+      "rsa_public_key_sha256": "rsaPublicKeySha256",
+    });
+  })
+);
 
 export function r1SoftBuagentFromJSON(
   jsonString: string,

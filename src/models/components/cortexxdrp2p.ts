@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,9 +16,11 @@ export const CortexXdrP2P$inboundSchema: z.ZodType<
   CortexXdrP2P,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function cortexXdrP2PFromJSON(
   jsonString: string,

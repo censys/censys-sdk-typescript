@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { TagsList, TagsList$inboundSchema } from "./tagslist.js";
@@ -17,9 +17,11 @@ export const ResponseEnvelopeTagsList$inboundSchema: z.ZodType<
   ResponseEnvelopeTagsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  result: TagsList$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: TagsList$inboundSchema.optional(),
+  })
+);
 
 export function responseEnvelopeTagsListFromJSON(
   jsonString: string,

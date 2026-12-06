@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,19 +24,21 @@ export type Modbus = {
 };
 
 /** @internal */
-export const Modbus$inboundSchema: z.ZodType<Modbus, z.ZodTypeDef, unknown> = z
-  .object({
-    exception_response: ModbusExceptionResponse$inboundSchema.optional(),
-    function: z.number().int().optional(),
-    mei_response: ModbusMEIResponse$inboundSchema.optional(),
-    unit_id: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "exception_response": "exceptionResponse",
-      "mei_response": "meiResponse",
-      "unit_id": "unitId",
-    });
-  });
+export const Modbus$inboundSchema: z.ZodType<Modbus, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      exception_response: ModbusExceptionResponse$inboundSchema.optional(),
+      function: z.number().int().optional(),
+      mei_response: ModbusMEIResponse$inboundSchema.optional(),
+      unit_id: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "exception_response": "exceptionResponse",
+        "mei_response": "meiResponse",
+        "unit_id": "unitId",
+      });
+    })
+  );
 
 export function modbusFromJSON(
   jsonString: string,

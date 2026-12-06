@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,15 +37,18 @@ export const V3GlobaldataSearchAggregateRequest$outboundSchema: z.ZodType<
   V3GlobaldataSearchAggregateRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataSearchAggregateRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  searchAggregateInputBody: components.SearchAggregateInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    searchAggregateInputBody: "SearchAggregateInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    searchAggregateInputBody:
+      components.SearchAggregateInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      searchAggregateInputBody: "SearchAggregateInputBody",
+    });
+  })
+);
 
 export function v3GlobaldataSearchAggregateRequestToJSON(
   v3GlobaldataSearchAggregateRequest: V3GlobaldataSearchAggregateRequest,
@@ -62,15 +65,17 @@ export const V3GlobaldataSearchAggregateResponse$inboundSchema: z.ZodType<
   V3GlobaldataSearchAggregateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeSearchAggregateResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeSearchAggregateResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataSearchAggregateResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { SmbHeaderLog, SmbHeaderLog$inboundSchema } from "./smbheaderlog.js";
@@ -21,19 +21,21 @@ export const SmbSessionSetupLog$inboundSchema: z.ZodType<
   SmbSessionSetupLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  header_log: SmbHeaderLog$inboundSchema.optional(),
-  negotiate_flags: z.number().int().optional(),
-  setup_flags: z.number().int().optional(),
-  target_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "header_log": "headerLog",
-    "negotiate_flags": "negotiateFlags",
-    "setup_flags": "setupFlags",
-    "target_name": "targetName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    header_log: SmbHeaderLog$inboundSchema.optional(),
+    negotiate_flags: z.number().int().optional(),
+    setup_flags: z.number().int().optional(),
+    target_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "header_log": "headerLog",
+      "negotiate_flags": "negotiateFlags",
+      "setup_flags": "setupFlags",
+      "target_name": "targetName",
+    });
+  })
+);
 
 export function smbSessionSetupLogFromJSON(
   jsonString: string,

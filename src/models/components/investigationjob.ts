@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -56,33 +56,38 @@ export const InvestigationJobState$inboundSchema: z.ZodType<
   InvestigationJobState,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(InvestigationJobState);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(InvestigationJobState)
+);
 
 /** @internal */
 export const InvestigationJob$inboundSchema: z.ZodType<
   InvestigationJob,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  complete_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  create_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  expire_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  job_id: z.string(),
-  state: InvestigationJobState$inboundSchema,
-  title: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "complete_time": "completeTime",
-    "create_time": "createTime",
-    "expire_time": "expireTime",
-    "job_id": "jobId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    complete_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    create_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    expire_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    job_id: z.string(),
+    state: InvestigationJobState$inboundSchema,
+    title: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "complete_time": "completeTime",
+      "create_time": "createTime",
+      "expire_time": "expireTime",
+      "job_id": "jobId",
+    });
+  })
+);
 
 export function investigationJobFromJSON(
   jsonString: string,

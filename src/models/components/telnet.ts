@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,13 +15,15 @@ export type Telnet = {
 };
 
 /** @internal */
-export const Telnet$inboundSchema: z.ZodType<Telnet, z.ZodTypeDef, unknown> = z
-  .object({
-    do: z.record(z.nullable(z.string())).optional(),
-    dont: z.record(z.nullable(z.string())).optional(),
-    will: z.record(z.nullable(z.string())).optional(),
-    wont: z.record(z.nullable(z.string())).optional(),
-  });
+export const Telnet$inboundSchema: z.ZodType<Telnet, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      do: z.record(z.nullable(z.string())).optional(),
+      dont: z.record(z.nullable(z.string())).optional(),
+      will: z.record(z.nullable(z.string())).optional(),
+      wont: z.record(z.nullable(z.string())).optional(),
+    })
+  );
 
 export function telnetFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -40,15 +40,17 @@ export const V3GlobaldataScansGetRequest$outboundSchema: z.ZodType<
   V3GlobaldataScansGetRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataScansGetRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  scanId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    scanId: "scan_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    scanId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      scanId: "scan_id",
+    });
+  })
+);
 
 export function v3GlobaldataScansGetRequestToJSON(
   v3GlobaldataScansGetRequest: V3GlobaldataScansGetRequest,
@@ -65,15 +67,17 @@ export const V3GlobaldataScansGetResponse$inboundSchema: z.ZodType<
   V3GlobaldataScansGetResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTrackedScan$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTrackedScan$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataScansGetResponseFromJSON(
   jsonString: string,

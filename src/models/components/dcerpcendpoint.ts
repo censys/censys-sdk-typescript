@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,16 +20,18 @@ export const DcerpcEndpoint$inboundSchema: z.ZodType<
   DcerpcEndpoint,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  bindings: z.nullable(z.array(z.string())).optional(),
-  executable: z.string().optional(),
-  explained_uuid: z.string().optional(),
-  protocol: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "explained_uuid": "explainedUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    bindings: z.nullable(z.array(z.string())).optional(),
+    executable: z.string().optional(),
+    explained_uuid: z.string().optional(),
+    protocol: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "explained_uuid": "explainedUuid",
+    });
+  })
+);
 
 export function dcerpcEndpointFromJSON(
   jsonString: string,

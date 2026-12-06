@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Host, Host$inboundSchema } from "./host.js";
@@ -18,10 +18,12 @@ export const HostAsset$inboundSchema: z.ZodType<
   HostAsset,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extensions: z.record(z.any()),
-  resource: Host$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extensions: z.record(z.any()),
+    resource: Host$inboundSchema,
+  })
+);
 
 export function hostAssetFromJSON(
   jsonString: string,

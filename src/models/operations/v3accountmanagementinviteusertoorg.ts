@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -33,15 +33,17 @@ export const V3AccountmanagementInviteUserToOrgRequest$outboundSchema:
     V3AccountmanagementInviteUserToOrgRequest$Outbound,
     z.ZodTypeDef,
     V3AccountmanagementInviteUserToOrgRequest
-  > = z.object({
-    organizationId: z.string(),
-    inviteMemberInputBody: components.InviteMemberInputBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      inviteMemberInputBody: "InviteMemberInputBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string(),
+      inviteMemberInputBody: components.InviteMemberInputBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        inviteMemberInputBody: "InviteMemberInputBody",
+      });
+    })
+  );
 
 export function v3AccountmanagementInviteUserToOrgRequestToJSON(
   v3AccountmanagementInviteUserToOrgRequest:
@@ -57,13 +59,15 @@ export function v3AccountmanagementInviteUserToOrgRequestToJSON(
 /** @internal */
 export const V3AccountmanagementInviteUserToOrgResponse$inboundSchema:
   z.ZodType<V3AccountmanagementInviteUserToOrgResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      Headers: z.record(z.array(z.string())).default({}),
-    }).transform((v) => {
-      return remap$(v, {
-        "Headers": "headers",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        Headers: z.record(z.array(z.string())).default({}),
+      }).transform((v) => {
+        return remap$(v, {
+          "Headers": "headers",
+        });
+      })
+    );
 
 export function v3AccountmanagementInviteUserToOrgResponseFromJSON(
   jsonString: string,

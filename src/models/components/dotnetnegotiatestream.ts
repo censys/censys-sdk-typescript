@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,20 +21,22 @@ export const DotnetNegotiateStream$inboundSchema: z.ZodType<
   DotnetNegotiateStream,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hresult: z.string().optional(),
-  message_id_name: z.string().optional(),
-  protocol_version: z.string().optional(),
-  supported_mech_oids: z.nullable(z.array(z.string())).optional(),
-  supported_mechs: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "message_id_name": "messageIdName",
-    "protocol_version": "protocolVersion",
-    "supported_mech_oids": "supportedMechOids",
-    "supported_mechs": "supportedMechs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hresult: z.string().optional(),
+    message_id_name: z.string().optional(),
+    protocol_version: z.string().optional(),
+    supported_mech_oids: z.nullable(z.array(z.string())).optional(),
+    supported_mechs: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "message_id_name": "messageIdName",
+      "protocol_version": "protocolVersion",
+      "supported_mech_oids": "supportedMechOids",
+      "supported_mechs": "supportedMechs",
+    });
+  })
+);
 
 export function dotnetNegotiateStreamFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -32,16 +32,18 @@ export const LabelSource$inboundSchema: z.ZodType<
   LabelSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(LabelSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(LabelSource));
 
 /** @internal */
-export const Label$inboundSchema: z.ZodType<Label, z.ZodTypeDef, unknown> = z
-  .object({
-    confidence: z.number().optional(),
-    evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
-    source: LabelSource$inboundSchema.optional(),
-    value: z.string().optional(),
-  });
+export const Label$inboundSchema: z.ZodType<Label, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      confidence: z.number().optional(),
+      evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
+      source: LabelSource$inboundSchema.optional(),
+      value: z.string().optional(),
+    })
+  );
 
 export function labelFromJSON(
   jsonString: string,

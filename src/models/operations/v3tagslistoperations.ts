@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -94,18 +94,18 @@ export type V3TagsListOperationsResponse = {
 
 /** @internal */
 export const V3TagsListOperationsQueryParamOrderBy$outboundSchema:
-  z.ZodNativeEnum<typeof V3TagsListOperationsQueryParamOrderBy> = z.nativeEnum(
-    V3TagsListOperationsQueryParamOrderBy,
-  );
+  z.ZodNativeEnum<typeof V3TagsListOperationsQueryParamOrderBy> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(V3TagsListOperationsQueryParamOrderBy)
+    );
 
 /** @internal */
-export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> = z.nativeEnum(
-  Type,
-);
+export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Type));
 
 /** @internal */
-export const Status$outboundSchema: z.ZodNativeEnum<typeof Status> = z
-  .nativeEnum(Status);
+export const Status$outboundSchema: z.ZodNativeEnum<typeof Status> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Status));
 
 /** @internal */
 export type V3TagsListOperationsRequest$Outbound = {
@@ -123,25 +123,27 @@ export const V3TagsListOperationsRequest$outboundSchema: z.ZodType<
   V3TagsListOperationsRequest$Outbound,
   z.ZodTypeDef,
   V3TagsListOperationsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  tagId: z.string(),
-  pageSize: z.number().int().default(100),
-  pageToken: z.string().optional(),
-  orderBy: V3TagsListOperationsQueryParamOrderBy$outboundSchema.default(
-    "create_time_desc",
-  ),
-  type: Type$outboundSchema.optional(),
-  status: Status$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    tagId: "tag_id",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    orderBy: "order_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    tagId: z.string(),
+    pageSize: z.number().int().default(100),
+    pageToken: z.string().optional(),
+    orderBy: V3TagsListOperationsQueryParamOrderBy$outboundSchema.default(
+      "create_time_desc",
+    ),
+    type: Type$outboundSchema.optional(),
+    status: Status$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      tagId: "tag_id",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      orderBy: "order_by",
+    });
+  })
+);
 
 export function v3TagsListOperationsRequestToJSON(
   v3TagsListOperationsRequest: V3TagsListOperationsRequest,
@@ -158,15 +160,17 @@ export const V3TagsListOperationsResponse$inboundSchema: z.ZodType<
   V3TagsListOperationsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTagOperationsList$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTagOperationsList$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsListOperationsResponseFromJSON(
   jsonString: string,

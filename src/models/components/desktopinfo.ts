@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { PixelFormat, PixelFormat$inboundSchema } from "./pixelformat.js";
@@ -21,17 +21,19 @@ export const DesktopInfo$inboundSchema: z.ZodType<
   DesktopInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  height: z.number().int().optional(),
-  name_len: z.number().int().optional(),
-  pixel_format: PixelFormat$inboundSchema.optional(),
-  width: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "name_len": "nameLen",
-    "pixel_format": "pixelFormat",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    height: z.number().int().optional(),
+    name_len: z.number().int().optional(),
+    pixel_format: PixelFormat$inboundSchema.optional(),
+    width: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "name_len": "nameLen",
+      "pixel_format": "pixelFormat",
+    });
+  })
+);
 
 export function desktopInfoFromJSON(
   jsonString: string,

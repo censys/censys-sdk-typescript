@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -85,48 +85,50 @@ export const CertificateExtensions$inboundSchema: z.ZodType<
   CertificateExtensions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  authority_info_access: AuthorityInfoAccess$inboundSchema.optional(),
-  authority_key_id: z.string().optional(),
-  basic_constraints: BasicConstraints$inboundSchema.optional(),
-  cabf_organization_id: CabfOrganizationId$inboundSchema.optional(),
-  certificate_policies: z.nullable(z.array(CertificatePolicy$inboundSchema))
-    .optional(),
-  crl_distribution_points: z.nullable(z.array(z.string())).optional(),
-  ct_poison: z.boolean().optional(),
-  extended_key_usage: ExtendedKeyUsage$inboundSchema.optional(),
-  issuer_alt_name: GeneralNames$inboundSchema.optional(),
-  key_usage: KeyUsage$inboundSchema.optional(),
-  name_constraints: NameConstraints$inboundSchema.optional(),
-  qc_statements: QcStatements$inboundSchema.optional(),
-  signed_certificate_timestamps: z.nullable(
-    z.array(SignedCertificateTimestamp$inboundSchema),
-  ).optional(),
-  subject_alt_name: GeneralNames$inboundSchema.optional(),
-  subject_key_id: z.string().optional(),
-  tor_service_descriptors: z.nullable(
-    z.array(TorServiceDescriptor$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "authority_info_access": "authorityInfoAccess",
-    "authority_key_id": "authorityKeyId",
-    "basic_constraints": "basicConstraints",
-    "cabf_organization_id": "cabfOrganizationId",
-    "certificate_policies": "certificatePolicies",
-    "crl_distribution_points": "crlDistributionPoints",
-    "ct_poison": "ctPoison",
-    "extended_key_usage": "extendedKeyUsage",
-    "issuer_alt_name": "issuerAltName",
-    "key_usage": "keyUsage",
-    "name_constraints": "nameConstraints",
-    "qc_statements": "qcStatements",
-    "signed_certificate_timestamps": "signedCertificateTimestamps",
-    "subject_alt_name": "subjectAltName",
-    "subject_key_id": "subjectKeyId",
-    "tor_service_descriptors": "torServiceDescriptors",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    authority_info_access: AuthorityInfoAccess$inboundSchema.optional(),
+    authority_key_id: z.string().optional(),
+    basic_constraints: BasicConstraints$inboundSchema.optional(),
+    cabf_organization_id: CabfOrganizationId$inboundSchema.optional(),
+    certificate_policies: z.nullable(z.array(CertificatePolicy$inboundSchema))
+      .optional(),
+    crl_distribution_points: z.nullable(z.array(z.string())).optional(),
+    ct_poison: z.boolean().optional(),
+    extended_key_usage: ExtendedKeyUsage$inboundSchema.optional(),
+    issuer_alt_name: GeneralNames$inboundSchema.optional(),
+    key_usage: KeyUsage$inboundSchema.optional(),
+    name_constraints: NameConstraints$inboundSchema.optional(),
+    qc_statements: QcStatements$inboundSchema.optional(),
+    signed_certificate_timestamps: z.nullable(
+      z.array(SignedCertificateTimestamp$inboundSchema),
+    ).optional(),
+    subject_alt_name: GeneralNames$inboundSchema.optional(),
+    subject_key_id: z.string().optional(),
+    tor_service_descriptors: z.nullable(
+      z.array(TorServiceDescriptor$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "authority_info_access": "authorityInfoAccess",
+      "authority_key_id": "authorityKeyId",
+      "basic_constraints": "basicConstraints",
+      "cabf_organization_id": "cabfOrganizationId",
+      "certificate_policies": "certificatePolicies",
+      "crl_distribution_points": "crlDistributionPoints",
+      "ct_poison": "ctPoison",
+      "extended_key_usage": "extendedKeyUsage",
+      "issuer_alt_name": "issuerAltName",
+      "key_usage": "keyUsage",
+      "name_constraints": "nameConstraints",
+      "qc_statements": "qcStatements",
+      "signed_certificate_timestamps": "signedCertificateTimestamps",
+      "subject_alt_name": "subjectAltName",
+      "subject_key_id": "subjectKeyId",
+      "tor_service_descriptors": "torServiceDescriptors",
+    });
+  })
+);
 
 export function certificateExtensionsFromJSON(
   jsonString: string,

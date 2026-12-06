@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -34,15 +34,17 @@ export type MemberCounts = {
 };
 
 /** @internal */
-export const ByRole$inboundSchema: z.ZodType<ByRole, z.ZodTypeDef, unknown> = z
-  .object({
-    admin: z.number().int().optional(),
-    api_access: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "api_access": "apiAccess",
-    });
-  });
+export const ByRole$inboundSchema: z.ZodType<ByRole, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      admin: z.number().int().optional(),
+      api_access: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "api_access": "apiAccess",
+      });
+    })
+  );
 
 export function byRoleFromJSON(
   jsonString: string,
@@ -59,14 +61,16 @@ export const MemberCounts$inboundSchema: z.ZodType<
   MemberCounts,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  by_role: z.lazy(() => ByRole$inboundSchema),
-  total: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "by_role": "byRole",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    by_role: z.lazy(() => ByRole$inboundSchema),
+    total: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "by_role": "byRole",
+    });
+  })
+);
 
 export function memberCountsFromJSON(
   jsonString: string,

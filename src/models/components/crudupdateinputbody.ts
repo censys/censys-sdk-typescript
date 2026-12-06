@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -41,7 +42,7 @@ export type CrudUpdateInputBody = {
 /** @internal */
 export const CrudUpdateInputBodyPrivacy$outboundSchema: z.ZodNativeEnum<
   typeof CrudUpdateInputBodyPrivacy
-> = z.nativeEnum(CrudUpdateInputBodyPrivacy);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CrudUpdateInputBodyPrivacy));
 
 /** @internal */
 export type CrudUpdateInputBody$Outbound = {
@@ -56,12 +57,14 @@ export const CrudUpdateInputBody$outboundSchema: z.ZodType<
   CrudUpdateInputBody$Outbound,
   z.ZodTypeDef,
   CrudUpdateInputBody
-> = z.object({
-  description: z.string().optional(),
-  name: z.string(),
-  privacy: CrudUpdateInputBodyPrivacy$outboundSchema.optional(),
-  query: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    name: z.string(),
+    privacy: CrudUpdateInputBodyPrivacy$outboundSchema.optional(),
+    query: z.string(),
+  })
+);
 
 export function crudUpdateInputBodyToJSON(
   crudUpdateInputBody: CrudUpdateInputBody,

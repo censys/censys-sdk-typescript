@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { TagAssignment, TagAssignment$inboundSchema } from "./tagassignment.js";
@@ -29,16 +29,18 @@ export const TagAssignmentsList$inboundSchema: z.ZodType<
   TagAssignmentsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  assignments: z.nullable(z.array(TagAssignment$inboundSchema)),
-  next_page_token: z.string().optional(),
-  total_size: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-    "total_size": "totalSize",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assignments: z.nullable(z.array(TagAssignment$inboundSchema)),
+    next_page_token: z.string().optional(),
+    total_size: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+      "total_size": "totalSize",
+    });
+  })
+);
 
 export function tagAssignmentsListFromJSON(
   jsonString: string,

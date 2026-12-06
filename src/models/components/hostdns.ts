@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,16 +24,18 @@ export type HostDns = {
 
 /** @internal */
 export const HostDns$inboundSchema: z.ZodType<HostDns, z.ZodTypeDef, unknown> =
-  z.object({
-    forward_dns: z.record(HostDnsForwardResolution$inboundSchema).optional(),
-    names: z.nullable(z.array(z.string())).optional(),
-    reverse_dns: HostDnsReverseResolution$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "forward_dns": "forwardDns",
-      "reverse_dns": "reverseDns",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      forward_dns: z.record(HostDnsForwardResolution$inboundSchema).optional(),
+      names: z.nullable(z.array(z.string())).optional(),
+      reverse_dns: HostDnsReverseResolution$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "forward_dns": "forwardDns",
+        "reverse_dns": "reverseDns",
+      });
+    })
+  );
 
 export function hostDnsFromJSON(
   jsonString: string,

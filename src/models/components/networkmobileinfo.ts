@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,15 +28,17 @@ export const NetworkMobileInfo$inboundSchema: z.ZodType<
   NetworkMobileInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  carrier_name: z.string().optional(),
-  mcc: z.string().optional(),
-  mnc: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "carrier_name": "carrierName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    carrier_name: z.string().optional(),
+    mcc: z.string().optional(),
+    mnc: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "carrier_name": "carrierName",
+    });
+  })
+);
 
 export function networkMobileInfoFromJSON(
   jsonString: string,

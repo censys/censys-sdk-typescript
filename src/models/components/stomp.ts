@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,20 +17,22 @@ export type Stomp = {
 };
 
 /** @internal */
-export const Stomp$inboundSchema: z.ZodType<Stomp, z.ZodTypeDef, unknown> = z
-  .object({
-    error_message: z.string().optional(),
-    frame_type: z.string().optional(),
-    protocol_version: z.string().optional(),
-    server: z.string().optional(),
-    session: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "error_message": "errorMessage",
-      "frame_type": "frameType",
-      "protocol_version": "protocolVersion",
-    });
-  });
+export const Stomp$inboundSchema: z.ZodType<Stomp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error_message: z.string().optional(),
+      frame_type: z.string().optional(),
+      protocol_version: z.string().optional(),
+      server: z.string().optional(),
+      session: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "error_message": "errorMessage",
+        "frame_type": "frameType",
+        "protocol_version": "protocolVersion",
+      });
+    })
+  );
 
 export function stompFromJSON(
   jsonString: string,

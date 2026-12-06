@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CommentsList, CommentsList$inboundSchema } from "./commentslist.js";
@@ -17,9 +17,11 @@ export const ResponseEnvelopeCommentsList$inboundSchema: z.ZodType<
   ResponseEnvelopeCommentsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  result: CommentsList$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: CommentsList$inboundSchema.optional(),
+  })
+);
 
 export function responseEnvelopeCommentsListFromJSON(
   jsonString: string,

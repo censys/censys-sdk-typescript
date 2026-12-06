@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,18 +20,20 @@ export const ThreatDetails$inboundSchema: z.ZodType<
   ThreatDetails,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  campaign_id: z.string().optional(),
-  campaign_theme: z.string().optional(),
-  control_servers: z.nullable(z.array(z.string())).optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "campaign_id": "campaignId",
-    "campaign_theme": "campaignTheme",
-    "control_servers": "controlServers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    campaign_id: z.string().optional(),
+    campaign_theme: z.string().optional(),
+    control_servers: z.nullable(z.array(z.string())).optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "campaign_id": "campaignId",
+      "campaign_theme": "campaignTheme",
+      "control_servers": "controlServers",
+    });
+  })
+);
 
 export function threatDetailsFromJSON(
   jsonString: string,

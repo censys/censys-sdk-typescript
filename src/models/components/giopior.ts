@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -19,15 +19,17 @@ export type GiopIor = {
 
 /** @internal */
 export const GiopIor$inboundSchema: z.ZodType<GiopIor, z.ZodTypeDef, unknown> =
-  z.object({
-    iiop_profile: GiopIiopProfile$inboundSchema.optional(),
-    type_id: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "iiop_profile": "iiopProfile",
-      "type_id": "typeId",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      iiop_profile: GiopIiopProfile$inboundSchema.optional(),
+      type_id: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "iiop_profile": "iiopProfile",
+        "type_id": "typeId",
+      });
+    })
+  );
 
 export function giopIorFromJSON(
   jsonString: string,

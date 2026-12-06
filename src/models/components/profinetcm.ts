@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const ProfinetCm$inboundSchema: z.ZodType<
   ProfinetCm,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  byte_order: z.string().optional(),
-  lookup_response_raw: z.string().optional(),
-  multiple_fragments: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "byte_order": "byteOrder",
-    "lookup_response_raw": "lookupResponseRaw",
-    "multiple_fragments": "multipleFragments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    byte_order: z.string().optional(),
+    lookup_response_raw: z.string().optional(),
+    multiple_fragments: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "byte_order": "byteOrder",
+      "lookup_response_raw": "lookupResponseRaw",
+      "multiple_fragments": "multipleFragments",
+    });
+  })
+);
 
 export function profinetCmFromJSON(
   jsonString: string,

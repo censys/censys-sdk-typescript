@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ExportList, ExportList$inboundSchema } from "./exportlist.js";
@@ -18,13 +18,15 @@ export const NfsMountd$inboundSchema: z.ZodType<
   NfsMountd,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  export_lists: z.nullable(z.array(ExportList$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "export_lists": "exportLists",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    export_lists: z.nullable(z.array(ExportList$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "export_lists": "exportLists",
+    });
+  })
+);
 
 export function nfsMountdFromJSON(
   jsonString: string,

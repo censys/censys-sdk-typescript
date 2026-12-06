@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { RootStore, RootStore$inboundSchema } from "./rootstore.js";
@@ -20,12 +20,14 @@ export const Validation$inboundSchema: z.ZodType<
   Validation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  apple: RootStore$inboundSchema.optional(),
-  chrome: RootStore$inboundSchema.optional(),
-  microsoft: RootStore$inboundSchema.optional(),
-  nss: RootStore$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    apple: RootStore$inboundSchema.optional(),
+    chrome: RootStore$inboundSchema.optional(),
+    microsoft: RootStore$inboundSchema.optional(),
+    nss: RootStore$inboundSchema.optional(),
+  })
+);
 
 export function validationFromJSON(
   jsonString: string,

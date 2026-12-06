@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -13,14 +13,16 @@ export type Iperf3 = {
 };
 
 /** @internal */
-export const Iperf3$inboundSchema: z.ZodType<Iperf3, z.ZodTypeDef, unknown> = z
-  .object({
-    state_name: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "state_name": "stateName",
-    });
-  });
+export const Iperf3$inboundSchema: z.ZodType<Iperf3, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      state_name: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "state_name": "stateName",
+      });
+    })
+  );
 
 export function iperf3FromJSON(
   jsonString: string,

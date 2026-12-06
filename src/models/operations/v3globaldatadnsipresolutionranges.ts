@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -63,7 +63,7 @@ export type V3GlobaldataDnsIpResolutionRangesResponse = {
 /** @internal */
 export const QueryParamRecordTypes$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamRecordTypes
-> = z.nativeEnum(QueryParamRecordTypes);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamRecordTypes));
 
 /** @internal */
 export type V3GlobaldataDnsIpResolutionRangesRequest$Outbound = {
@@ -82,26 +82,28 @@ export const V3GlobaldataDnsIpResolutionRangesRequest$outboundSchema: z.ZodType<
   V3GlobaldataDnsIpResolutionRangesRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataDnsIpResolutionRangesRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  startTime: z.string().optional(),
-  endTime: z.string().optional(),
-  pageSize: z.number().int().default(100),
-  pageToken: z.string().optional(),
-  recordTypes: z.nullable(z.array(QueryParamRecordTypes$outboundSchema))
-    .optional(),
-  domain: z.string().optional(),
-  ip: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    startTime: "start_time",
-    endTime: "end_time",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    recordTypes: "record_types",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    startTime: z.string().optional(),
+    endTime: z.string().optional(),
+    pageSize: z.number().int().default(100),
+    pageToken: z.string().optional(),
+    recordTypes: z.nullable(z.array(QueryParamRecordTypes$outboundSchema))
+      .optional(),
+    domain: z.string().optional(),
+    ip: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      startTime: "start_time",
+      endTime: "end_time",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      recordTypes: "record_types",
+    });
+  })
+);
 
 export function v3GlobaldataDnsIpResolutionRangesRequestToJSON(
   v3GlobaldataDnsIpResolutionRangesRequest:
@@ -119,15 +121,18 @@ export const V3GlobaldataDnsIpResolutionRangesResponse$inboundSchema: z.ZodType<
   V3GlobaldataDnsIpResolutionRangesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeDnsIpResolutionRangeResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result:
+      components.ResponseEnvelopeDnsIpResolutionRangeResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataDnsIpResolutionRangesResponseFromJSON(
   jsonString: string,

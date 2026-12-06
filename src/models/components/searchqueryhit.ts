@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -39,18 +39,20 @@ export const SearchQueryHit$inboundSchema: z.ZodType<
   SearchQueryHit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  certificate_v1: CertificateAsset$inboundSchema.optional(),
-  host_v1: HostAssetWithMatchedServices$inboundSchema.optional(),
-  tags: z.nullable(z.array(SearchQueryTagInfo$inboundSchema)).optional(),
-  webproperty_v1: WebpropertyAsset$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "certificate_v1": "certificateV1",
-    "host_v1": "hostV1",
-    "webproperty_v1": "webpropertyV1",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificate_v1: CertificateAsset$inboundSchema.optional(),
+    host_v1: HostAssetWithMatchedServices$inboundSchema.optional(),
+    tags: z.nullable(z.array(SearchQueryTagInfo$inboundSchema)).optional(),
+    webproperty_v1: WebpropertyAsset$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "certificate_v1": "certificateV1",
+      "host_v1": "hostV1",
+      "webproperty_v1": "webpropertyV1",
+    });
+  })
+);
 
 export function searchQueryHitFromJSON(
   jsonString: string,

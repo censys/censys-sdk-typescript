@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,18 +16,20 @@ export type Fins = {
 };
 
 /** @internal */
-export const Fins$inboundSchema: z.ZodType<Fins, z.ZodTypeDef, unknown> = z
-  .object({
-    model: z.string().optional(),
-    status_error_message: z.string().optional(),
-    status_run_mode: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "status_error_message": "statusErrorMessage",
-      "status_run_mode": "statusRunMode",
-    });
-  });
+export const Fins$inboundSchema: z.ZodType<Fins, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      model: z.string().optional(),
+      status_error_message: z.string().optional(),
+      status_run_mode: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "status_error_message": "statusErrorMessage",
+        "status_run_mode": "statusRunMode",
+      });
+    })
+  );
 
 export function finsFromJSON(
   jsonString: string,

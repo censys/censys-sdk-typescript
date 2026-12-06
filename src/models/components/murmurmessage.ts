@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,10 +21,12 @@ export const MurmurMessage$inboundSchema: z.ZodType<
   MurmurMessage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  body: z.string().optional(),
-  header: MurmurMessageMurmurHeader$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.string().optional(),
+    header: MurmurMessageMurmurHeader$inboundSchema.optional(),
+  })
+);
 
 export function murmurMessageFromJSON(
   jsonString: string,

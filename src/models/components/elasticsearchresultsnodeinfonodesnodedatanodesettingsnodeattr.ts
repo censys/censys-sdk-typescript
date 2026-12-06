@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -25,16 +25,18 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttr$inbou
     ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttr,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    ml:
-      ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrML$inboundSchema
-        .optional(),
-    xpack_installed: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "xpack_installed": "xpackInstalled",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ml:
+        ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrML$inboundSchema
+          .optional(),
+      xpack_installed: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "xpack_installed": "xpackInstalled",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrFromJSON(
   jsonString: string,

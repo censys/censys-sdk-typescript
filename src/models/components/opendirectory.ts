@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,10 +21,12 @@ export const OpenDirectory$inboundSchema: z.ZodType<
   OpenDirectory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  files: z.nullable(z.array(OpenDirectoryFile$inboundSchema)).optional(),
-  recursive: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    files: z.nullable(z.array(OpenDirectoryFile$inboundSchema)).optional(),
+    recursive: z.boolean().optional(),
+  })
+);
 
 export function openDirectoryFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const ComelitIcona$inboundSchema: z.ZodType<
   ComelitIcona,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  message_type_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "message_type_name": "messageTypeName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    message_type_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "message_type_name": "messageTypeName",
+    });
+  })
+);
 
 export function comelitIconaFromJSON(
   jsonString: string,

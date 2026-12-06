@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,19 +23,21 @@ export type Mssql = {
 };
 
 /** @internal */
-export const Mssql$inboundSchema: z.ZodType<Mssql, z.ZodTypeDef, unknown> = z
-  .object({
-    encrypt_mode: z.string().optional(),
-    instance_name: z.string().optional(),
-    prelogin_options: MssqlPreloginOptions$inboundSchema.optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "encrypt_mode": "encryptMode",
-      "instance_name": "instanceName",
-      "prelogin_options": "preloginOptions",
-    });
-  });
+export const Mssql$inboundSchema: z.ZodType<Mssql, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      encrypt_mode: z.string().optional(),
+      instance_name: z.string().optional(),
+      prelogin_options: MssqlPreloginOptions$inboundSchema.optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "encrypt_mode": "encryptMode",
+        "instance_name": "instanceName",
+        "prelogin_options": "preloginOptions",
+      });
+    })
+  );
 
 export function mssqlFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,16 +16,18 @@ export type Redline = {
 
 /** @internal */
 export const Redline$inboundSchema: z.ZodType<Redline, z.ZodTypeDef, unknown> =
-  z.object({
-    action_response: z.string().optional(),
-    settings_response: z.string().optional(),
-    transport: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "action_response": "actionResponse",
-      "settings_response": "settingsResponse",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      action_response: z.string().optional(),
+      settings_response: z.string().optional(),
+      transport: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "action_response": "actionResponse",
+        "settings_response": "settingsResponse",
+      });
+    })
+  );
 
 export function redlineFromJSON(
   jsonString: string,

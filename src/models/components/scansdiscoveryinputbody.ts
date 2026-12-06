@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type HostnamePort = {
   /**
@@ -58,10 +59,12 @@ export const HostnamePort$outboundSchema: z.ZodType<
   HostnamePort$Outbound,
   z.ZodTypeDef,
   HostnamePort
-> = z.object({
-  hostname: z.string(),
-  port: z.number().int(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hostname: z.string(),
+    port: z.number().int(),
+  })
+);
 
 export function hostnamePortToJSON(hostnamePort: HostnamePort): string {
   return JSON.stringify(HostnamePort$outboundSchema.parse(hostnamePort));
@@ -77,13 +80,15 @@ export const Target2$outboundSchema: z.ZodType<
   Target2$Outbound,
   z.ZodTypeDef,
   Target2
-> = z.object({
-  hostnamePort: z.lazy(() => HostnamePort$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    hostnamePort: "hostname_port",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hostnamePort: z.lazy(() => HostnamePort$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      hostnamePort: "hostname_port",
+    });
+  })
+);
 
 export function target2ToJSON(target2: Target2): string {
   return JSON.stringify(Target2$outboundSchema.parse(target2));
@@ -100,10 +105,12 @@ export const HostPort$outboundSchema: z.ZodType<
   HostPort$Outbound,
   z.ZodTypeDef,
   HostPort
-> = z.object({
-  ip: z.string(),
-  port: z.number().int(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ip: z.string(),
+    port: z.number().int(),
+  })
+);
 
 export function hostPortToJSON(hostPort: HostPort): string {
   return JSON.stringify(HostPort$outboundSchema.parse(hostPort));
@@ -119,13 +126,15 @@ export const Target1$outboundSchema: z.ZodType<
   Target1$Outbound,
   z.ZodTypeDef,
   Target1
-> = z.object({
-  hostPort: z.lazy(() => HostPort$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    hostPort: "host_port",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hostPort: z.lazy(() => HostPort$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      hostPort: "host_port",
+    });
+  })
+);
 
 export function target1ToJSON(target1: Target1): string {
   return JSON.stringify(Target1$outboundSchema.parse(target1));
@@ -141,10 +150,12 @@ export const ScansDiscoveryInputBodyTarget$outboundSchema: z.ZodType<
   ScansDiscoveryInputBodyTarget$Outbound,
   z.ZodTypeDef,
   ScansDiscoveryInputBodyTarget
-> = z.union([
-  z.lazy(() => Target1$outboundSchema),
-  z.lazy(() => Target2$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => Target1$outboundSchema),
+    z.lazy(() => Target2$outboundSchema),
+  ])
+);
 
 export function scansDiscoveryInputBodyTargetToJSON(
   scansDiscoveryInputBodyTarget: ScansDiscoveryInputBodyTarget,
@@ -166,12 +177,14 @@ export const ScansDiscoveryInputBody$outboundSchema: z.ZodType<
   ScansDiscoveryInputBody$Outbound,
   z.ZodTypeDef,
   ScansDiscoveryInputBody
-> = z.object({
-  target: z.union([
-    z.lazy(() => Target1$outboundSchema),
-    z.lazy(() => Target2$outboundSchema),
-  ]),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    target: z.union([
+      z.lazy(() => Target1$outboundSchema),
+      z.lazy(() => Target2$outboundSchema),
+    ]),
+  })
+);
 
 export function scansDiscoveryInputBodyToJSON(
   scansDiscoveryInputBody: ScansDiscoveryInputBody,

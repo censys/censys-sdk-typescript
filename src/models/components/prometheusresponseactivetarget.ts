@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -42,22 +42,24 @@ export const PrometheusResponseActiveTarget$inboundSchema: z.ZodType<
   PrometheusResponseActiveTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  discovered_labels:
-    PrometheusResponseActiveTargetDiscoveredLabels$inboundSchema.optional(),
-  health: z.string().optional(),
-  labels: PrometheusResponseActiveTargetLabels$inboundSchema.optional(),
-  last_error: z.string().optional(),
-  last_scrape: z.string().optional(),
-  scrape_url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "discovered_labels": "discoveredLabels",
-    "last_error": "lastError",
-    "last_scrape": "lastScrape",
-    "scrape_url": "scrapeUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    discovered_labels:
+      PrometheusResponseActiveTargetDiscoveredLabels$inboundSchema.optional(),
+    health: z.string().optional(),
+    labels: PrometheusResponseActiveTargetLabels$inboundSchema.optional(),
+    last_error: z.string().optional(),
+    last_scrape: z.string().optional(),
+    scrape_url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "discovered_labels": "discoveredLabels",
+      "last_error": "lastError",
+      "last_scrape": "lastScrape",
+      "scrape_url": "scrapeUrl",
+    });
+  })
+);
 
 export function prometheusResponseActiveTargetFromJSON(
   jsonString: string,

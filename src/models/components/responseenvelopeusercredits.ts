@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { UserCredits, UserCredits$inboundSchema } from "./usercredits.js";
@@ -17,9 +17,11 @@ export const ResponseEnvelopeUserCredits$inboundSchema: z.ZodType<
   ResponseEnvelopeUserCredits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  result: UserCredits$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: UserCredits$inboundSchema.optional(),
+  })
+);
 
 export function responseEnvelopeUserCreditsFromJSON(
   jsonString: string,

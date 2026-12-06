@@ -719,6 +719,7 @@ export * from "./thrulay.js";
 export * from "./tibia.js";
 export * from "./tls.js";
 export * from "./tlschain.js";
+export * from "./tlsgroupprobe.js";
 export * from "./tlsversiondata.js";
 export * from "./torservicedescriptor.js";
 export * from "./tplinkkasa.js";

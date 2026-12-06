@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -66,39 +66,45 @@ export const CreatedInvestigationJobState$inboundSchema: z.ZodType<
   CreatedInvestigationJobState,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CreatedInvestigationJobState);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CreatedInvestigationJobState)
+);
 
 /** @internal */
 export const CreatedInvestigationJob$inboundSchema: z.ZodType<
   CreatedInvestigationJob,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  complete_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  create_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  end_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  expire_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  job_id: z.string(),
-  start_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  state: CreatedInvestigationJobState$inboundSchema,
-  title: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "complete_time": "completeTime",
-    "create_time": "createTime",
-    "end_time": "endTime",
-    "expire_time": "expireTime",
-    "job_id": "jobId",
-    "start_time": "startTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    complete_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    create_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    end_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
+    expire_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    job_id: z.string(),
+    start_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    state: CreatedInvestigationJobState$inboundSchema,
+    title: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "complete_time": "completeTime",
+      "create_time": "createTime",
+      "end_time": "endTime",
+      "expire_time": "expireTime",
+      "job_id": "jobId",
+      "start_time": "startTime",
+    });
+  })
+);
 
 export function createdInvestigationJobFromJSON(
   jsonString: string,

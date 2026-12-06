@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AmqpProtocol, AmqpProtocol$inboundSchema } from "./amqpprotocol.js";
@@ -24,19 +24,21 @@ export type Amqp = {
 };
 
 /** @internal */
-export const Amqp$inboundSchema: z.ZodType<Amqp, z.ZodTypeDef, unknown> = z
-  .object({
-    explicit_tls: z.boolean().optional(),
-    implicit_tls: z.boolean().optional(),
-    protocol_id: AmqpProtocol$inboundSchema.optional(),
-    version: AmqpVersion$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "explicit_tls": "explicitTls",
-      "implicit_tls": "implicitTls",
-      "protocol_id": "protocolId",
-    });
-  });
+export const Amqp$inboundSchema: z.ZodType<Amqp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      explicit_tls: z.boolean().optional(),
+      implicit_tls: z.boolean().optional(),
+      protocol_id: AmqpProtocol$inboundSchema.optional(),
+      version: AmqpVersion$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "explicit_tls": "explicitTls",
+        "implicit_tls": "implicitTls",
+        "protocol_id": "protocolId",
+      });
+    })
+  );
 
 export function amqpFromJSON(
   jsonString: string,

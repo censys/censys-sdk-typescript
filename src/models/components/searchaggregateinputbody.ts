@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SearchAggregateInputBody = {
   /**
@@ -42,19 +43,21 @@ export const SearchAggregateInputBody$outboundSchema: z.ZodType<
   SearchAggregateInputBody$Outbound,
   z.ZodTypeDef,
   SearchAggregateInputBody
-> = z.object({
-  countByLevel: z.string().optional(),
-  field: z.string(),
-  filterByQuery: z.boolean().default(false),
-  numberOfBuckets: z.number().int(),
-  query: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    countByLevel: "count_by_level",
-    filterByQuery: "filter_by_query",
-    numberOfBuckets: "number_of_buckets",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    countByLevel: z.string().optional(),
+    field: z.string(),
+    filterByQuery: z.boolean().default(false),
+    numberOfBuckets: z.number().int(),
+    query: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      countByLevel: "count_by_level",
+      filterByQuery: "filter_by_query",
+      numberOfBuckets: "number_of_buckets",
+    });
+  })
+);
 
 export function searchAggregateInputBodyToJSON(
   searchAggregateInputBody: SearchAggregateInputBody,

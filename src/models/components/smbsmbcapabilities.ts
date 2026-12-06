@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,25 +44,27 @@ export const SmbSmbCapabilities$inboundSchema: z.ZodType<
   SmbSmbCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  smb_dfs_support: z.boolean().optional(),
-  smb_directory_leasing_support: z.boolean().optional(),
-  smb_encryption_support: z.boolean().optional(),
-  smb_leasing_support: z.boolean().optional(),
-  smb_multichan_support: z.boolean().optional(),
-  smb_multicredit_support: z.boolean().optional(),
-  smb_persistent_handle_support: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "smb_dfs_support": "smbDfsSupport",
-    "smb_directory_leasing_support": "smbDirectoryLeasingSupport",
-    "smb_encryption_support": "smbEncryptionSupport",
-    "smb_leasing_support": "smbLeasingSupport",
-    "smb_multichan_support": "smbMultichanSupport",
-    "smb_multicredit_support": "smbMulticreditSupport",
-    "smb_persistent_handle_support": "smbPersistentHandleSupport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    smb_dfs_support: z.boolean().optional(),
+    smb_directory_leasing_support: z.boolean().optional(),
+    smb_encryption_support: z.boolean().optional(),
+    smb_leasing_support: z.boolean().optional(),
+    smb_multichan_support: z.boolean().optional(),
+    smb_multicredit_support: z.boolean().optional(),
+    smb_persistent_handle_support: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "smb_dfs_support": "smbDfsSupport",
+      "smb_directory_leasing_support": "smbDirectoryLeasingSupport",
+      "smb_encryption_support": "smbEncryptionSupport",
+      "smb_leasing_support": "smbLeasingSupport",
+      "smb_multichan_support": "smbMultichanSupport",
+      "smb_multicredit_support": "smbMulticreditSupport",
+      "smb_persistent_handle_support": "smbPersistentHandleSupport",
+    });
+  })
+);
 
 export function smbSmbCapabilitiesFromJSON(
   jsonString: string,

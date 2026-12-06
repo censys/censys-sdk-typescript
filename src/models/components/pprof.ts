@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,18 +20,20 @@ export type Pprof = {
 };
 
 /** @internal */
-export const Pprof$inboundSchema: z.ZodType<Pprof, z.ZodTypeDef, unknown> = z
-  .object({
-    allocs: z.number().int().optional(),
-    block: z.number().int().optional(),
-    cmdline: z.string().optional(),
-    goroutine: z.number().int().optional(),
-    heap: z.number().int().optional(),
-    mutex: z.number().int().optional(),
-    profile: z.number().int().optional(),
-    threadcreate: z.number().int().optional(),
-    trace: z.number().int().optional(),
-  });
+export const Pprof$inboundSchema: z.ZodType<Pprof, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      allocs: z.number().int().optional(),
+      block: z.number().int().optional(),
+      cmdline: z.string().optional(),
+      goroutine: z.number().int().optional(),
+      heap: z.number().int().optional(),
+      mutex: z.number().int().optional(),
+      profile: z.number().int().optional(),
+      threadcreate: z.number().int().optional(),
+      trace: z.number().int().optional(),
+    })
+  );
 
 export function pprofFromJSON(
   jsonString: string,

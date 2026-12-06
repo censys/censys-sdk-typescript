@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,19 +21,21 @@ export const ZeromqGreeting$inboundSchema: z.ZodType<
   ZeromqGreeting,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  as_server: z.boolean().optional(),
-  mechanism: z.string().optional(),
-  signature: z.string().optional(),
-  version_major: z.number().int().optional(),
-  version_minor: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "as_server": "asServer",
-    "version_major": "versionMajor",
-    "version_minor": "versionMinor",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    as_server: z.boolean().optional(),
+    mechanism: z.string().optional(),
+    signature: z.string().optional(),
+    version_major: z.number().int().optional(),
+    version_minor: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "as_server": "asServer",
+      "version_major": "versionMajor",
+      "version_minor": "versionMinor",
+    });
+  })
+);
 
 export function zeromqGreetingFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -121,79 +121,83 @@ export const EndpointScanTransportProtocol$inboundSchema: z.ZodType<
   EndpointScanTransportProtocol,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EndpointScanTransportProtocol);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EndpointScanTransportProtocol)
+);
 
 /** @internal */
 export const EndpointScan$inboundSchema: z.ZodType<
   EndpointScan,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  argocd: Argocd$inboundSchema.optional(),
-  banner: z.string().optional(),
-  banner_hash_sha256: z.string().optional(),
-  chrome_devtools: ChromeDevtools$inboundSchema.optional(),
-  clickhouse_http: ClickHouseHttp$inboundSchema.optional(),
-  cobalt_strike: CobaltStrike$inboundSchema.optional(),
-  elasticsearch: ElasticSearch$inboundSchema.optional(),
-  endpoint_type: z.string().optional(),
-  fortigate: Fortigate$inboundSchema.optional(),
-  graphql: Graphql$inboundSchema.optional(),
-  hostname: z.string().optional(),
-  http: Http$inboundSchema.optional(),
-  influxdb: Influxdb$inboundSchema.optional(),
-  ip: z.string().optional(),
-  is_success: z.boolean().optional(),
-  ivanti_avalanche: IvantiAvalanche$inboundSchema.optional(),
-  jenkins: Jenkins$inboundSchema.optional(),
-  jupyter: Jupyter$inboundSchema.optional(),
-  keycloak: Keycloak$inboundSchema.optional(),
-  kubernetes: Kubernetes$inboundSchema.optional(),
-  mcp: Mcp$inboundSchema.optional(),
-  netflix_nrdp: NetflixNrdp$inboundSchema.optional(),
-  nginx_proxy_manager: NginxProxyManager$inboundSchema.optional(),
-  ollama: Ollama$inboundSchema.optional(),
-  open_directory: OpenDirectory$inboundSchema.optional(),
-  path: z.string().optional(),
-  plex_media_server: PlexMediaServer$inboundSchema.optional(),
-  port: z.number().int().optional(),
-  pprof: Pprof$inboundSchema.optional(),
-  prometheus: Prometheus$inboundSchema.optional(),
-  prometheus_target: PrometheusTarget$inboundSchema.optional(),
-  proxmox_ve: ProxmoxVe$inboundSchema.optional(),
-  redlion_web: RedlionWeb$inboundSchema.optional(),
-  scada_view: ScadaView$inboundSchema.optional(),
-  scan_time: z.string().optional(),
-  screenshots: z.nullable(z.array(Screenshot$inboundSchema)).optional(),
-  synology_dsm: SynologyDsm$inboundSchema.optional(),
-  tailscale_derp: TailscaleDerp$inboundSchema.optional(),
-  tls: Tls$inboundSchema.optional(),
-  transport_protocol: EndpointScanTransportProtocol$inboundSchema.optional(),
-  vault: Vault$inboundSchema.optional(),
-  wordpress: Wordpress$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "banner_hash_sha256": "bannerHashSha256",
-    "chrome_devtools": "chromeDevtools",
-    "clickhouse_http": "clickhouseHttp",
-    "cobalt_strike": "cobaltStrike",
-    "endpoint_type": "endpointType",
-    "is_success": "isSuccess",
-    "ivanti_avalanche": "ivantiAvalanche",
-    "netflix_nrdp": "netflixNrdp",
-    "nginx_proxy_manager": "nginxProxyManager",
-    "open_directory": "openDirectory",
-    "plex_media_server": "plexMediaServer",
-    "prometheus_target": "prometheusTarget",
-    "proxmox_ve": "proxmoxVe",
-    "redlion_web": "redlionWeb",
-    "scada_view": "scadaView",
-    "scan_time": "scanTime",
-    "synology_dsm": "synologyDsm",
-    "tailscale_derp": "tailscaleDerp",
-    "transport_protocol": "transportProtocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    argocd: Argocd$inboundSchema.optional(),
+    banner: z.string().optional(),
+    banner_hash_sha256: z.string().optional(),
+    chrome_devtools: ChromeDevtools$inboundSchema.optional(),
+    clickhouse_http: ClickHouseHttp$inboundSchema.optional(),
+    cobalt_strike: CobaltStrike$inboundSchema.optional(),
+    elasticsearch: ElasticSearch$inboundSchema.optional(),
+    endpoint_type: z.string().optional(),
+    fortigate: Fortigate$inboundSchema.optional(),
+    graphql: Graphql$inboundSchema.optional(),
+    hostname: z.string().optional(),
+    http: Http$inboundSchema.optional(),
+    influxdb: Influxdb$inboundSchema.optional(),
+    ip: z.string().optional(),
+    is_success: z.boolean().optional(),
+    ivanti_avalanche: IvantiAvalanche$inboundSchema.optional(),
+    jenkins: Jenkins$inboundSchema.optional(),
+    jupyter: Jupyter$inboundSchema.optional(),
+    keycloak: Keycloak$inboundSchema.optional(),
+    kubernetes: Kubernetes$inboundSchema.optional(),
+    mcp: Mcp$inboundSchema.optional(),
+    netflix_nrdp: NetflixNrdp$inboundSchema.optional(),
+    nginx_proxy_manager: NginxProxyManager$inboundSchema.optional(),
+    ollama: Ollama$inboundSchema.optional(),
+    open_directory: OpenDirectory$inboundSchema.optional(),
+    path: z.string().optional(),
+    plex_media_server: PlexMediaServer$inboundSchema.optional(),
+    port: z.number().int().optional(),
+    pprof: Pprof$inboundSchema.optional(),
+    prometheus: Prometheus$inboundSchema.optional(),
+    prometheus_target: PrometheusTarget$inboundSchema.optional(),
+    proxmox_ve: ProxmoxVe$inboundSchema.optional(),
+    redlion_web: RedlionWeb$inboundSchema.optional(),
+    scada_view: ScadaView$inboundSchema.optional(),
+    scan_time: z.string().optional(),
+    screenshots: z.nullable(z.array(Screenshot$inboundSchema)).optional(),
+    synology_dsm: SynologyDsm$inboundSchema.optional(),
+    tailscale_derp: TailscaleDerp$inboundSchema.optional(),
+    tls: Tls$inboundSchema.optional(),
+    transport_protocol: EndpointScanTransportProtocol$inboundSchema.optional(),
+    vault: Vault$inboundSchema.optional(),
+    wordpress: Wordpress$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "banner_hash_sha256": "bannerHashSha256",
+      "chrome_devtools": "chromeDevtools",
+      "clickhouse_http": "clickhouseHttp",
+      "cobalt_strike": "cobaltStrike",
+      "endpoint_type": "endpointType",
+      "is_success": "isSuccess",
+      "ivanti_avalanche": "ivantiAvalanche",
+      "netflix_nrdp": "netflixNrdp",
+      "nginx_proxy_manager": "nginxProxyManager",
+      "open_directory": "openDirectory",
+      "plex_media_server": "plexMediaServer",
+      "prometheus_target": "prometheusTarget",
+      "proxmox_ve": "proxmoxVe",
+      "redlion_web": "redlionWeb",
+      "scada_view": "scadaView",
+      "scan_time": "scanTime",
+      "synology_dsm": "synologyDsm",
+      "tailscale_derp": "tailscaleDerp",
+      "transport_protocol": "transportProtocol",
+    });
+  })
+);
 
 export function endpointScanFromJSON(
   jsonString: string,

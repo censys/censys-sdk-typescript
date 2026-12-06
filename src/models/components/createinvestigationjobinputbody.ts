@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type CreateInvestigationJobInputBody = {
   /**
@@ -37,18 +38,20 @@ export const CreateInvestigationJobInputBody$outboundSchema: z.ZodType<
   CreateInvestigationJobInputBody$Outbound,
   z.ZodTypeDef,
   CreateInvestigationJobInputBody
-> = z.object({
-  endTime: z.date().transform(v => v.toISOString()).optional(),
-  fileIds: z.nullable(z.array(z.string())).optional(),
-  indicators: z.nullable(z.array(z.string())).optional(),
-  startTime: z.date().transform(v => v.toISOString()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    endTime: "end_time",
-    fileIds: "file_ids",
-    startTime: "start_time",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endTime: z.date().transform(v => v.toISOString()).optional(),
+    fileIds: z.nullable(z.array(z.string())).optional(),
+    indicators: z.nullable(z.array(z.string())).optional(),
+    startTime: z.date().transform(v => v.toISOString()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      endTime: "end_time",
+      fileIds: "file_ids",
+      startTime: "start_time",
+    });
+  })
+);
 
 export function createInvestigationJobInputBodyToJSON(
   createInvestigationJobInputBody: CreateInvestigationJobInputBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -72,25 +72,27 @@ export const V3ThreathuntingGetHostObservationsWithCertificateRequest$outboundSc
     V3ThreathuntingGetHostObservationsWithCertificateRequest$Outbound,
     z.ZodTypeDef,
     V3ThreathuntingGetHostObservationsWithCertificateRequest
-  > = z.object({
-    organizationId: z.string().optional(),
-    certificateId: z.string(),
-    startTime: z.string().optional(),
-    endTime: z.string().optional(),
-    port: z.number().int().optional(),
-    protocol: z.string().optional(),
-    pageToken: z.string().optional(),
-    pageSize: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      certificateId: "certificate_id",
-      startTime: "start_time",
-      endTime: "end_time",
-      pageToken: "page_token",
-      pageSize: "page_size",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string().optional(),
+      certificateId: z.string(),
+      startTime: z.string().optional(),
+      endTime: z.string().optional(),
+      port: z.number().int().optional(),
+      protocol: z.string().optional(),
+      pageToken: z.string().optional(),
+      pageSize: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        certificateId: "certificate_id",
+        startTime: "start_time",
+        endTime: "end_time",
+        pageToken: "page_token",
+        pageSize: "page_size",
+      });
+    })
+  );
 
 export function v3ThreathuntingGetHostObservationsWithCertificateRequestToJSON(
   v3ThreathuntingGetHostObservationsWithCertificateRequest:
@@ -108,15 +110,17 @@ export const V3ThreathuntingGetHostObservationsWithCertificateResponse$inboundSc
     V3ThreathuntingGetHostObservationsWithCertificateResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.ResponseEnvelopeHostObservationResponse$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Headers: z.record(z.array(z.string())).default({}),
+      Result: components.ResponseEnvelopeHostObservationResponse$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    })
+  );
 
 export function v3ThreathuntingGetHostObservationsWithCertificateResponseFromJSON(
   jsonString: string,

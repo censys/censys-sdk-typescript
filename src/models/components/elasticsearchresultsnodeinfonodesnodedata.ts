@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -58,39 +58,44 @@ export const ElasticSearchResultsNodeInfoNodesNodeData$inboundSchema: z.ZodType<
   ElasticSearchResultsNodeInfoNodesNodeData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_flavor: z.string().optional(),
-  build_hash: z.string().optional(),
-  build_type: z.string().optional(),
-  host: z.string().optional(),
-  ingest_processors: z.nullable(z.array(z.string())).optional(),
-  ip: z.string().optional(),
-  ip_raw: z.string().optional(),
-  jvm: ElasticSearchResultsNodeInfoNodesNodeDataJVM$inboundSchema.optional(),
-  modules: z.nullable(
-    z.array(ElasticSearchResultsNodeInfoNodesNodeDataModules$inboundSchema),
-  ).optional(),
-  name: z.string().optional(),
-  os: ElasticSearchResultsNodeInfoNodesNodeDataOS$inboundSchema.optional(),
-  roles: z.nullable(z.array(z.string())).optional(),
-  settings: ElasticSearchResultsNodeInfoNodesNodeDataNodeSettings$inboundSchema
-    .optional(),
-  thread_pool_list: z.nullable(
-    z.array(ElasticSearchResultsNodeInfoNodesNodeDataThreadPool$inboundSchema),
-  ).optional(),
-  total_indexing_buffer: z.number().int().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_flavor": "buildFlavor",
-    "build_hash": "buildHash",
-    "build_type": "buildType",
-    "ingest_processors": "ingestProcessors",
-    "ip_raw": "ipRaw",
-    "thread_pool_list": "threadPoolList",
-    "total_indexing_buffer": "totalIndexingBuffer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_flavor: z.string().optional(),
+    build_hash: z.string().optional(),
+    build_type: z.string().optional(),
+    host: z.string().optional(),
+    ingest_processors: z.nullable(z.array(z.string())).optional(),
+    ip: z.string().optional(),
+    ip_raw: z.string().optional(),
+    jvm: ElasticSearchResultsNodeInfoNodesNodeDataJVM$inboundSchema.optional(),
+    modules: z.nullable(
+      z.array(ElasticSearchResultsNodeInfoNodesNodeDataModules$inboundSchema),
+    ).optional(),
+    name: z.string().optional(),
+    os: ElasticSearchResultsNodeInfoNodesNodeDataOS$inboundSchema.optional(),
+    roles: z.nullable(z.array(z.string())).optional(),
+    settings:
+      ElasticSearchResultsNodeInfoNodesNodeDataNodeSettings$inboundSchema
+        .optional(),
+    thread_pool_list: z.nullable(
+      z.array(
+        ElasticSearchResultsNodeInfoNodesNodeDataThreadPool$inboundSchema,
+      ),
+    ).optional(),
+    total_indexing_buffer: z.number().int().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_flavor": "buildFlavor",
+      "build_hash": "buildHash",
+      "build_type": "buildType",
+      "ingest_processors": "ingestProcessors",
+      "ip_raw": "ipRaw",
+      "thread_pool_list": "threadPoolList",
+      "total_indexing_buffer": "totalIndexingBuffer",
+    });
+  })
+);
 
 export function elasticSearchResultsNodeInfoNodesNodeDataFromJSON(
   jsonString: string,

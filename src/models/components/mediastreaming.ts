@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,19 +20,21 @@ export const MediaStreaming$inboundSchema: z.ZodType<
   MediaStreaming,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  non_aggregate_control: z.boolean().optional(),
-  rtp_multicast: z.boolean().optional(),
-  rtp_rtsp_tcp: z.boolean().optional(),
-  rtp_tcp: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "non_aggregate_control": "nonAggregateControl",
-    "rtp_multicast": "rtpMulticast",
-    "rtp_rtsp_tcp": "rtpRtspTcp",
-    "rtp_tcp": "rtpTcp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    non_aggregate_control: z.boolean().optional(),
+    rtp_multicast: z.boolean().optional(),
+    rtp_rtsp_tcp: z.boolean().optional(),
+    rtp_tcp: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "non_aggregate_control": "nonAggregateControl",
+      "rtp_multicast": "rtpMulticast",
+      "rtp_rtsp_tcp": "rtpRtspTcp",
+      "rtp_tcp": "rtpTcp",
+    });
+  })
+);
 
 export function mediaStreamingFromJSON(
   jsonString: string,

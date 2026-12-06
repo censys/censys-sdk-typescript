@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,26 +26,28 @@ export type Pptp = {
 };
 
 /** @internal */
-export const Pptp$inboundSchema: z.ZodType<Pptp, z.ZodTypeDef, unknown> = z
-  .object({
-    bearer_message: PptpResponseInfo$inboundSchema.optional(),
-    error_message: PptpResponseInfo$inboundSchema.optional(),
-    firmware: PptpVersion$inboundSchema.optional(),
-    framing_message: PptpResponseInfo$inboundSchema.optional(),
-    hostname: z.string().optional(),
-    maximum_channels: z.number().int().optional(),
-    protocol: PptpVersion$inboundSchema.optional(),
-    result_message: PptpResponseInfo$inboundSchema.optional(),
-    vendor: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "bearer_message": "bearerMessage",
-      "error_message": "errorMessage",
-      "framing_message": "framingMessage",
-      "maximum_channels": "maximumChannels",
-      "result_message": "resultMessage",
-    });
-  });
+export const Pptp$inboundSchema: z.ZodType<Pptp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      bearer_message: PptpResponseInfo$inboundSchema.optional(),
+      error_message: PptpResponseInfo$inboundSchema.optional(),
+      firmware: PptpVersion$inboundSchema.optional(),
+      framing_message: PptpResponseInfo$inboundSchema.optional(),
+      hostname: z.string().optional(),
+      maximum_channels: z.number().int().optional(),
+      protocol: PptpVersion$inboundSchema.optional(),
+      result_message: PptpResponseInfo$inboundSchema.optional(),
+      vendor: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "bearer_message": "bearerMessage",
+        "error_message": "errorMessage",
+        "framing_message": "framingMessage",
+        "maximum_channels": "maximumChannels",
+        "result_message": "resultMessage",
+      });
+    })
+  );
 
 export function pptpFromJSON(
   jsonString: string,

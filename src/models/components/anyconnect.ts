@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -36,19 +36,21 @@ export const AnyConnect$inboundSchema: z.ZodType<
   AnyConnect,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  aggregate_auth_version: z.number().int().optional(),
-  auth_methods: z.nullable(z.array(z.string())).optional(),
-  groups: z.nullable(z.array(z.string())).optional(),
-  raw: z.string().optional(),
-  response_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "aggregate_auth_version": "aggregateAuthVersion",
-    "auth_methods": "authMethods",
-    "response_type": "responseType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    aggregate_auth_version: z.number().int().optional(),
+    auth_methods: z.nullable(z.array(z.string())).optional(),
+    groups: z.nullable(z.array(z.string())).optional(),
+    raw: z.string().optional(),
+    response_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "aggregate_auth_version": "aggregateAuthVersion",
+      "auth_methods": "authMethods",
+      "response_type": "responseType",
+    });
+  })
+);
 
 export function anyConnectFromJSON(
   jsonString: string,

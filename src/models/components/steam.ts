@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { User, User$inboundSchema } from "./user.js";
@@ -36,52 +36,54 @@ export type Steam = {
 };
 
 /** @internal */
-export const Steam$inboundSchema: z.ZodType<Steam, z.ZodTypeDef, unknown> = z
-  .object({
-    broadcasting_active: z.boolean().optional(),
-    connect_port: z.number().int().optional(),
-    content_cache_port: z.number().int().optional(),
-    download_lan_peer_group: z.number().int().optional(),
-    enabled_services: z.number().int().optional(),
-    euniverse: z.number().int().optional(),
-    games_running: z.boolean().optional(),
-    hostname: z.string().optional(),
-    ip_addresses: z.nullable(z.array(z.string())).optional(),
-    is64bit: z.boolean().optional(),
-    mac_addresses: z.nullable(z.array(z.string())).optional(),
-    min_version: z.number().int().optional(),
-    ostype: z.number().int().optional(),
-    public_ip_address: z.string().optional(),
-    remoteplay_active: z.boolean().optional(),
-    screen_locked: z.boolean().optional(),
-    steam_deck: z.boolean().optional(),
-    steam_version: z.string().optional(),
-    supported_services: z.number().int().optional(),
-    users: z.nullable(z.array(User$inboundSchema)).optional(),
-    version: z.number().int().optional(),
-    vr_active: z.boolean().optional(),
-    vr_link_caps: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "broadcasting_active": "broadcastingActive",
-      "connect_port": "connectPort",
-      "content_cache_port": "contentCachePort",
-      "download_lan_peer_group": "downloadLanPeerGroup",
-      "enabled_services": "enabledServices",
-      "games_running": "gamesRunning",
-      "ip_addresses": "ipAddresses",
-      "mac_addresses": "macAddresses",
-      "min_version": "minVersion",
-      "public_ip_address": "publicIpAddress",
-      "remoteplay_active": "remoteplayActive",
-      "screen_locked": "screenLocked",
-      "steam_deck": "steamDeck",
-      "steam_version": "steamVersion",
-      "supported_services": "supportedServices",
-      "vr_active": "vrActive",
-      "vr_link_caps": "vrLinkCaps",
-    });
-  });
+export const Steam$inboundSchema: z.ZodType<Steam, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      broadcasting_active: z.boolean().optional(),
+      connect_port: z.number().int().optional(),
+      content_cache_port: z.number().int().optional(),
+      download_lan_peer_group: z.number().int().optional(),
+      enabled_services: z.number().int().optional(),
+      euniverse: z.number().int().optional(),
+      games_running: z.boolean().optional(),
+      hostname: z.string().optional(),
+      ip_addresses: z.nullable(z.array(z.string())).optional(),
+      is64bit: z.boolean().optional(),
+      mac_addresses: z.nullable(z.array(z.string())).optional(),
+      min_version: z.number().int().optional(),
+      ostype: z.number().int().optional(),
+      public_ip_address: z.string().optional(),
+      remoteplay_active: z.boolean().optional(),
+      screen_locked: z.boolean().optional(),
+      steam_deck: z.boolean().optional(),
+      steam_version: z.string().optional(),
+      supported_services: z.number().int().optional(),
+      users: z.nullable(z.array(User$inboundSchema)).optional(),
+      version: z.number().int().optional(),
+      vr_active: z.boolean().optional(),
+      vr_link_caps: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "broadcasting_active": "broadcastingActive",
+        "connect_port": "connectPort",
+        "content_cache_port": "contentCachePort",
+        "download_lan_peer_group": "downloadLanPeerGroup",
+        "enabled_services": "enabledServices",
+        "games_running": "gamesRunning",
+        "ip_addresses": "ipAddresses",
+        "mac_addresses": "macAddresses",
+        "min_version": "minVersion",
+        "public_ip_address": "publicIpAddress",
+        "remoteplay_active": "remoteplayActive",
+        "screen_locked": "screenLocked",
+        "steam_deck": "steamDeck",
+        "steam_version": "steamVersion",
+        "supported_services": "supportedServices",
+        "vr_active": "vrActive",
+        "vr_link_caps": "vrLinkCaps",
+      });
+    })
+  );
 
 export function steamFromJSON(
   jsonString: string,

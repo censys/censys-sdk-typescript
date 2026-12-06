@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,15 +37,17 @@ export const V3TagsCreateTagRequest$outboundSchema: z.ZodType<
   V3TagsCreateTagRequest$Outbound,
   z.ZodTypeDef,
   V3TagsCreateTagRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  createTagInputBody: components.CreateTagInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    createTagInputBody: "CreateTagInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    createTagInputBody: components.CreateTagInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      createTagInputBody: "CreateTagInputBody",
+    });
+  })
+);
 
 export function v3TagsCreateTagRequestToJSON(
   v3TagsCreateTagRequest: V3TagsCreateTagRequest,
@@ -60,15 +62,17 @@ export const V3TagsCreateTagResponse$inboundSchema: z.ZodType<
   V3TagsCreateTagResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTag$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTag$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsCreateTagResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,16 +24,18 @@ export const ElasticSearchSystemInfo$inboundSchema: z.ZodType<
   ElasticSearchSystemInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cluster_uuid: z.string().optional(),
-  name: z.string().optional(),
-  tagline: z.string().optional(),
-  version: ElasticSearchSystemInfoVer$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cluster_uuid": "clusterUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cluster_uuid: z.string().optional(),
+    name: z.string().optional(),
+    tagline: z.string().optional(),
+    version: ElasticSearchSystemInfoVer$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cluster_uuid": "clusterUuid",
+    });
+  })
+);
 
 export function elasticSearchSystemInfoFromJSON(
   jsonString: string,

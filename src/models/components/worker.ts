@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,17 +16,19 @@ export type Worker = {
 };
 
 /** @internal */
-export const Worker$inboundSchema: z.ZodType<Worker, z.ZodTypeDef, unknown> = z
-  .object({
-    client_id: z.string().optional(),
-    fd: z.string().optional(),
-    functions: z.string().optional(),
-    ip: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "client_id": "clientId",
-    });
-  });
+export const Worker$inboundSchema: z.ZodType<Worker, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      client_id: z.string().optional(),
+      fd: z.string().optional(),
+      functions: z.string().optional(),
+      ip: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "client_id": "clientId",
+      });
+    })
+  );
 
 export function workerFromJSON(
   jsonString: string,

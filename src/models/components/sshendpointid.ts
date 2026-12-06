@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,17 +20,19 @@ export const SshEndpointId$inboundSchema: z.ZodType<
   SshEndpointId,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  comment: z.string().optional(),
-  protocol_version: z.string().optional(),
-  raw: z.string().optional(),
-  software_version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "protocol_version": "protocolVersion",
-    "software_version": "softwareVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    comment: z.string().optional(),
+    protocol_version: z.string().optional(),
+    raw: z.string().optional(),
+    software_version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "protocol_version": "protocolVersion",
+      "software_version": "softwareVersion",
+    });
+  })
+);
 
 export function sshEndpointIdFromJSON(
   jsonString: string,

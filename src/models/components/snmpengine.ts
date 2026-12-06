@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,24 +25,26 @@ export const SnmpEngine$inboundSchema: z.ZodType<
   SnmpEngine,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  engine_boots: z.number().int().optional(),
-  engine_time: z.number().int().optional(),
-  format: z.string().optional(),
-  format_data: z.string().optional(),
-  organization: z.string().optional(),
-  pen: z.number().int().optional(),
-  raw_id: z.string().optional(),
-  rfc3411: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "engine_boots": "engineBoots",
-    "engine_time": "engineTime",
-    "format_data": "formatData",
-    "raw_id": "rawId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    engine_boots: z.number().int().optional(),
+    engine_time: z.number().int().optional(),
+    format: z.string().optional(),
+    format_data: z.string().optional(),
+    organization: z.string().optional(),
+    pen: z.number().int().optional(),
+    raw_id: z.string().optional(),
+    rfc3411: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "engine_boots": "engineBoots",
+      "engine_time": "engineTime",
+      "format_data": "formatData",
+      "raw_id": "rawId",
+    });
+  })
+);
 
 export function snmpEngineFromJSON(
   jsonString: string,

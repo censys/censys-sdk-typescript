@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,18 +16,20 @@ export type X11 = {
 };
 
 /** @internal */
-export const X11$inboundSchema: z.ZodType<X11, z.ZodTypeDef, unknown> = z
-  .object({
-    refusal_reason: z.string().optional(),
-    requires_authentication: z.boolean().optional(),
-    vendor: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "refusal_reason": "refusalReason",
-      "requires_authentication": "requiresAuthentication",
-    });
-  });
+export const X11$inboundSchema: z.ZodType<X11, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      refusal_reason: z.string().optional(),
+      requires_authentication: z.boolean().optional(),
+      vendor: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "refusal_reason": "refusalReason",
+        "requires_authentication": "requiresAuthentication",
+      });
+    })
+  );
 
 export function x11FromJSON(
   jsonString: string,

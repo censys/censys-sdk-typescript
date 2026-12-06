@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CPELifeCycle, CPELifeCycle$inboundSchema } from "./cpelifecycle.js";
@@ -21,21 +21,23 @@ export type Cpe = {
 };
 
 /** @internal */
-export const Cpe$inboundSchema: z.ZodType<Cpe, z.ZodTypeDef, unknown> = z
-  .object({
-    cpe: z.string().optional(),
-    edition: z.string().optional(),
-    life_cycle: CPELifeCycle$inboundSchema.optional(),
-    part: z.string().optional(),
-    product: z.string().optional(),
-    update: z.string().optional(),
-    vendor: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "life_cycle": "lifeCycle",
-    });
-  });
+export const Cpe$inboundSchema: z.ZodType<Cpe, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      cpe: z.string().optional(),
+      edition: z.string().optional(),
+      life_cycle: CPELifeCycle$inboundSchema.optional(),
+      part: z.string().optional(),
+      product: z.string().optional(),
+      update: z.string().optional(),
+      vendor: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "life_cycle": "lifeCycle",
+      });
+    })
+  );
 
 export function cpeFromJSON(
   jsonString: string,

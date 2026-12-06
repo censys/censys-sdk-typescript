@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CenseyeResult, CenseyeResult$inboundSchema } from "./censeyeresult.js";
@@ -25,14 +25,16 @@ export const CenseyeResultsResponse$inboundSchema: z.ZodType<
   CenseyeResultsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  next_page_token: z.string().optional(),
-  results: z.nullable(z.array(CenseyeResult$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    next_page_token: z.string().optional(),
+    results: z.nullable(z.array(CenseyeResult$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+    });
+  })
+);
 
 export function censeyeResultsResponseFromJSON(
   jsonString: string,

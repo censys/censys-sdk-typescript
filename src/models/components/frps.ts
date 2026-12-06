@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,16 +15,18 @@ export type Frps = {
 };
 
 /** @internal */
-export const Frps$inboundSchema: z.ZodType<Frps, z.ZodTypeDef, unknown> = z
-  .object({
-    error: z.string().optional(),
-    run_id: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "run_id": "runId",
-    });
-  });
+export const Frps$inboundSchema: z.ZodType<Frps, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      run_id: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "run_id": "runId",
+      });
+    })
+  );
 
 export function frpsFromJSON(
   jsonString: string,

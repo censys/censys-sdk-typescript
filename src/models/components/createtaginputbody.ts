@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -37,7 +38,7 @@ export type CreateTagInputBody = {
 /** @internal */
 export const CreateTagInputBodyPrivacy$outboundSchema: z.ZodNativeEnum<
   typeof CreateTagInputBodyPrivacy
-> = z.nativeEnum(CreateTagInputBodyPrivacy);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateTagInputBodyPrivacy));
 
 /** @internal */
 export type CreateTagInputBody$Outbound = {
@@ -51,11 +52,13 @@ export const CreateTagInputBody$outboundSchema: z.ZodType<
   CreateTagInputBody$Outbound,
   z.ZodTypeDef,
   CreateTagInputBody
-> = z.object({
-  description: z.string().optional(),
-  name: z.string(),
-  privacy: CreateTagInputBodyPrivacy$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    name: z.string(),
+    privacy: CreateTagInputBodyPrivacy$outboundSchema,
+  })
+);
 
 export function createTagInputBodyToJSON(
   createTagInputBody: CreateTagInputBody,

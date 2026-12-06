@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,26 +28,28 @@ export const ArgocdSettings$inboundSchema: z.ZodType<
   ArgocdSettings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  apps_in_any_namespace_enabled: z.boolean().optional(),
-  exec_enabled: z.boolean().optional(),
-  impersonation_enabled: z.boolean().optional(),
-  installation_id: z.string().optional(),
-  oidc_config: ArgocdSettingsOIDCConfig$inboundSchema.optional(),
-  sync_with_replace_allowed: z.boolean().optional(),
-  url: z.string().optional(),
-  user_logins_disabled: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "apps_in_any_namespace_enabled": "appsInAnyNamespaceEnabled",
-    "exec_enabled": "execEnabled",
-    "impersonation_enabled": "impersonationEnabled",
-    "installation_id": "installationId",
-    "oidc_config": "oidcConfig",
-    "sync_with_replace_allowed": "syncWithReplaceAllowed",
-    "user_logins_disabled": "userLoginsDisabled",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    apps_in_any_namespace_enabled: z.boolean().optional(),
+    exec_enabled: z.boolean().optional(),
+    impersonation_enabled: z.boolean().optional(),
+    installation_id: z.string().optional(),
+    oidc_config: ArgocdSettingsOIDCConfig$inboundSchema.optional(),
+    sync_with_replace_allowed: z.boolean().optional(),
+    url: z.string().optional(),
+    user_logins_disabled: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "apps_in_any_namespace_enabled": "appsInAnyNamespaceEnabled",
+      "exec_enabled": "execEnabled",
+      "impersonation_enabled": "impersonationEnabled",
+      "installation_id": "installationId",
+      "oidc_config": "oidcConfig",
+      "sync_with_replace_allowed": "syncWithReplaceAllowed",
+      "user_logins_disabled": "userLoginsDisabled",
+    });
+  })
+);
 
 export function argocdSettingsFromJSON(
   jsonString: string,

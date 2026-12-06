@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -51,19 +51,21 @@ export const V3GlobaldataAssetWebpropertyTimelineRequest$outboundSchema:
     V3GlobaldataAssetWebpropertyTimelineRequest$Outbound,
     z.ZodTypeDef,
     V3GlobaldataAssetWebpropertyTimelineRequest
-  > = z.object({
-    organizationId: z.string().optional(),
-    webpropertyId: z.string(),
-    startTime: z.date().transform(v => v.toISOString()),
-    endTime: z.date().transform(v => v.toISOString()),
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      webpropertyId: "webproperty_id",
-      startTime: "start_time",
-      endTime: "end_time",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string().optional(),
+      webpropertyId: z.string(),
+      startTime: z.date().transform(v => v.toISOString()),
+      endTime: z.date().transform(v => v.toISOString()),
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        webpropertyId: "webproperty_id",
+        startTime: "start_time",
+        endTime: "end_time",
+      });
+    })
+  );
 
 export function v3GlobaldataAssetWebpropertyTimelineRequestToJSON(
   v3GlobaldataAssetWebpropertyTimelineRequest:
@@ -82,15 +84,17 @@ export const V3GlobaldataAssetWebpropertyTimelineResponse$inboundSchema:
     V3GlobaldataAssetWebpropertyTimelineResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.ResponseEnvelopeWebpropertyTimeline$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Headers: z.record(z.array(z.string())).default({}),
+      Result: components.ResponseEnvelopeWebpropertyTimeline$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    })
+  );
 
 export function v3GlobaldataAssetWebpropertyTimelineResponseFromJSON(
   jsonString: string,

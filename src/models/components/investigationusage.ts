@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -36,20 +36,22 @@ export const InvestigationUsage$inboundSchema: z.ZodType<
   InvestigationUsage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  limit: z.number().int(),
-  next_expire_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  remaining: z.number().int(),
-  used: z.number().int(),
-  window_seconds: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_expire_time": "nextExpireTime",
-    "window_seconds": "windowSeconds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    limit: z.number().int(),
+    next_expire_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    remaining: z.number().int(),
+    used: z.number().int(),
+    window_seconds: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_expire_time": "nextExpireTime",
+      "window_seconds": "windowSeconds",
+    });
+  })
+);
 
 export function investigationUsageFromJSON(
   jsonString: string,

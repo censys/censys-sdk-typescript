@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -95,36 +95,39 @@ export type Dns = {
 
 /** @internal */
 export const RCode$inboundSchema: z.ZodType<RCode, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(RCode);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RCode));
 
 /** @internal */
 export const ServerType$inboundSchema: z.ZodType<
   ServerType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ServerType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ServerType));
 
 /** @internal */
-export const Dns$inboundSchema: z.ZodType<Dns, z.ZodTypeDef, unknown> = z
-  .object({
-    additionals: z.nullable(z.array(DnsResourceRecord$inboundSchema))
-      .optional(),
-    answers: z.nullable(z.array(DnsResourceRecord$inboundSchema)).optional(),
-    authorities: z.nullable(z.array(DnsResourceRecord$inboundSchema))
-      .optional(),
-    edns: DnsEDns$inboundSchema.optional(),
-    questions: z.nullable(z.array(DnsResourceRecord$inboundSchema)).optional(),
-    r_code: RCode$inboundSchema.optional(),
-    resolves_correctly: z.boolean().optional(),
-    server_type: ServerType$inboundSchema.optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "r_code": "rCode",
-      "resolves_correctly": "resolvesCorrectly",
-      "server_type": "serverType",
-    });
-  });
+export const Dns$inboundSchema: z.ZodType<Dns, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      additionals: z.nullable(z.array(DnsResourceRecord$inboundSchema))
+        .optional(),
+      answers: z.nullable(z.array(DnsResourceRecord$inboundSchema)).optional(),
+      authorities: z.nullable(z.array(DnsResourceRecord$inboundSchema))
+        .optional(),
+      edns: DnsEDns$inboundSchema.optional(),
+      questions: z.nullable(z.array(DnsResourceRecord$inboundSchema))
+        .optional(),
+      r_code: RCode$inboundSchema.optional(),
+      resolves_correctly: z.boolean().optional(),
+      server_type: ServerType$inboundSchema.optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "r_code": "rCode",
+        "resolves_correctly": "resolvesCorrectly",
+        "server_type": "serverType",
+      });
+    })
+  );
 
 export function dnsFromJSON(
   jsonString: string,

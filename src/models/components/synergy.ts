@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,17 +16,19 @@ export type Synergy = {
 
 /** @internal */
 export const Synergy$inboundSchema: z.ZodType<Synergy, z.ZodTypeDef, unknown> =
-  z.object({
-    protocol_major: z.number().int().optional(),
-    protocol_minor: z.number().int().optional(),
-    protocol_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "protocol_major": "protocolMajor",
-      "protocol_minor": "protocolMinor",
-      "protocol_version": "protocolVersion",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      protocol_major: z.number().int().optional(),
+      protocol_minor: z.number().int().optional(),
+      protocol_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "protocol_major": "protocolMajor",
+        "protocol_minor": "protocolMinor",
+        "protocol_version": "protocolVersion",
+      });
+    })
+  );
 
 export function synergyFromJSON(
   jsonString: string,

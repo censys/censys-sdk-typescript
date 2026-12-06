@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Export, Export$inboundSchema } from "./export.js";
@@ -16,16 +16,18 @@ export type Nbd = {
 };
 
 /** @internal */
-export const Nbd$inboundSchema: z.ZodType<Nbd, z.ZodTypeDef, unknown> = z
-  .object({
-    exports: z.nullable(z.array(Export$inboundSchema)).optional(),
-    handshake_style: z.string().optional(),
-    policies: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "handshake_style": "handshakeStyle",
-    });
-  });
+export const Nbd$inboundSchema: z.ZodType<Nbd, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      exports: z.nullable(z.array(Export$inboundSchema)).optional(),
+      handshake_style: z.string().optional(),
+      policies: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "handshake_style": "handshakeStyle",
+      });
+    })
+  );
 
 export function nbdFromJSON(
   jsonString: string,

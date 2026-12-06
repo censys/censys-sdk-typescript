@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,16 +28,18 @@ export const CtRecord$inboundSchema: z.ZodType<
   CtRecord,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  added_to_ct_at: z.string().optional(),
-  ct_to_censys_at: z.string().optional(),
-  index: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "added_to_ct_at": "addedToCtAt",
-    "ct_to_censys_at": "ctToCensysAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    added_to_ct_at: z.string().optional(),
+    ct_to_censys_at: z.string().optional(),
+    index: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "added_to_ct_at": "addedToCtAt",
+      "ct_to_censys_at": "ctToCensysAt",
+    });
+  })
+);
 
 export function ctRecordFromJSON(
   jsonString: string,

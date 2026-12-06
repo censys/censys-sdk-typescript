@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -100,49 +100,51 @@ export type Redis = {
 };
 
 /** @internal */
-export const Redis$inboundSchema: z.ZodType<Redis, z.ZodTypeDef, unknown> = z
-  .object({
-    arch_bits: z.string().optional(),
-    auth_response: z.string().optional(),
-    build_id: z.string().optional(),
-    commands: z.nullable(z.array(z.string())).optional(),
-    commands_processed: z.number().int().optional(),
-    connections_received: z.number().int().optional(),
-    gcc_version: z.string().optional(),
-    git_sha1: z.string().optional(),
-    info_response: z.record(z.string()).optional(),
-    major: z.number().int().optional(),
-    mem_allocator: z.string().optional(),
-    minor: z.number().int().optional(),
-    mode: z.string().optional(),
-    nonexistent_response: z.string().optional(),
-    os: z.string().optional(),
-    patch_level: z.number().int().optional(),
-    ping_response: z.string().optional(),
-    quit_response: z.string().optional(),
-    raw_command_output: z.nullable(z.array(RedisRawOutput$inboundSchema))
-      .optional(),
-    uptime: z.number().int().optional(),
-    used_memory: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "arch_bits": "archBits",
-      "auth_response": "authResponse",
-      "build_id": "buildId",
-      "commands_processed": "commandsProcessed",
-      "connections_received": "connectionsReceived",
-      "gcc_version": "gccVersion",
-      "git_sha1": "gitSha1",
-      "info_response": "infoResponse",
-      "mem_allocator": "memAllocator",
-      "nonexistent_response": "nonexistentResponse",
-      "patch_level": "patchLevel",
-      "ping_response": "pingResponse",
-      "quit_response": "quitResponse",
-      "raw_command_output": "rawCommandOutput",
-      "used_memory": "usedMemory",
-    });
-  });
+export const Redis$inboundSchema: z.ZodType<Redis, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      arch_bits: z.string().optional(),
+      auth_response: z.string().optional(),
+      build_id: z.string().optional(),
+      commands: z.nullable(z.array(z.string())).optional(),
+      commands_processed: z.number().int().optional(),
+      connections_received: z.number().int().optional(),
+      gcc_version: z.string().optional(),
+      git_sha1: z.string().optional(),
+      info_response: z.record(z.string()).optional(),
+      major: z.number().int().optional(),
+      mem_allocator: z.string().optional(),
+      minor: z.number().int().optional(),
+      mode: z.string().optional(),
+      nonexistent_response: z.string().optional(),
+      os: z.string().optional(),
+      patch_level: z.number().int().optional(),
+      ping_response: z.string().optional(),
+      quit_response: z.string().optional(),
+      raw_command_output: z.nullable(z.array(RedisRawOutput$inboundSchema))
+        .optional(),
+      uptime: z.number().int().optional(),
+      used_memory: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "arch_bits": "archBits",
+        "auth_response": "authResponse",
+        "build_id": "buildId",
+        "commands_processed": "commandsProcessed",
+        "connections_received": "connectionsReceived",
+        "gcc_version": "gccVersion",
+        "git_sha1": "gitSha1",
+        "info_response": "infoResponse",
+        "mem_allocator": "memAllocator",
+        "nonexistent_response": "nonexistentResponse",
+        "patch_level": "patchLevel",
+        "ping_response": "pingResponse",
+        "quit_response": "quitResponse",
+        "raw_command_output": "rawCommandOutput",
+        "used_memory": "usedMemory",
+      });
+    })
+  );
 
 export function redisFromJSON(
   jsonString: string,

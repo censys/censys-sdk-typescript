@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,14 +24,16 @@ export const KubernetesNodeNodeAddress$inboundSchema: z.ZodType<
   KubernetesNodeNodeAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  address: z.string().optional(),
-  address_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "address_type": "addressType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    address: z.string().optional(),
+    address_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "address_type": "addressType",
+    });
+  })
+);
 
 export function kubernetesNodeNodeAddressFromJSON(
   jsonString: string,

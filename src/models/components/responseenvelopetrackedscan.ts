@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { TrackedScan, TrackedScan$inboundSchema } from "./trackedscan.js";
@@ -17,9 +17,11 @@ export const ResponseEnvelopeTrackedScan$inboundSchema: z.ZodType<
   ResponseEnvelopeTrackedScan,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  result: TrackedScan$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: TrackedScan$inboundSchema.optional(),
+  })
+);
 
 export function responseEnvelopeTrackedScanFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -33,23 +33,26 @@ export const ExtractedEndpointData$inboundSchema: z.ZodType<
   ExtractedEndpointData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  analytics_services: z.nullable(
-    z.array(ExtractedEndpointDataAnalyticsService$inboundSchema),
-  ).optional(),
-  copyrights: z.nullable(z.array(ExtractedEndpointDataCopyright$inboundSchema))
-    .optional(),
-  ip_addresses: z.nullable(z.array(z.string())).optional(),
-  languages: z.nullable(z.array(z.string())).optional(),
-  links: z.nullable(z.array(z.string())).optional(),
-  mac_addresses: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "analytics_services": "analyticsServices",
-    "ip_addresses": "ipAddresses",
-    "mac_addresses": "macAddresses",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    analytics_services: z.nullable(
+      z.array(ExtractedEndpointDataAnalyticsService$inboundSchema),
+    ).optional(),
+    copyrights: z.nullable(
+      z.array(ExtractedEndpointDataCopyright$inboundSchema),
+    ).optional(),
+    ip_addresses: z.nullable(z.array(z.string())).optional(),
+    languages: z.nullable(z.array(z.string())).optional(),
+    links: z.nullable(z.array(z.string())).optional(),
+    mac_addresses: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "analytics_services": "analyticsServices",
+      "ip_addresses": "ipAddresses",
+      "mac_addresses": "macAddresses",
+    });
+  })
+);
 
 export function extractedEndpointDataFromJSON(
   jsonString: string,

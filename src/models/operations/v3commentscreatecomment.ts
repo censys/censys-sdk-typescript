@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,15 +37,17 @@ export const V3CommentsCreateCommentRequest$outboundSchema: z.ZodType<
   V3CommentsCreateCommentRequest$Outbound,
   z.ZodTypeDef,
   V3CommentsCreateCommentRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  createCommentInputBody: components.CreateCommentInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    createCommentInputBody: "CreateCommentInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    createCommentInputBody: components.CreateCommentInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      createCommentInputBody: "CreateCommentInputBody",
+    });
+  })
+);
 
 export function v3CommentsCreateCommentRequestToJSON(
   v3CommentsCreateCommentRequest: V3CommentsCreateCommentRequest,
@@ -62,15 +64,17 @@ export const V3CommentsCreateCommentResponse$inboundSchema: z.ZodType<
   V3CommentsCreateCommentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeComment$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeComment$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CommentsCreateCommentResponseFromJSON(
   jsonString: string,

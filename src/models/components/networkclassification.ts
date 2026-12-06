@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -37,17 +37,19 @@ export const NetworkClassification$inboundSchema: z.ZodType<
   NetworkClassification,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hosting: z.boolean().optional(),
-  mobile: z.boolean().optional(),
-  mobile_info: NetworkMobileInfo$inboundSchema.optional(),
-  satellite: z.boolean().optional(),
-  source: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "mobile_info": "mobileInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hosting: z.boolean().optional(),
+    mobile: z.boolean().optional(),
+    mobile_info: NetworkMobileInfo$inboundSchema.optional(),
+    satellite: z.boolean().optional(),
+    source: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "mobile_info": "mobileInfo",
+    });
+  })
+);
 
 export function networkClassificationFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,28 +21,30 @@ export type Bacnet = {
 };
 
 /** @internal */
-export const Bacnet$inboundSchema: z.ZodType<Bacnet, z.ZodTypeDef, unknown> = z
-  .object({
-    application_software_revision: z.string().optional(),
-    description: z.string().optional(),
-    firmware_revision: z.string().optional(),
-    instance_number: z.number().int().optional(),
-    location: z.string().optional(),
-    model_name: z.string().optional(),
-    object_name: z.string().optional(),
-    vendor_id: z.number().int().optional(),
-    vendor_name: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "application_software_revision": "applicationSoftwareRevision",
-      "firmware_revision": "firmwareRevision",
-      "instance_number": "instanceNumber",
-      "model_name": "modelName",
-      "object_name": "objectName",
-      "vendor_id": "vendorId",
-      "vendor_name": "vendorName",
-    });
-  });
+export const Bacnet$inboundSchema: z.ZodType<Bacnet, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      application_software_revision: z.string().optional(),
+      description: z.string().optional(),
+      firmware_revision: z.string().optional(),
+      instance_number: z.number().int().optional(),
+      location: z.string().optional(),
+      model_name: z.string().optional(),
+      object_name: z.string().optional(),
+      vendor_id: z.number().int().optional(),
+      vendor_name: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "application_software_revision": "applicationSoftwareRevision",
+        "firmware_revision": "firmwareRevision",
+        "instance_number": "instanceNumber",
+        "model_name": "modelName",
+        "object_name": "objectName",
+        "vendor_id": "vendorId",
+        "vendor_name": "vendorName",
+      });
+    })
+  );
 
 export function bacnetFromJSON(
   jsonString: string,

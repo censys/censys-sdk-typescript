@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -60,31 +60,37 @@ export const TagAssignmentAssetType$inboundSchema: z.ZodType<
   TagAssignmentAssetType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TagAssignmentAssetType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TagAssignmentAssetType)
+);
 
 /** @internal */
 export const TagAssignment$inboundSchema: z.ZodType<
   TagAssignment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  asset_id: z.string(),
-  asset_type: TagAssignmentAssetType$inboundSchema,
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  created_by: z.string(),
-  id: z.string(),
-  platform_ref: z.string(),
-  tag_id: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "asset_id": "assetId",
-    "asset_type": "assetType",
-    "created_at": "createdAt",
-    "created_by": "createdBy",
-    "platform_ref": "platformRef",
-    "tag_id": "tagId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    asset_id: z.string(),
+    asset_type: TagAssignmentAssetType$inboundSchema,
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    created_by: z.string(),
+    id: z.string(),
+    platform_ref: z.string(),
+    tag_id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "asset_id": "assetId",
+      "asset_type": "assetType",
+      "created_at": "createdAt",
+      "created_by": "createdBy",
+      "platform_ref": "platformRef",
+      "tag_id": "tagId",
+    });
+  })
+);
 
 export function tagAssignmentFromJSON(
   jsonString: string,

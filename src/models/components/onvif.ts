@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { OnvifHostname, OnvifHostname$inboundSchema } from "./onvifhostname.js";
@@ -15,11 +15,13 @@ export type Onvif = {
 };
 
 /** @internal */
-export const Onvif$inboundSchema: z.ZodType<Onvif, z.ZodTypeDef, unknown> = z
-  .object({
-    hostname: OnvifHostname$inboundSchema.optional(),
-    services: z.nullable(z.array(OnvifService$inboundSchema)).optional(),
-  });
+export const Onvif$inboundSchema: z.ZodType<Onvif, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      hostname: OnvifHostname$inboundSchema.optional(),
+      services: z.nullable(z.array(OnvifService$inboundSchema)).optional(),
+    })
+  );
 
 export function onvifFromJSON(
   jsonString: string,

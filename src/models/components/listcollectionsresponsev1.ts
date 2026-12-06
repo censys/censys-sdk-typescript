@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Collection, Collection$inboundSchema } from "./collection.js";
@@ -19,14 +19,16 @@ export const ListCollectionsResponseV1$inboundSchema: z.ZodType<
   ListCollectionsResponseV1,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  collections: z.nullable(z.array(Collection$inboundSchema)),
-  next_page_token: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    collections: z.nullable(z.array(Collection$inboundSchema)),
+    next_page_token: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+    });
+  })
+);
 
 export function listCollectionsResponseV1FromJSON(
   jsonString: string,

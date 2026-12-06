@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,32 +27,34 @@ export const L2TpAttributeValues$inboundSchema: z.ZodType<
   L2TpAttributeValues,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_code: z.number().int().optional(),
-  error_meaning: z.string().optional(),
-  error_message: z.string().optional(),
-  firmware_revision: z.number().int().optional(),
-  hostname: z.string().optional(),
-  protocol_revision: z.number().int().optional(),
-  protocol_version: z.number().int().optional(),
-  result_code: z.number().int().optional(),
-  result_meaning: z.string().optional(),
-  vendor_name: z.string().optional(),
-  window_size: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_code": "errorCode",
-    "error_meaning": "errorMeaning",
-    "error_message": "errorMessage",
-    "firmware_revision": "firmwareRevision",
-    "protocol_revision": "protocolRevision",
-    "protocol_version": "protocolVersion",
-    "result_code": "resultCode",
-    "result_meaning": "resultMeaning",
-    "vendor_name": "vendorName",
-    "window_size": "windowSize",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_code: z.number().int().optional(),
+    error_meaning: z.string().optional(),
+    error_message: z.string().optional(),
+    firmware_revision: z.number().int().optional(),
+    hostname: z.string().optional(),
+    protocol_revision: z.number().int().optional(),
+    protocol_version: z.number().int().optional(),
+    result_code: z.number().int().optional(),
+    result_meaning: z.string().optional(),
+    vendor_name: z.string().optional(),
+    window_size: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_code": "errorCode",
+      "error_meaning": "errorMeaning",
+      "error_message": "errorMessage",
+      "firmware_revision": "firmwareRevision",
+      "protocol_revision": "protocolRevision",
+      "protocol_version": "protocolVersion",
+      "result_code": "resultCode",
+      "result_meaning": "resultMeaning",
+      "vendor_name": "vendorName",
+      "window_size": "windowSize",
+    });
+  })
+);
 
 export function l2TpAttributeValuesFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,15 +15,17 @@ export type Openvpn = {
 
 /** @internal */
 export const Openvpn$inboundSchema: z.ZodType<Openvpn, z.ZodTypeDef, unknown> =
-  z.object({
-    accepts_v1: z.boolean().optional(),
-    accepts_v2: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "accepts_v1": "acceptsV1",
-      "accepts_v2": "acceptsV2",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accepts_v1: z.boolean().optional(),
+      accepts_v2: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "accepts_v1": "acceptsV1",
+        "accepts_v2": "acceptsV2",
+      });
+    })
+  );
 
 export function openvpnFromJSON(
   jsonString: string,

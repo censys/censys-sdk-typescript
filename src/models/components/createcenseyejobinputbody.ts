@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   CenseyeTarget,
   CenseyeTarget$Outbound,
@@ -23,9 +24,11 @@ export const CreateCenseyeJobInputBody$outboundSchema: z.ZodType<
   CreateCenseyeJobInputBody$Outbound,
   z.ZodTypeDef,
   CreateCenseyeJobInputBody
-> = z.object({
-  target: CenseyeTarget$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    target: CenseyeTarget$outboundSchema,
+  })
+);
 
 export function createCenseyeJobInputBodyToJSON(
   createCenseyeJobInputBody: CreateCenseyeJobInputBody,

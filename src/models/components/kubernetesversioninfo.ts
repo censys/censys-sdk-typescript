@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -49,25 +49,27 @@ export const KubernetesVersionInfo$inboundSchema: z.ZodType<
   KubernetesVersionInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_date: z.string().optional(),
-  compiler: z.string().optional(),
-  git_commit: z.string().optional(),
-  git_tree_state: z.string().optional(),
-  git_version: z.string().optional(),
-  go_version: z.string().optional(),
-  major: z.string().optional(),
-  minor: z.string().optional(),
-  platform: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_date": "buildDate",
-    "git_commit": "gitCommit",
-    "git_tree_state": "gitTreeState",
-    "git_version": "gitVersion",
-    "go_version": "goVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_date: z.string().optional(),
+    compiler: z.string().optional(),
+    git_commit: z.string().optional(),
+    git_tree_state: z.string().optional(),
+    git_version: z.string().optional(),
+    go_version: z.string().optional(),
+    major: z.string().optional(),
+    minor: z.string().optional(),
+    platform: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_date": "buildDate",
+      "git_commit": "gitCommit",
+      "git_tree_state": "gitTreeState",
+      "git_version": "gitVersion",
+      "go_version": "goVersion",
+    });
+  })
+);
 
 export function kubernetesVersionInfoFromJSON(
   jsonString: string,
