@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,20 +23,22 @@ export const MemberlistNodeInfo$inboundSchema: z.ZodType<
   MemberlistNodeInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  delegate_versions: z.nullable(z.array(z.number().int())).optional(),
-  incarnation: z.number().int().optional(),
-  ip: z.string().optional(),
-  meta: z.string().optional(),
-  name: z.string().optional(),
-  port: z.number().int().optional(),
-  protocol_version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "delegate_versions": "delegateVersions",
-    "protocol_version": "protocolVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    delegate_versions: z.nullable(z.array(z.number().int())).optional(),
+    incarnation: z.number().int().optional(),
+    ip: z.string().optional(),
+    meta: z.string().optional(),
+    name: z.string().optional(),
+    port: z.number().int().optional(),
+    protocol_version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "delegate_versions": "delegateVersions",
+      "protocol_version": "protocolVersion",
+    });
+  })
+);
 
 export function memberlistNodeInfoFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,16 +19,18 @@ export const GlusterBrick$inboundSchema: z.ZodType<
   GlusterBrick,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  host_path: z.string().optional(),
-  is_arbiter: z.boolean().optional(),
-  uuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "host_path": "hostPath",
-    "is_arbiter": "isArbiter",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host_path: z.string().optional(),
+    is_arbiter: z.boolean().optional(),
+    uuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "host_path": "hostPath",
+      "is_arbiter": "isArbiter",
+    });
+  })
+);
 
 export function glusterBrickFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { MdnsResult, MdnsResult$inboundSchema } from "./mdnsresult.js";
@@ -16,16 +16,18 @@ export type Mdns = {
 };
 
 /** @internal */
-export const Mdns$inboundSchema: z.ZodType<Mdns, z.ZodTypeDef, unknown> = z
-  .object({
-    multiple_responses: z.boolean().optional(),
-    names: z.nullable(z.array(z.string())).optional(),
-    results: z.nullable(z.array(MdnsResult$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "multiple_responses": "multipleResponses",
-    });
-  });
+export const Mdns$inboundSchema: z.ZodType<Mdns, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      multiple_responses: z.boolean().optional(),
+      names: z.nullable(z.array(z.string())).optional(),
+      results: z.nullable(z.array(MdnsResult$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "multiple_responses": "multipleResponses",
+      });
+    })
+  );
 
 export function mdnsFromJSON(
   jsonString: string,

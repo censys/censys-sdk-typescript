@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -41,22 +41,24 @@ export const ThreatSource$inboundSchema: z.ZodType<
   ThreatSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ThreatSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ThreatSource));
 
 /** @internal */
-export const Threat$inboundSchema: z.ZodType<Threat, z.ZodTypeDef, unknown> = z
-  .object({
-    actors: z.nullable(z.array(ThreatActor$inboundSchema)).optional(),
-    confidence: z.number().optional(),
-    details: ThreatDetails$inboundSchema.optional(),
-    evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
-    id: z.string().optional(),
-    malware: ThreatMalware$inboundSchema.optional(),
-    name: z.string().optional(),
-    source: ThreatSource$inboundSchema.optional(),
-    tactic: z.nullable(z.array(z.string())).optional(),
-    type: z.nullable(z.array(z.string())).optional(),
-  });
+export const Threat$inboundSchema: z.ZodType<Threat, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      actors: z.nullable(z.array(ThreatActor$inboundSchema)).optional(),
+      confidence: z.number().optional(),
+      details: ThreatDetails$inboundSchema.optional(),
+      evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
+      id: z.string().optional(),
+      malware: ThreatMalware$inboundSchema.optional(),
+      name: z.string().optional(),
+      source: ThreatSource$inboundSchema.optional(),
+      tactic: z.nullable(z.array(z.string())).optional(),
+      type: z.nullable(z.array(z.string())).optional(),
+    })
+  );
 
 export function threatFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -79,18 +79,18 @@ export type V3CollectionsListEventsResponse = {
 };
 
 /** @internal */
-export const ChangeTypes$outboundSchema: z.ZodNativeEnum<typeof ChangeTypes> = z
-  .nativeEnum(ChangeTypes);
+export const ChangeTypes$outboundSchema: z.ZodNativeEnum<typeof ChangeTypes> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ChangeTypes));
 
 /** @internal */
 export const AssetChangeTypes$outboundSchema: z.ZodNativeEnum<
   typeof AssetChangeTypes
-> = z.nativeEnum(AssetChangeTypes);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AssetChangeTypes));
 
 /** @internal */
 export const StatusChangeTypes$outboundSchema: z.ZodNativeEnum<
   typeof StatusChangeTypes
-> = z.nativeEnum(StatusChangeTypes);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(StatusChangeTypes));
 
 /** @internal */
 export type V3CollectionsListEventsRequest$Outbound = {
@@ -110,31 +110,33 @@ export const V3CollectionsListEventsRequest$outboundSchema: z.ZodType<
   V3CollectionsListEventsRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsListEventsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  collectionUid: z.string(),
-  pageSize: z.number().int().optional(),
-  pageToken: z.string().optional(),
-  changeTypes: z.nullable(z.array(ChangeTypes$outboundSchema)).optional(),
-  assetChangeTypes: z.nullable(z.array(AssetChangeTypes$outboundSchema))
-    .optional(),
-  statusChangeTypes: z.nullable(z.array(StatusChangeTypes$outboundSchema))
-    .optional(),
-  startTime: z.date().transform(v => v.toISOString()).optional(),
-  endTime: z.date().transform(v => v.toISOString()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    collectionUid: "collection_uid",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    changeTypes: "change_types",
-    assetChangeTypes: "asset_change_types",
-    statusChangeTypes: "status_change_types",
-    startTime: "start_time",
-    endTime: "end_time",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    collectionUid: z.string(),
+    pageSize: z.number().int().optional(),
+    pageToken: z.string().optional(),
+    changeTypes: z.nullable(z.array(ChangeTypes$outboundSchema)).optional(),
+    assetChangeTypes: z.nullable(z.array(AssetChangeTypes$outboundSchema))
+      .optional(),
+    statusChangeTypes: z.nullable(z.array(StatusChangeTypes$outboundSchema))
+      .optional(),
+    startTime: z.date().transform(v => v.toISOString()).optional(),
+    endTime: z.date().transform(v => v.toISOString()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      collectionUid: "collection_uid",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      changeTypes: "change_types",
+      assetChangeTypes: "asset_change_types",
+      statusChangeTypes: "status_change_types",
+      startTime: "start_time",
+      endTime: "end_time",
+    });
+  })
+);
 
 export function v3CollectionsListEventsRequestToJSON(
   v3CollectionsListEventsRequest: V3CollectionsListEventsRequest,
@@ -151,15 +153,17 @@ export const V3CollectionsListEventsResponse$inboundSchema: z.ZodType<
   V3CollectionsListEventsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeCollectionEventsResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeCollectionEventsResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsListEventsResponseFromJSON(
   jsonString: string,

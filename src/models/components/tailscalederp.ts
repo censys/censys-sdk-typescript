@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const TailscaleDerp$inboundSchema: z.ZodType<
   TailscaleDerp,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  public_key: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "public_key": "publicKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    public_key: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "public_key": "publicKey",
+    });
+  })
+);
 
 export function tailscaleDerpFromJSON(
   jsonString: string,

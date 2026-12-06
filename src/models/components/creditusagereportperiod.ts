@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,23 +40,27 @@ export const CreditUsageReportPeriod$inboundSchema: z.ZodType<
   CreditUsageReportPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  credits_added: z.number().int(),
-  credits_consumed: z.number().int(),
-  credits_expired: z.number().int(),
-  end_date: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  start_date: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  transaction_count: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "credits_added": "creditsAdded",
-    "credits_consumed": "creditsConsumed",
-    "credits_expired": "creditsExpired",
-    "end_date": "endDate",
-    "start_date": "startDate",
-    "transaction_count": "transactionCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    credits_added: z.number().int(),
+    credits_consumed: z.number().int(),
+    credits_expired: z.number().int(),
+    end_date: z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    start_date: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    transaction_count: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "credits_added": "creditsAdded",
+      "credits_consumed": "creditsConsumed",
+      "credits_expired": "creditsExpired",
+      "end_date": "endDate",
+      "start_date": "startDate",
+      "transaction_count": "transactionCount",
+    });
+  })
+);
 
 export function creditUsageReportPeriodFromJSON(
   jsonString: string,

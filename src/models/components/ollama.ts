@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { OllamaModel, OllamaModel$inboundSchema } from "./ollamamodel.js";
@@ -16,16 +16,18 @@ export type Ollama = {
 };
 
 /** @internal */
-export const Ollama$inboundSchema: z.ZodType<Ollama, z.ZodTypeDef, unknown> = z
-  .object({
-    models: z.nullable(z.array(OllamaModel$inboundSchema)).optional(),
-    running_models: z.nullable(z.array(OllamaModel$inboundSchema)).optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "running_models": "runningModels",
-    });
-  });
+export const Ollama$inboundSchema: z.ZodType<Ollama, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      models: z.nullable(z.array(OllamaModel$inboundSchema)).optional(),
+      running_models: z.nullable(z.array(OllamaModel$inboundSchema)).optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "running_models": "runningModels",
+      });
+    })
+  );
 
 export function ollamaFromJSON(
   jsonString: string,

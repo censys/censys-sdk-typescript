@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type BulkCreateTagAssignmentsInputBody = {
   /**
@@ -27,14 +28,16 @@ export const BulkCreateTagAssignmentsInputBody$outboundSchema: z.ZodType<
   BulkCreateTagAssignmentsInputBody$Outbound,
   z.ZodTypeDef,
   BulkCreateTagAssignmentsInputBody
-> = z.object({
-  maxAssets: z.number().int().optional(),
-  query: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    maxAssets: "max_assets",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    maxAssets: z.number().int().optional(),
+    query: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      maxAssets: "max_assets",
+    });
+  })
+);
 
 export function bulkCreateTagAssignmentsInputBodyToJSON(
   bulkCreateTagAssignmentsInputBody: BulkCreateTagAssignmentsInputBody,

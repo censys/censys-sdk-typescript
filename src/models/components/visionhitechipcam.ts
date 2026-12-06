@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,25 +28,28 @@ export const VisionhitechIpcam$inboundSchema: z.ZodType<
   VisionhitechIpcam,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  codec: z.string().optional(),
-  constraint_set_flags: z.number().int().optional(),
-  height: z.number().int().optional(),
-  level_idc: z.string().optional(),
-  nal_type: z.nullable(z.array(z.string())).optional(),
-  profile_idc: z.string().optional(),
-  sei_user_data: z.nullable(z.array(VisionhitechIpcamSeiUserData$inboundSchema))
-    .optional(),
-  width: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "constraint_set_flags": "constraintSetFlags",
-    "level_idc": "levelIdc",
-    "nal_type": "nalType",
-    "profile_idc": "profileIdc",
-    "sei_user_data": "seiUserData",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    codec: z.string().optional(),
+    constraint_set_flags: z.number().int().optional(),
+    height: z.number().int().optional(),
+    level_idc: z.string().optional(),
+    nal_type: z.nullable(z.array(z.string())).optional(),
+    profile_idc: z.string().optional(),
+    sei_user_data: z.nullable(
+      z.array(VisionhitechIpcamSeiUserData$inboundSchema),
+    ).optional(),
+    width: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "constraint_set_flags": "constraintSetFlags",
+      "level_idc": "levelIdc",
+      "nal_type": "nalType",
+      "profile_idc": "profileIdc",
+      "sei_user_data": "seiUserData",
+    });
+  })
+);
 
 export function visionhitechIpcamFromJSON(
   jsonString: string,

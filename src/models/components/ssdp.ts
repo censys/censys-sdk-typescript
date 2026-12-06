@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -18,15 +18,17 @@ export type Ssdp = {
 };
 
 /** @internal */
-export const Ssdp$inboundSchema: z.ZodType<Ssdp, z.ZodTypeDef, unknown> = z
-  .object({
-    headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
-    upnp_url: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "upnp_url": "upnpUrl",
-    });
-  });
+export const Ssdp$inboundSchema: z.ZodType<Ssdp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
+      upnp_url: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "upnp_url": "upnpUrl",
+      });
+    })
+  );
 
 export function ssdpFromJSON(
   jsonString: string,

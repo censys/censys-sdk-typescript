@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,25 +25,27 @@ export const Managesieve$inboundSchema: z.ZodType<
   Managesieve,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  implementation: z.string().optional(),
-  language: z.string().optional(),
-  max_redirects: z.number().int().optional(),
-  notify_methods: z.nullable(z.array(z.string())).optional(),
-  ok_greeting: z.string().optional(),
-  sasl_mechanisms: z.nullable(z.array(z.string())).optional(),
-  sieve_extensions: z.nullable(z.array(z.string())).optional(),
-  starttls: z.boolean().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "max_redirects": "maxRedirects",
-    "notify_methods": "notifyMethods",
-    "ok_greeting": "okGreeting",
-    "sasl_mechanisms": "saslMechanisms",
-    "sieve_extensions": "sieveExtensions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    implementation: z.string().optional(),
+    language: z.string().optional(),
+    max_redirects: z.number().int().optional(),
+    notify_methods: z.nullable(z.array(z.string())).optional(),
+    ok_greeting: z.string().optional(),
+    sasl_mechanisms: z.nullable(z.array(z.string())).optional(),
+    sieve_extensions: z.nullable(z.array(z.string())).optional(),
+    starttls: z.boolean().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "max_redirects": "maxRedirects",
+      "notify_methods": "notifyMethods",
+      "ok_greeting": "okGreeting",
+      "sasl_mechanisms": "saslMechanisms",
+      "sieve_extensions": "sieveExtensions",
+    });
+  })
+);
 
 export function managesieveFromJSON(
   jsonString: string,

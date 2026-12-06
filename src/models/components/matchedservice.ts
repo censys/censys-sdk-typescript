@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -30,22 +30,26 @@ export const TransportProtocol$inboundSchema: z.ZodType<
   TransportProtocol,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TransportProtocol);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TransportProtocol)
+);
 
 /** @internal */
 export const MatchedService$inboundSchema: z.ZodType<
   MatchedService,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  port: z.number().int().optional(),
-  protocol: z.string().optional(),
-  transport_protocol: TransportProtocol$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "transport_protocol": "transportProtocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    port: z.number().int().optional(),
+    protocol: z.string().optional(),
+    transport_protocol: TransportProtocol$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "transport_protocol": "transportProtocol",
+    });
+  })
+);
 
 export function matchedServiceFromJSON(
   jsonString: string,

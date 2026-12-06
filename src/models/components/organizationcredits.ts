@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -37,17 +37,19 @@ export const OrganizationCredits$inboundSchema: z.ZodType<
   OrganizationCredits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auto_replenish_config: AutoReplenishConfig$inboundSchema,
-  balance: z.number().int(),
-  credit_expirations: z.nullable(z.array(CreditExpiration$inboundSchema)),
-  uid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "auto_replenish_config": "autoReplenishConfig",
-    "credit_expirations": "creditExpirations",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auto_replenish_config: AutoReplenishConfig$inboundSchema,
+    balance: z.number().int(),
+    credit_expirations: z.nullable(z.array(CreditExpiration$inboundSchema)),
+    uid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auto_replenish_config": "autoReplenishConfig",
+      "credit_expirations": "creditExpirations",
+    });
+  })
+);
 
 export function organizationCreditsFromJSON(
   jsonString: string,

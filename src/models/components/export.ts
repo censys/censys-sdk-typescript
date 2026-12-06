@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,23 +19,25 @@ export type Export = {
 };
 
 /** @internal */
-export const Export$inboundSchema: z.ZodType<Export, z.ZodTypeDef, unknown> = z
-  .object({
-    details: z.string().optional(),
-    max_payload_size: z.number().int().optional(),
-    min_block_size: z.number().int().optional(),
-    name: z.string().optional(),
-    preferred_block_size: z.number().int().optional(),
-    size: z.number().int().optional(),
-    transmit_flags: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "max_payload_size": "maxPayloadSize",
-      "min_block_size": "minBlockSize",
-      "preferred_block_size": "preferredBlockSize",
-      "transmit_flags": "transmitFlags",
-    });
-  });
+export const Export$inboundSchema: z.ZodType<Export, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      details: z.string().optional(),
+      max_payload_size: z.number().int().optional(),
+      min_block_size: z.number().int().optional(),
+      name: z.string().optional(),
+      preferred_block_size: z.number().int().optional(),
+      size: z.number().int().optional(),
+      transmit_flags: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "max_payload_size": "maxPayloadSize",
+        "min_block_size": "minBlockSize",
+        "preferred_block_size": "preferredBlockSize",
+        "transmit_flags": "transmitFlags",
+      });
+    })
+  );
 
 export function exportFromJSON(
   jsonString: string,

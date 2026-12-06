@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Port, Port$inboundSchema } from "./port.js";
@@ -25,24 +25,26 @@ export const RippledPublicResults$inboundSchema: z.ZodType<
   RippledPublicResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_version: z.string().optional(),
-  hostid: z.string().optional(),
-  network_id: z.number().int().optional(),
-  peers: z.number().int().optional(),
-  ports: z.nullable(z.array(Port$inboundSchema)).optional(),
-  pubkey_node: z.string().optional(),
-  server_state: z.string().optional(),
-  validation_quorum: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_version": "buildVersion",
-    "network_id": "networkId",
-    "pubkey_node": "pubkeyNode",
-    "server_state": "serverState",
-    "validation_quorum": "validationQuorum",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_version: z.string().optional(),
+    hostid: z.string().optional(),
+    network_id: z.number().int().optional(),
+    peers: z.number().int().optional(),
+    ports: z.nullable(z.array(Port$inboundSchema)).optional(),
+    pubkey_node: z.string().optional(),
+    server_state: z.string().optional(),
+    validation_quorum: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_version": "buildVersion",
+      "network_id": "networkId",
+      "pubkey_node": "pubkeyNode",
+      "server_state": "serverState",
+      "validation_quorum": "validationQuorum",
+    });
+  })
+);
 
 export function rippledPublicResultsFromJSON(
   jsonString: string,

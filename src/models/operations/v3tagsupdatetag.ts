@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export const V3TagsUpdateTagRequest$outboundSchema: z.ZodType<
   V3TagsUpdateTagRequest$Outbound,
   z.ZodTypeDef,
   V3TagsUpdateTagRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  tagId: z.string(),
-  updateTagInputBody: components.UpdateTagInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    tagId: "tag_id",
-    updateTagInputBody: "UpdateTagInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    tagId: z.string(),
+    updateTagInputBody: components.UpdateTagInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      tagId: "tag_id",
+      updateTagInputBody: "UpdateTagInputBody",
+    });
+  })
+);
 
 export function v3TagsUpdateTagRequestToJSON(
   v3TagsUpdateTagRequest: V3TagsUpdateTagRequest,
@@ -67,15 +69,17 @@ export const V3TagsUpdateTagResponse$inboundSchema: z.ZodType<
   V3TagsUpdateTagResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTag$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTag$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsUpdateTagResponseFromJSON(
   jsonString: string,

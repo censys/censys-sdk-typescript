@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,27 +24,29 @@ export const KnxipDeviceInfo$inboundSchema: z.ZodType<
   KnxipDeviceInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  device_status: z.string().optional(),
-  friendly_name: z.string().optional(),
-  individual_address: z.string().optional(),
-  knx_medium: z.string().optional(),
-  mac_address: z.string().optional(),
-  multicast_address: z.string().optional(),
-  project_installation_id: z.number().int().optional(),
-  serial_number: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_status": "deviceStatus",
-    "friendly_name": "friendlyName",
-    "individual_address": "individualAddress",
-    "knx_medium": "knxMedium",
-    "mac_address": "macAddress",
-    "multicast_address": "multicastAddress",
-    "project_installation_id": "projectInstallationId",
-    "serial_number": "serialNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    device_status: z.string().optional(),
+    friendly_name: z.string().optional(),
+    individual_address: z.string().optional(),
+    knx_medium: z.string().optional(),
+    mac_address: z.string().optional(),
+    multicast_address: z.string().optional(),
+    project_installation_id: z.number().int().optional(),
+    serial_number: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_status": "deviceStatus",
+      "friendly_name": "friendlyName",
+      "individual_address": "individualAddress",
+      "knx_medium": "knxMedium",
+      "mac_address": "macAddress",
+      "multicast_address": "multicastAddress",
+      "project_installation_id": "projectInstallationId",
+      "serial_number": "serialNumber",
+    });
+  })
+);
 
 export function knxipDeviceInfoFromJSON(
   jsonString: string,

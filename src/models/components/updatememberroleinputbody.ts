@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const Roles = {
@@ -19,9 +20,8 @@ export type UpdateMemberRoleInputBody = {
 };
 
 /** @internal */
-export const Roles$outboundSchema: z.ZodNativeEnum<typeof Roles> = z.nativeEnum(
-  Roles,
-);
+export const Roles$outboundSchema: z.ZodNativeEnum<typeof Roles> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Roles));
 
 /** @internal */
 export type UpdateMemberRoleInputBody$Outbound = {
@@ -33,9 +33,11 @@ export const UpdateMemberRoleInputBody$outboundSchema: z.ZodType<
   UpdateMemberRoleInputBody$Outbound,
   z.ZodTypeDef,
   UpdateMemberRoleInputBody
-> = z.object({
-  roles: z.nullable(z.array(Roles$outboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    roles: z.nullable(z.array(Roles$outboundSchema)),
+  })
+);
 
 export function updateMemberRoleInputBodyToJSON(
   updateMemberRoleInputBody: UpdateMemberRoleInputBody,

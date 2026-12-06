@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SetMemberModuleRoleInputBody = {
   /**
@@ -21,9 +22,11 @@ export const SetMemberModuleRoleInputBody$outboundSchema: z.ZodType<
   SetMemberModuleRoleInputBody$Outbound,
   z.ZodTypeDef,
   SetMemberModuleRoleInputBody
-> = z.object({
-  role: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    role: z.string(),
+  })
+);
 
 export function setMemberModuleRoleInputBodyToJSON(
   setMemberModuleRoleInputBody: SetMemberModuleRoleInputBody,

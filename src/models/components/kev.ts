@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -43,20 +43,22 @@ export const KEVSource$inboundSchema: z.ZodType<
   KEVSource,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(KEVSource);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(KEVSource));
 
 /** @internal */
-export const Kev$inboundSchema: z.ZodType<Kev, z.ZodTypeDef, unknown> = z
-  .object({
-    date_added: z.string().optional(),
-    date_due: z.string().optional(),
-    source: KEVSource$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "date_added": "dateAdded",
-      "date_due": "dateDue",
-    });
-  });
+export const Kev$inboundSchema: z.ZodType<Kev, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      date_added: z.string().optional(),
+      date_due: z.string().optional(),
+      source: KEVSource$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "date_added": "dateAdded",
+        "date_due": "dateDue",
+      });
+    })
+  );
 
 export function kevFromJSON(
   jsonString: string,

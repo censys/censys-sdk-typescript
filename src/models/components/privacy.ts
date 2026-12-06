@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -46,21 +46,23 @@ export type Privacy = {
 
 /** @internal */
 export const Privacy$inboundSchema: z.ZodType<Privacy, z.ZodTypeDef, unknown> =
-  z.object({
-    anonymous: z.boolean().optional(),
-    proxy: z.boolean().optional(),
-    relay: z.boolean().optional(),
-    service_provider: z.nullable(z.array(z.string())).optional(),
-    source: z.string().optional(),
-    tor: z.boolean().optional(),
-    tor_info: PrivacyTorInfo$inboundSchema.optional(),
-    vpn: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "service_provider": "serviceProvider",
-      "tor_info": "torInfo",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      anonymous: z.boolean().optional(),
+      proxy: z.boolean().optional(),
+      relay: z.boolean().optional(),
+      service_provider: z.nullable(z.array(z.string())).optional(),
+      source: z.string().optional(),
+      tor: z.boolean().optional(),
+      tor_info: PrivacyTorInfo$inboundSchema.optional(),
+      vpn: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "service_provider": "serviceProvider",
+        "tor_info": "torInfo",
+      });
+    })
+  );
 
 export function privacyFromJSON(
   jsonString: string,

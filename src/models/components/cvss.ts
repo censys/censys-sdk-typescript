@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,12 +24,14 @@ export type Cvss = {
 };
 
 /** @internal */
-export const Cvss$inboundSchema: z.ZodType<Cvss, z.ZodTypeDef, unknown> = z
-  .object({
-    components: CVSSComponents$inboundSchema.optional(),
-    score: z.number().optional(),
-    vector: z.string().optional(),
-  });
+export const Cvss$inboundSchema: z.ZodType<Cvss, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      components: CVSSComponents$inboundSchema.optional(),
+      score: z.number().optional(),
+      vector: z.string().optional(),
+    })
+  );
 
 export function cvssFromJSON(
   jsonString: string,

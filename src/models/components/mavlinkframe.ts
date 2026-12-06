@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,21 +22,23 @@ export const MavlinkFrame$inboundSchema: z.ZodType<
   MavlinkFrame,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  component_id: z.number().int().optional(),
-  message_id: z.number().int().optional(),
-  message_type: z.string().optional(),
-  payload: z.string().optional(),
-  system_id: z.number().int().optional(),
-  version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "component_id": "componentId",
-    "message_id": "messageId",
-    "message_type": "messageType",
-    "system_id": "systemId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    component_id: z.number().int().optional(),
+    message_id: z.number().int().optional(),
+    message_type: z.string().optional(),
+    payload: z.string().optional(),
+    system_id: z.number().int().optional(),
+    version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "component_id": "componentId",
+      "message_id": "messageId",
+      "message_type": "messageType",
+      "system_id": "systemId",
+    });
+  })
+);
 
 export function mavlinkFrameFromJSON(
   jsonString: string,

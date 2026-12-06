@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,20 +18,22 @@ export type Vault = {
 };
 
 /** @internal */
-export const Vault$inboundSchema: z.ZodType<Vault, z.ZodTypeDef, unknown> = z
-  .object({
-    cluster_name: z.string().optional(),
-    enterprise: z.boolean().optional(),
-    initialized: z.boolean().optional(),
-    license_state: z.string().optional(),
-    sealed: z.boolean().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "cluster_name": "clusterName",
-      "license_state": "licenseState",
-    });
-  });
+export const Vault$inboundSchema: z.ZodType<Vault, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      cluster_name: z.string().optional(),
+      enterprise: z.boolean().optional(),
+      initialized: z.boolean().optional(),
+      license_state: z.string().optional(),
+      sealed: z.boolean().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "cluster_name": "clusterName",
+        "license_state": "licenseState",
+      });
+    })
+  );
 
 export function vaultFromJSON(
   jsonString: string,

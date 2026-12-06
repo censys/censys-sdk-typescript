@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,20 +21,22 @@ export const DhcpdiscoverIpAddress$inboundSchema: z.ZodType<
   DhcpdiscoverIpAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  default_gateway: z.string().optional(),
-  dhcp_enable: z.boolean().optional(),
-  ip_address: z.string().optional(),
-  link_local_address: z.string().optional(),
-  subnetmask: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_gateway": "defaultGateway",
-    "dhcp_enable": "dhcpEnable",
-    "ip_address": "ipAddress",
-    "link_local_address": "linkLocalAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    default_gateway: z.string().optional(),
+    dhcp_enable: z.boolean().optional(),
+    ip_address: z.string().optional(),
+    link_local_address: z.string().optional(),
+    subnetmask: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_gateway": "defaultGateway",
+      "dhcp_enable": "dhcpEnable",
+      "ip_address": "ipAddress",
+      "link_local_address": "linkLocalAddress",
+    });
+  })
+);
 
 export function dhcpdiscoverIpAddressFromJSON(
   jsonString: string,

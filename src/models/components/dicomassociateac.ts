@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,15 +18,17 @@ export const DicomAssociateAc$inboundSchema: z.ZodType<
   DicomAssociateAc,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  implementation_class_uid: z.string().optional(),
-  implementation_version_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "implementation_class_uid": "implementationClassUid",
-    "implementation_version_name": "implementationVersionName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    implementation_class_uid: z.string().optional(),
+    implementation_version_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "implementation_class_uid": "implementationClassUid",
+      "implementation_version_name": "implementationVersionName",
+    });
+  })
+);
 
 export function dicomAssociateAcFromJSON(
   jsonString: string,

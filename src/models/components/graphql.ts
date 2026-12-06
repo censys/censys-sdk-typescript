@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,14 +15,16 @@ export type Graphql = {
 
 /** @internal */
 export const Graphql$inboundSchema: z.ZodType<Graphql, z.ZodTypeDef, unknown> =
-  z.object({
-    response: z.string().optional(),
-    supports_introspection: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "supports_introspection": "supportsIntrospection",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      response: z.string().optional(),
+      supports_introspection: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "supports_introspection": "supportsIntrospection",
+      });
+    })
+  );
 
 export function graphqlFromJSON(
   jsonString: string,

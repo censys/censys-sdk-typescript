@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -19,17 +19,19 @@ export type Dcerpc = {
 };
 
 /** @internal */
-export const Dcerpc$inboundSchema: z.ZodType<Dcerpc, z.ZodTypeDef, unknown> = z
-  .object({
-    could_bind: z.boolean().optional(),
-    could_query_epm: z.boolean().optional(),
-    endpoints: z.nullable(z.array(DcerpcEndpoint$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "could_bind": "couldBind",
-      "could_query_epm": "couldQueryEpm",
-    });
-  });
+export const Dcerpc$inboundSchema: z.ZodType<Dcerpc, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      could_bind: z.boolean().optional(),
+      could_query_epm: z.boolean().optional(),
+      endpoints: z.nullable(z.array(DcerpcEndpoint$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "could_bind": "couldBind",
+        "could_query_epm": "couldQueryEpm",
+      });
+    })
+  );
 
 export function dcerpcFromJSON(
   jsonString: string,

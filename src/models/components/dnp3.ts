@@ -3,15 +3,15 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type Dnp3 = {};
 
 /** @internal */
-export const Dnp3$inboundSchema: z.ZodType<Dnp3, z.ZodTypeDef, unknown> = z
-  .object({});
+export const Dnp3$inboundSchema: z.ZodType<Dnp3, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function dnp3FromJSON(
   jsonString: string,

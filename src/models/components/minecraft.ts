@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,20 +21,22 @@ export const Minecraft$inboundSchema: z.ZodType<
   Minecraft,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  motd: z.string().optional(),
-  players_max: z.number().int().optional(),
-  players_online: z.number().int().optional(),
-  protocol_version: z.string().optional(),
-  server_version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "players_max": "playersMax",
-    "players_online": "playersOnline",
-    "protocol_version": "protocolVersion",
-    "server_version": "serverVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    motd: z.string().optional(),
+    players_max: z.number().int().optional(),
+    players_online: z.number().int().optional(),
+    protocol_version: z.string().optional(),
+    server_version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "players_max": "playersMax",
+      "players_online": "playersOnline",
+      "protocol_version": "protocolVersion",
+      "server_version": "serverVersion",
+    });
+  })
+);
 
 export function minecraftFromJSON(
   jsonString: string,

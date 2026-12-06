@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,15 +19,17 @@ export const HostDnsReverseResolution$inboundSchema: z.ZodType<
   HostDnsReverseResolution,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  names: z.nullable(z.array(z.string())).optional(),
-  resolve_time: z.string().optional(),
-  server: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "resolve_time": "resolveTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    names: z.nullable(z.array(z.string())).optional(),
+    resolve_time: z.string().optional(),
+    server: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "resolve_time": "resolveTime",
+    });
+  })
+);
 
 export function hostDnsReverseResolutionFromJSON(
   jsonString: string,

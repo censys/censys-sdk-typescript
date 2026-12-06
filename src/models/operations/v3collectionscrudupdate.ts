@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,20 @@ export const V3CollectionsCrudUpdateRequest$outboundSchema: z.ZodType<
   V3CollectionsCrudUpdateRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsCrudUpdateRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  collectionUid: z.string(),
-  crudUpdateInputBody: components.CrudUpdateInputBody$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    collectionUid: "collection_uid",
-    crudUpdateInputBody: "CrudUpdateInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    collectionUid: z.string(),
+    crudUpdateInputBody: components.CrudUpdateInputBody$outboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      collectionUid: "collection_uid",
+      crudUpdateInputBody: "CrudUpdateInputBody",
+    });
+  })
+);
 
 export function v3CollectionsCrudUpdateRequestToJSON(
   v3CollectionsCrudUpdateRequest: V3CollectionsCrudUpdateRequest,
@@ -69,15 +72,17 @@ export const V3CollectionsCrudUpdateResponse$inboundSchema: z.ZodType<
   V3CollectionsCrudUpdateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeCollection$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeCollection$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsCrudUpdateResponseFromJSON(
   jsonString: string,

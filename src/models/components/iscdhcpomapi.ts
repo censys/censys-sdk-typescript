@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -27,25 +27,27 @@ export const IscDhcpOmapi$inboundSchema: z.ZodType<
   IscDhcpOmapi,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auth_posture: z.string().optional(),
-  message_dict_extra_keys: z.nullable(z.array(z.string())).optional(),
-  object_dict_keys: z.nullable(z.array(z.string())).optional(),
-  object_dict_present: z.boolean().optional(),
-  object_state: z.number().int().optional(),
-  reply_header: IscDhcpOmapiReplyHeader$inboundSchema.optional(),
-  status_message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auth_posture": "authPosture",
-    "message_dict_extra_keys": "messageDictExtraKeys",
-    "object_dict_keys": "objectDictKeys",
-    "object_dict_present": "objectDictPresent",
-    "object_state": "objectState",
-    "reply_header": "replyHeader",
-    "status_message": "statusMessage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auth_posture: z.string().optional(),
+    message_dict_extra_keys: z.nullable(z.array(z.string())).optional(),
+    object_dict_keys: z.nullable(z.array(z.string())).optional(),
+    object_dict_present: z.boolean().optional(),
+    object_state: z.number().int().optional(),
+    reply_header: IscDhcpOmapiReplyHeader$inboundSchema.optional(),
+    status_message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auth_posture": "authPosture",
+      "message_dict_extra_keys": "messageDictExtraKeys",
+      "object_dict_keys": "objectDictKeys",
+      "object_dict_present": "objectDictPresent",
+      "object_state": "objectState",
+      "reply_header": "replyHeader",
+      "status_message": "statusMessage",
+    });
+  })
+);
 
 export function iscDhcpOmapiFromJSON(
   jsonString: string,

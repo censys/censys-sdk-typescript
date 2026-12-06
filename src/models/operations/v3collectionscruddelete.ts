@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -38,15 +38,17 @@ export const V3CollectionsCrudDeleteRequest$outboundSchema: z.ZodType<
   V3CollectionsCrudDeleteRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsCrudDeleteRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  collectionUid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    collectionUid: "collection_uid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    collectionUid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      collectionUid: "collection_uid",
+    });
+  })
+);
 
 export function v3CollectionsCrudDeleteRequestToJSON(
   v3CollectionsCrudDeleteRequest: V3CollectionsCrudDeleteRequest,
@@ -63,13 +65,15 @@ export const V3CollectionsCrudDeleteResponse$inboundSchema: z.ZodType<
   V3CollectionsCrudDeleteResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+    });
+  })
+);
 
 export function v3CollectionsCrudDeleteResponseFromJSON(
   jsonString: string,

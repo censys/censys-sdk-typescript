@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,10 +23,12 @@ export const FieldValuePair$inboundSchema: z.ZodType<
   FieldValuePair,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  field: z.string(),
-  value: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    field: z.string(),
+    value: z.string(),
+  })
+);
 /** @internal */
 export type FieldValuePair$Outbound = {
   field: string;
@@ -38,10 +40,12 @@ export const FieldValuePair$outboundSchema: z.ZodType<
   FieldValuePair$Outbound,
   z.ZodTypeDef,
   FieldValuePair
-> = z.object({
-  field: z.string(),
-  value: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    field: z.string(),
+    value: z.string(),
+  })
+);
 
 export function fieldValuePairToJSON(fieldValuePair: FieldValuePair): string {
   return JSON.stringify(FieldValuePair$outboundSchema.parse(fieldValuePair));

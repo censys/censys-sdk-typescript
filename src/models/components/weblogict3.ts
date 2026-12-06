@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,16 +19,18 @@ export const WeblogicT3$inboundSchema: z.ZodType<
   WeblogicT3,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error: z.string().optional(),
-  error_message: z.string().optional(),
-  weblogic_version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_message": "errorMessage",
-    "weblogic_version": "weblogicVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: z.string().optional(),
+    error_message: z.string().optional(),
+    weblogic_version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_message": "errorMessage",
+      "weblogic_version": "weblogicVersion",
+    });
+  })
+);
 
 export function weblogicT3FromJSON(
   jsonString: string,

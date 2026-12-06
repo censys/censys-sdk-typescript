@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,11 +28,13 @@ export const PcAnywhere$inboundSchema: z.ZodType<
   PcAnywhere,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  nr: z.string().optional(),
-  status: PcAnywhereStatus$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    nr: z.string().optional(),
+    status: PcAnywhereStatus$inboundSchema.optional(),
+  })
+);
 
 export function pcAnywhereFromJSON(
   jsonString: string,

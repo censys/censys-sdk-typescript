@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,16 +23,18 @@ export const KubernetesEndpoint$inboundSchema: z.ZodType<
   KubernetesEndpoint,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  self_link: z.string().optional(),
-  subsets: z.nullable(z.array(KubernetesEndpointSubset$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "self_link": "selfLink",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    self_link: z.string().optional(),
+    subsets: z.nullable(z.array(KubernetesEndpointSubset$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "self_link": "selfLink",
+    });
+  })
+);
 
 export function kubernetesEndpointFromJSON(
   jsonString: string,

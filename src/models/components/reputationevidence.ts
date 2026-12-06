@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -38,25 +38,27 @@ export const ReputationEvidence$inboundSchema: z.ZodType<
   ReputationEvidence,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  additional_fields: z.nullable(
-    z.array(ReputationEvidenceFieldValue$inboundSchema),
-  ).optional(),
-  category: z.string().optional(),
-  evidence_score: z.number().optional(),
-  external_signals: z.nullable(
-    z.array(ReputationEvidenceExternalSignal$inboundSchema),
-  ).optional(),
-  feature: ReputationEvidenceFeature$inboundSchema.optional(),
-  threats: z.nullable(z.array(ReputationEvidenceThreat$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "additional_fields": "additionalFields",
-    "evidence_score": "evidenceScore",
-    "external_signals": "externalSignals",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    additional_fields: z.nullable(
+      z.array(ReputationEvidenceFieldValue$inboundSchema),
+    ).optional(),
+    category: z.string().optional(),
+    evidence_score: z.number().optional(),
+    external_signals: z.nullable(
+      z.array(ReputationEvidenceExternalSignal$inboundSchema),
+    ).optional(),
+    feature: ReputationEvidenceFeature$inboundSchema.optional(),
+    threats: z.nullable(z.array(ReputationEvidenceThreat$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "additional_fields": "additionalFields",
+      "evidence_score": "evidenceScore",
+      "external_signals": "externalSignals",
+    });
+  })
+);
 
 export function reputationEvidenceFromJSON(
   jsonString: string,

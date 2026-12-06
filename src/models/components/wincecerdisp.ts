@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,24 +24,26 @@ export const WinceCerdisp$inboundSchema: z.ZodType<
   WinceCerdisp,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  color_depth_bpp: z.number().int().optional(),
-  device_family: z.string().optional(),
-  device_id: z.string().optional(),
-  flags: z.number().int().optional(),
-  manufacturer: z.string().optional(),
-  screen_height: z.number().int().optional(),
-  screen_width: z.number().int().optional(),
-  selector: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "color_depth_bpp": "colorDepthBpp",
-    "device_family": "deviceFamily",
-    "device_id": "deviceId",
-    "screen_height": "screenHeight",
-    "screen_width": "screenWidth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    color_depth_bpp: z.number().int().optional(),
+    device_family: z.string().optional(),
+    device_id: z.string().optional(),
+    flags: z.number().int().optional(),
+    manufacturer: z.string().optional(),
+    screen_height: z.number().int().optional(),
+    screen_width: z.number().int().optional(),
+    selector: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "color_depth_bpp": "colorDepthBpp",
+      "device_family": "deviceFamily",
+      "device_id": "deviceId",
+      "screen_height": "screenHeight",
+      "screen_width": "screenWidth",
+    });
+  })
+);
 
 export function winceCerdispFromJSON(
   jsonString: string,

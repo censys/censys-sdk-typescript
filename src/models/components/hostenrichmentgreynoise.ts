@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,15 +28,17 @@ export const HostEnrichmentGreynoise$inboundSchema: z.ZodType<
   HostEnrichmentGreynoise,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  actor: z.string().optional(),
-  classification: z.string().optional(),
-  last_observed_time: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_observed_time": "lastObservedTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    actor: z.string().optional(),
+    classification: z.string().optional(),
+    last_observed_time: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_observed_time": "lastObservedTime",
+    });
+  })
+);
 
 export function hostEnrichmentGreynoiseFromJSON(
   jsonString: string,

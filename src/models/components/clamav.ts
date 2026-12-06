@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,18 +15,20 @@ export type Clamav = {
 };
 
 /** @internal */
-export const Clamav$inboundSchema: z.ZodType<Clamav, z.ZodTypeDef, unknown> = z
-  .object({
-    engine_version: z.string().optional(),
-    signature_date: z.string().optional(),
-    signature_version: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "engine_version": "engineVersion",
-      "signature_date": "signatureDate",
-      "signature_version": "signatureVersion",
-    });
-  });
+export const Clamav$inboundSchema: z.ZodType<Clamav, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      engine_version: z.string().optional(),
+      signature_date: z.string().optional(),
+      signature_version: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "engine_version": "engineVersion",
+        "signature_date": "signatureDate",
+        "signature_version": "signatureVersion",
+      });
+    })
+  );
 
 export function clamavFromJSON(
   jsonString: string,

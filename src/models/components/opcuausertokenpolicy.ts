@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,21 +21,23 @@ export const OpcUaUserTokenPolicy$inboundSchema: z.ZodType<
   OpcUaUserTokenPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  issued_token_type: z.string().optional(),
-  issuer_endpoint_url: z.string().optional(),
-  policy_id: z.string().optional(),
-  security_policy_uri: z.string().optional(),
-  token_type: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "issued_token_type": "issuedTokenType",
-    "issuer_endpoint_url": "issuerEndpointUrl",
-    "policy_id": "policyId",
-    "security_policy_uri": "securityPolicyUri",
-    "token_type": "tokenType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    issued_token_type: z.string().optional(),
+    issuer_endpoint_url: z.string().optional(),
+    policy_id: z.string().optional(),
+    security_policy_uri: z.string().optional(),
+    token_type: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "issued_token_type": "issuedTokenType",
+      "issuer_endpoint_url": "issuerEndpointUrl",
+      "policy_id": "policyId",
+      "security_policy_uri": "securityPolicyUri",
+      "token_type": "tokenType",
+    });
+  })
+);
 
 export function opcUaUserTokenPolicyFromJSON(
   jsonString: string,

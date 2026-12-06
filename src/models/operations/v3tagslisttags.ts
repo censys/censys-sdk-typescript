@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -83,11 +83,13 @@ export type V3TagsListTagsResponse = {
 /** @internal */
 export const V3TagsListTagsQueryParamOrderBy$outboundSchema: z.ZodNativeEnum<
   typeof V3TagsListTagsQueryParamOrderBy
-> = z.nativeEnum(V3TagsListTagsQueryParamOrderBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(V3TagsListTagsQueryParamOrderBy)
+);
 
 /** @internal */
-export const Privacy$outboundSchema: z.ZodNativeEnum<typeof Privacy> = z
-  .nativeEnum(Privacy);
+export const Privacy$outboundSchema: z.ZodNativeEnum<typeof Privacy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Privacy));
 
 /** @internal */
 export type V3TagsListTagsRequest$Outbound = {
@@ -105,23 +107,25 @@ export const V3TagsListTagsRequest$outboundSchema: z.ZodType<
   V3TagsListTagsRequest$Outbound,
   z.ZodTypeDef,
   V3TagsListTagsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  pageSize: z.number().int().default(100),
-  pageToken: z.string().optional(),
-  orderBy: V3TagsListTagsQueryParamOrderBy$outboundSchema.default("name_asc"),
-  name: z.string().optional(),
-  createdBy: z.string().optional(),
-  privacy: Privacy$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    orderBy: "order_by",
-    createdBy: "created_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    pageSize: z.number().int().default(100),
+    pageToken: z.string().optional(),
+    orderBy: V3TagsListTagsQueryParamOrderBy$outboundSchema.default("name_asc"),
+    name: z.string().optional(),
+    createdBy: z.string().optional(),
+    privacy: Privacy$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      orderBy: "order_by",
+      createdBy: "created_by",
+    });
+  })
+);
 
 export function v3TagsListTagsRequestToJSON(
   v3TagsListTagsRequest: V3TagsListTagsRequest,
@@ -136,15 +140,17 @@ export const V3TagsListTagsResponse$inboundSchema: z.ZodType<
   V3TagsListTagsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTagsList$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTagsList$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsListTagsResponseFromJSON(
   jsonString: string,

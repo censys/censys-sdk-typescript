@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -56,30 +56,32 @@ export const KeyUsage$inboundSchema: z.ZodType<
   KeyUsage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  certificate_sign: z.boolean().optional(),
-  content_commitment: z.boolean().optional(),
-  crl_sign: z.boolean().optional(),
-  data_encipherment: z.boolean().optional(),
-  decipher_only: z.boolean().optional(),
-  digital_signature: z.boolean().optional(),
-  encipher_only: z.boolean().optional(),
-  key_agreement: z.boolean().optional(),
-  key_encipherment: z.boolean().optional(),
-  value: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "certificate_sign": "certificateSign",
-    "content_commitment": "contentCommitment",
-    "crl_sign": "crlSign",
-    "data_encipherment": "dataEncipherment",
-    "decipher_only": "decipherOnly",
-    "digital_signature": "digitalSignature",
-    "encipher_only": "encipherOnly",
-    "key_agreement": "keyAgreement",
-    "key_encipherment": "keyEncipherment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificate_sign: z.boolean().optional(),
+    content_commitment: z.boolean().optional(),
+    crl_sign: z.boolean().optional(),
+    data_encipherment: z.boolean().optional(),
+    decipher_only: z.boolean().optional(),
+    digital_signature: z.boolean().optional(),
+    encipher_only: z.boolean().optional(),
+    key_agreement: z.boolean().optional(),
+    key_encipherment: z.boolean().optional(),
+    value: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "certificate_sign": "certificateSign",
+      "content_commitment": "contentCommitment",
+      "crl_sign": "crlSign",
+      "data_encipherment": "dataEncipherment",
+      "decipher_only": "decipherOnly",
+      "digital_signature": "digitalSignature",
+      "encipher_only": "encipherOnly",
+      "key_agreement": "keyAgreement",
+      "key_encipherment": "keyEncipherment",
+    });
+  })
+);
 
 export function keyUsageFromJSON(
   jsonString: string,

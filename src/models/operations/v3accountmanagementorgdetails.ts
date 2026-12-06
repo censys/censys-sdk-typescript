@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -41,17 +41,19 @@ export const V3AccountmanagementOrgDetailsRequest$outboundSchema: z.ZodType<
   V3AccountmanagementOrgDetailsRequest$Outbound,
   z.ZodTypeDef,
   V3AccountmanagementOrgDetailsRequest
-> = z.object({
-  organizationId: z.string(),
-  includeModules: z.boolean().default(false),
-  includeMemberCounts: z.boolean().default(false),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    includeModules: "include_modules",
-    includeMemberCounts: "include_member_counts",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string(),
+    includeModules: z.boolean().default(false),
+    includeMemberCounts: z.boolean().default(false),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      includeModules: "include_modules",
+      includeMemberCounts: "include_member_counts",
+    });
+  })
+);
 
 export function v3AccountmanagementOrgDetailsRequestToJSON(
   v3AccountmanagementOrgDetailsRequest: V3AccountmanagementOrgDetailsRequest,
@@ -68,15 +70,17 @@ export const V3AccountmanagementOrgDetailsResponse$inboundSchema: z.ZodType<
   V3AccountmanagementOrgDetailsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeOrganizationDetails$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeOrganizationDetails$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3AccountmanagementOrgDetailsResponseFromJSON(
   jsonString: string,

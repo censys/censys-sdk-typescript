@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,15 +18,17 @@ export const ModbusExceptionResponse$inboundSchema: z.ZodType<
   ModbusExceptionResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  exception_function: z.number().int().optional(),
-  exception_type: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "exception_function": "exceptionFunction",
-    "exception_type": "exceptionType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    exception_function: z.number().int().optional(),
+    exception_type: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "exception_function": "exceptionFunction",
+      "exception_type": "exceptionType",
+    });
+  })
+);
 
 export function modbusExceptionResponseFromJSON(
   jsonString: string,

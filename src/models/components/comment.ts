@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -64,33 +64,35 @@ export const AssetType$inboundSchema: z.ZodType<
   AssetType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AssetType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AssetType));
 
 /** @internal */
 export const Comment$inboundSchema: z.ZodType<Comment, z.ZodTypeDef, unknown> =
-  z.object({
-    asset_id: z.string(),
-    asset_type: AssetType$inboundSchema,
-    body: z.string(),
-    created_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-    created_by: z.string(),
-    id: z.string(),
-    platform_ref: z.string(),
-    updated_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "asset_id": "assetId",
-      "asset_type": "assetType",
-      "created_at": "createdAt",
-      "created_by": "createdBy",
-      "platform_ref": "platformRef",
-      "updated_at": "updatedAt",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      asset_id: z.string(),
+      asset_type: AssetType$inboundSchema,
+      body: z.string(),
+      created_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+      created_by: z.string(),
+      id: z.string(),
+      platform_ref: z.string(),
+      updated_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "asset_id": "assetId",
+        "asset_type": "assetType",
+        "created_at": "createdAt",
+        "created_by": "createdBy",
+        "platform_ref": "platformRef",
+        "updated_at": "updatedAt",
+      });
+    })
+  );
 
 export function commentFromJSON(
   jsonString: string,

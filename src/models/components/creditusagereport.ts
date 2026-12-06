@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -75,36 +75,40 @@ export const Granularity$inboundSchema: z.ZodType<
   Granularity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Granularity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Granularity));
 
 /** @internal */
 export const CreditUsageReport$inboundSchema: z.ZodType<
   CreditUsageReport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  credits_consumed_by_consumer: z.record(z.number().int()).optional(),
-  credits_consumed_by_source: SourceUsageBreakdown$inboundSchema,
-  end_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  granularity: Granularity$inboundSchema.default("daily"),
-  periods: z.nullable(z.array(CreditUsageReportPeriod$inboundSchema)),
-  start_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  total_added: z.number().int(),
-  total_consumed: z.number().int(),
-  total_expired: z.number().int(),
-  transaction_count: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "credits_consumed_by_consumer": "creditsConsumedByConsumer",
-    "credits_consumed_by_source": "creditsConsumedBySource",
-    "end_time": "endTime",
-    "start_time": "startTime",
-    "total_added": "totalAdded",
-    "total_consumed": "totalConsumed",
-    "total_expired": "totalExpired",
-    "transaction_count": "transactionCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    credits_consumed_by_consumer: z.record(z.number().int()).optional(),
+    credits_consumed_by_source: SourceUsageBreakdown$inboundSchema,
+    end_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    granularity: Granularity$inboundSchema.default("daily"),
+    periods: z.nullable(z.array(CreditUsageReportPeriod$inboundSchema)),
+    start_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    total_added: z.number().int(),
+    total_consumed: z.number().int(),
+    total_expired: z.number().int(),
+    transaction_count: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "credits_consumed_by_consumer": "creditsConsumedByConsumer",
+      "credits_consumed_by_source": "creditsConsumedBySource",
+      "end_time": "endTime",
+      "start_time": "startTime",
+      "total_added": "totalAdded",
+      "total_consumed": "totalConsumed",
+      "total_expired": "totalExpired",
+      "transaction_count": "transactionCount",
+    });
+  })
+);
 
 export function creditUsageReportFromJSON(
   jsonString: string,

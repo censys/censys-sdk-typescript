@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,13 +15,15 @@ export type Scpi = {
 };
 
 /** @internal */
-export const Scpi$inboundSchema: z.ZodType<Scpi, z.ZodTypeDef, unknown> = z
-  .object({
-    firmware: z.string().optional(),
-    manufacturer: z.string().optional(),
-    model: z.string().optional(),
-    serial: z.string().optional(),
-  });
+export const Scpi$inboundSchema: z.ZodType<Scpi, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      firmware: z.string().optional(),
+      manufacturer: z.string().optional(),
+      model: z.string().optional(),
+      serial: z.string().optional(),
+    })
+  );
 
 export function scpiFromJSON(
   jsonString: string,

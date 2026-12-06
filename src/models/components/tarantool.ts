@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,31 +27,33 @@ export const Tarantool$inboundSchema: z.ZodType<
   Tarantool,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auth_type: z.string().optional(),
-  error_code: z.number().int().optional(),
-  error_file: z.string().optional(),
-  error_message: z.string().optional(),
-  error_type: z.string().optional(),
-  instance_uuid: z.string().optional(),
-  mode: z.string().optional(),
-  response_error: z.string().optional(),
-  server_features: z.nullable(z.array(z.string())).optional(),
-  server_iproto_version: z.number().int().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auth_type": "authType",
-    "error_code": "errorCode",
-    "error_file": "errorFile",
-    "error_message": "errorMessage",
-    "error_type": "errorType",
-    "instance_uuid": "instanceUuid",
-    "response_error": "responseError",
-    "server_features": "serverFeatures",
-    "server_iproto_version": "serverIprotoVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auth_type: z.string().optional(),
+    error_code: z.number().int().optional(),
+    error_file: z.string().optional(),
+    error_message: z.string().optional(),
+    error_type: z.string().optional(),
+    instance_uuid: z.string().optional(),
+    mode: z.string().optional(),
+    response_error: z.string().optional(),
+    server_features: z.nullable(z.array(z.string())).optional(),
+    server_iproto_version: z.number().int().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auth_type": "authType",
+      "error_code": "errorCode",
+      "error_file": "errorFile",
+      "error_message": "errorMessage",
+      "error_type": "errorType",
+      "instance_uuid": "instanceUuid",
+      "response_error": "responseError",
+      "server_features": "serverFeatures",
+      "server_iproto_version": "serverIprotoVersion",
+    });
+  })
+);
 
 export function tarantoolFromJSON(
   jsonString: string,

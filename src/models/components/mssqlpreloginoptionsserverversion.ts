@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,15 +19,17 @@ export const MssqlPreloginOptionsServerVersion$inboundSchema: z.ZodType<
   MssqlPreloginOptionsServerVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_number: z.number().int().optional(),
-  major: z.number().int().optional(),
-  minor: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_number": "buildNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_number: z.number().int().optional(),
+    major: z.number().int().optional(),
+    minor: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_number": "buildNumber",
+    });
+  })
+);
 
 export function mssqlPreloginOptionsServerVersionFromJSON(
   jsonString: string,

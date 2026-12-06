@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { JenkinsBuild, JenkinsBuild$inboundSchema } from "./jenkinsbuild.js";
@@ -21,16 +21,18 @@ export const JenkinsJob$inboundSchema: z.ZodType<
   JenkinsJob,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  last_build: JenkinsBuild$inboundSchema.optional(),
-  name: z.string().optional(),
-  url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_build": "lastBuild",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    last_build: JenkinsBuild$inboundSchema.optional(),
+    name: z.string().optional(),
+    url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_build": "lastBuild",
+    });
+  })
+);
 
 export function jenkinsJobFromJSON(
   jsonString: string,

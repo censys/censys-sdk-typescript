@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,14 +28,16 @@ export const InvestigationJobsList$inboundSchema: z.ZodType<
   InvestigationJobsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  jobs: z.nullable(z.array(InvestigationJob$inboundSchema)),
-  next_page_token: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    jobs: z.nullable(z.array(InvestigationJob$inboundSchema)),
+    next_page_token: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+    });
+  })
+);
 
 export function investigationJobsListFromJSON(
   jsonString: string,

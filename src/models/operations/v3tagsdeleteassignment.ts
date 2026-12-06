@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -43,17 +43,19 @@ export const V3TagsDeleteAssignmentRequest$outboundSchema: z.ZodType<
   V3TagsDeleteAssignmentRequest$Outbound,
   z.ZodTypeDef,
   V3TagsDeleteAssignmentRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  tagId: z.string(),
-  assignmentId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    tagId: "tag_id",
-    assignmentId: "assignment_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    tagId: z.string(),
+    assignmentId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      tagId: "tag_id",
+      assignmentId: "assignment_id",
+    });
+  })
+);
 
 export function v3TagsDeleteAssignmentRequestToJSON(
   v3TagsDeleteAssignmentRequest: V3TagsDeleteAssignmentRequest,
@@ -70,13 +72,15 @@ export const V3TagsDeleteAssignmentResponse$inboundSchema: z.ZodType<
   V3TagsDeleteAssignmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+    });
+  })
+);
 
 export function v3TagsDeleteAssignmentResponseFromJSON(
   jsonString: string,

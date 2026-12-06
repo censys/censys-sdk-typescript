@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,18 +28,20 @@ export const ElasticSearchResultsNodeInfo$inboundSchema: z.ZodType<
   ElasticSearchResultsNodeInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cluster_combined_info:
-    ElasticSearchResultsNodeInfoClusterCombinedInfo$inboundSchema.optional(),
-  node_info: z.nullable(
-    z.array(ElasticSearchResultsNodeInfoNodes$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cluster_combined_info": "clusterCombinedInfo",
-    "node_info": "nodeInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cluster_combined_info:
+      ElasticSearchResultsNodeInfoClusterCombinedInfo$inboundSchema.optional(),
+    node_info: z.nullable(
+      z.array(ElasticSearchResultsNodeInfoNodes$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cluster_combined_info": "clusterCombinedInfo",
+      "node_info": "nodeInfo",
+    });
+  })
+);
 
 export function elasticSearchResultsNodeInfoFromJSON(
   jsonString: string,

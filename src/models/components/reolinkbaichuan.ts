@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -27,25 +27,27 @@ export const ReolinkBaichuan$inboundSchema: z.ZodType<
   ReolinkBaichuan,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ai_types_observed: z.nullable(z.array(z.string())).optional(),
-  body_length: z.number().int().optional(),
-  channel_count: z.number().int().optional(),
-  channels: z.nullable(z.array(ReolinkBaichuanAlarmChannel$inboundSchema))
-    .optional(),
-  command_id: z.number().int().optional(),
-  raw_xml: z.string().optional(),
-  status_code: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ai_types_observed": "aiTypesObserved",
-    "body_length": "bodyLength",
-    "channel_count": "channelCount",
-    "command_id": "commandId",
-    "raw_xml": "rawXml",
-    "status_code": "statusCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ai_types_observed: z.nullable(z.array(z.string())).optional(),
+    body_length: z.number().int().optional(),
+    channel_count: z.number().int().optional(),
+    channels: z.nullable(z.array(ReolinkBaichuanAlarmChannel$inboundSchema))
+      .optional(),
+    command_id: z.number().int().optional(),
+    raw_xml: z.string().optional(),
+    status_code: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ai_types_observed": "aiTypesObserved",
+      "body_length": "bodyLength",
+      "channel_count": "channelCount",
+      "command_id": "commandId",
+      "raw_xml": "rawXml",
+      "status_code": "statusCode",
+    });
+  })
+);
 
 export function reolinkBaichuanFromJSON(
   jsonString: string,

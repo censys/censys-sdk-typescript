@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -55,20 +55,22 @@ export const V3GlobaldataAssetHostRequest$outboundSchema: z.ZodType<
   V3GlobaldataAssetHostRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataAssetHostRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  hostId: z.string(),
-  atTime: z.date().transform(v => v.toISOString()).optional(),
-  fields: z.string().optional(),
-  excludeFields: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    hostId: "host_id",
-    atTime: "at_time",
-    excludeFields: "exclude_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    hostId: z.string(),
+    atTime: z.date().transform(v => v.toISOString()).optional(),
+    fields: z.string().optional(),
+    excludeFields: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      hostId: "host_id",
+      atTime: "at_time",
+      excludeFields: "exclude_fields",
+    });
+  })
+);
 
 export function v3GlobaldataAssetHostRequestToJSON(
   v3GlobaldataAssetHostRequest: V3GlobaldataAssetHostRequest,
@@ -85,15 +87,17 @@ export const V3GlobaldataAssetHostResponse$inboundSchema: z.ZodType<
   V3GlobaldataAssetHostResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeHostAsset$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeHostAsset$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataAssetHostResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const TwampControl$inboundSchema: z.ZodType<
   TwampControl,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  modes: z.nullable(z.array(z.string())).optional(),
-  process_start_time: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "process_start_time": "processStartTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    modes: z.nullable(z.array(z.string())).optional(),
+    process_start_time: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "process_start_time": "processStartTime",
+    });
+  })
+);
 
 export function twampControlFromJSON(
   jsonString: string,

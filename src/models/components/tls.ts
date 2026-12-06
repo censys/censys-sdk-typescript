@@ -4,12 +4,13 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { TlsChain, TlsChain$inboundSchema } from "./tlschain.js";
+import { TlsGroupProbe, TlsGroupProbe$inboundSchema } from "./tlsgroupprobe.js";
 import {
   TlsVersionData,
   TlsVersionData$inboundSchema,
@@ -41,9 +42,17 @@ export type Tls = {
    */
   cipherSelected?: string | undefined;
   /**
+   * Classical elliptic curve key exchange groups the server accepted at its highest TLS version, e.g. secp384r1. A lower bound: curves are probed in sets and only the curve the server chose is recorded.
+   */
+  eccGroups?: Array<string> | null | undefined;
+  /**
    * The SHA-256 digest of the entire raw certificate. Its unique identifier, which Censys uses to index certificates records.
    */
   fingerprintSha256?: string | undefined;
+  /**
+   * Key exchange probes run against the server, or credited from the scan's own handshake: the groups offered on one connection, in order ("rsa" for the RSA key exchange probe), the group the server chose, and the result.
+   */
+  groupProbes?: Array<TlsGroupProbe> | null | undefined;
   /**
    * The JA3S fingerprint for this service.
    */
@@ -73,30 +82,36 @@ export const VersionSelected$inboundSchema: z.ZodType<
   VersionSelected,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(VersionSelected);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(VersionSelected));
 
 /** @internal */
-export const Tls$inboundSchema: z.ZodType<Tls, z.ZodTypeDef, unknown> = z
-  .object({
-    cipher_selected: z.string().optional(),
-    fingerprint_sha256: z.string().optional(),
-    ja3s: z.string().optional(),
-    ja4s: z.string().optional(),
-    key_exchange_group: z.string().optional(),
-    pqc_groups: z.nullable(z.array(z.string())).optional(),
-    presented_chain: z.nullable(z.array(TlsChain$inboundSchema)).optional(),
-    version_selected: VersionSelected$inboundSchema.optional(),
-    versions: z.nullable(z.array(TlsVersionData$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "cipher_selected": "cipherSelected",
-      "fingerprint_sha256": "fingerprintSha256",
-      "key_exchange_group": "keyExchangeGroup",
-      "pqc_groups": "pqcGroups",
-      "presented_chain": "presentedChain",
-      "version_selected": "versionSelected",
-    });
-  });
+export const Tls$inboundSchema: z.ZodType<Tls, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      cipher_selected: z.string().optional(),
+      ecc_groups: z.nullable(z.array(z.string())).optional(),
+      fingerprint_sha256: z.string().optional(),
+      group_probes: z.nullable(z.array(TlsGroupProbe$inboundSchema)).optional(),
+      ja3s: z.string().optional(),
+      ja4s: z.string().optional(),
+      key_exchange_group: z.string().optional(),
+      pqc_groups: z.nullable(z.array(z.string())).optional(),
+      presented_chain: z.nullable(z.array(TlsChain$inboundSchema)).optional(),
+      version_selected: VersionSelected$inboundSchema.optional(),
+      versions: z.nullable(z.array(TlsVersionData$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "cipher_selected": "cipherSelected",
+        "ecc_groups": "eccGroups",
+        "fingerprint_sha256": "fingerprintSha256",
+        "group_probes": "groupProbes",
+        "key_exchange_group": "keyExchangeGroup",
+        "pqc_groups": "pqcGroups",
+        "presented_chain": "presentedChain",
+        "version_selected": "versionSelected",
+      });
+    })
+  );
 
 export function tlsFromJSON(
   jsonString: string,

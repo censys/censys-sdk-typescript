@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -37,26 +37,28 @@ export const MalloryAI$inboundSchema: z.ZodType<
   MalloryAI,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.string().optional(),
-  first_seen_at: z.string().optional(),
-  last_seen_at: z.string().optional(),
-  observable: MalloryAIObservable$inboundSchema.optional(),
-  opinions: z.nullable(z.array(MalloryAIOpinion$inboundSchema)).optional(),
-  source_count: z.number().int().optional(),
-  updated_at: z.string().optional(),
-  uuid: z.string().optional(),
-  verdict_summary: MalloryAIVerdictSummary$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "first_seen_at": "firstSeenAt",
-    "last_seen_at": "lastSeenAt",
-    "source_count": "sourceCount",
-    "updated_at": "updatedAt",
-    "verdict_summary": "verdictSummary",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.string().optional(),
+    first_seen_at: z.string().optional(),
+    last_seen_at: z.string().optional(),
+    observable: MalloryAIObservable$inboundSchema.optional(),
+    opinions: z.nullable(z.array(MalloryAIOpinion$inboundSchema)).optional(),
+    source_count: z.number().int().optional(),
+    updated_at: z.string().optional(),
+    uuid: z.string().optional(),
+    verdict_summary: MalloryAIVerdictSummary$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "first_seen_at": "firstSeenAt",
+      "last_seen_at": "lastSeenAt",
+      "source_count": "sourceCount",
+      "updated_at": "updatedAt",
+      "verdict_summary": "verdictSummary",
+    });
+  })
+);
 
 export function malloryAIFromJSON(
   jsonString: string,

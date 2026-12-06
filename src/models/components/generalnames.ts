@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -54,28 +54,30 @@ export const GeneralNames$inboundSchema: z.ZodType<
   GeneralNames,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  directory_names: z.nullable(z.array(DistinguishedName$inboundSchema))
-    .optional(),
-  dns_names: z.nullable(z.array(z.string())).optional(),
-  edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema)).optional(),
-  email_addresses: z.nullable(z.array(z.string())).optional(),
-  ip_addresses: z.nullable(z.array(z.string())).optional(),
-  other_names: z.nullable(z.array(OtherName$inboundSchema)).optional(),
-  registered_ids: z.nullable(z.array(z.string())).optional(),
-  uniform_resource_identifiers: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "directory_names": "directoryNames",
-    "dns_names": "dnsNames",
-    "edi_party_names": "ediPartyNames",
-    "email_addresses": "emailAddresses",
-    "ip_addresses": "ipAddresses",
-    "other_names": "otherNames",
-    "registered_ids": "registeredIds",
-    "uniform_resource_identifiers": "uniformResourceIdentifiers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    directory_names: z.nullable(z.array(DistinguishedName$inboundSchema))
+      .optional(),
+    dns_names: z.nullable(z.array(z.string())).optional(),
+    edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema)).optional(),
+    email_addresses: z.nullable(z.array(z.string())).optional(),
+    ip_addresses: z.nullable(z.array(z.string())).optional(),
+    other_names: z.nullable(z.array(OtherName$inboundSchema)).optional(),
+    registered_ids: z.nullable(z.array(z.string())).optional(),
+    uniform_resource_identifiers: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "directory_names": "directoryNames",
+      "dns_names": "dnsNames",
+      "edi_party_names": "ediPartyNames",
+      "email_addresses": "emailAddresses",
+      "ip_addresses": "ipAddresses",
+      "other_names": "otherNames",
+      "registered_ids": "registeredIds",
+      "uniform_resource_identifiers": "uniformResourceIdentifiers",
+    });
+  })
+);
 
 export function generalNamesFromJSON(
   jsonString: string,

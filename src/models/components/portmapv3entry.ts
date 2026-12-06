@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,19 +22,21 @@ export const PortmapV3Entry$inboundSchema: z.ZodType<
   PortmapV3Entry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  network_id: z.string().optional(),
-  owner: z.string().optional(),
-  shorthand: z.string().optional(),
-  universal_address: z.string().optional(),
-  version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "network_id": "networkId",
-    "universal_address": "universalAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    network_id: z.string().optional(),
+    owner: z.string().optional(),
+    shorthand: z.string().optional(),
+    universal_address: z.string().optional(),
+    version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "network_id": "networkId",
+      "universal_address": "universalAddress",
+    });
+  })
+);
 
 export function portmapV3EntryFromJSON(
   jsonString: string,

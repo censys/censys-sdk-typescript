@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const MediaProfile$inboundSchema: z.ZodType<
   MediaProfile,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  max_profile_count: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "max_profile_count": "maxProfileCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    max_profile_count: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "max_profile_count": "maxProfileCount",
+    });
+  })
+);
 
 export function mediaProfileFromJSON(
   jsonString: string,

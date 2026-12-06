@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { SnmpEngine, SnmpEngine$inboundSchema } from "./snmpengine.js";
@@ -24,20 +24,22 @@ export type Snmp = {
 };
 
 /** @internal */
-export const Snmp$inboundSchema: z.ZodType<Snmp, z.ZodTypeDef, unknown> = z
-  .object({
-    engine: SnmpEngine$inboundSchema.optional(),
-    oid_interfaces: SnmpInterfaces$inboundSchema.optional(),
-    oid_physical: SnmpPhysical$inboundSchema.optional(),
-    oid_system: SnmpSystem$inboundSchema.optional(),
-    versions: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "oid_interfaces": "oidInterfaces",
-      "oid_physical": "oidPhysical",
-      "oid_system": "oidSystem",
-    });
-  });
+export const Snmp$inboundSchema: z.ZodType<Snmp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      engine: SnmpEngine$inboundSchema.optional(),
+      oid_interfaces: SnmpInterfaces$inboundSchema.optional(),
+      oid_physical: SnmpPhysical$inboundSchema.optional(),
+      oid_system: SnmpSystem$inboundSchema.optional(),
+      versions: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "oid_interfaces": "oidInterfaces",
+        "oid_physical": "oidPhysical",
+        "oid_system": "oidSystem",
+      });
+    })
+  );
 
 export function snmpFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,21 +23,23 @@ export const TacacsPlus$inboundSchema: z.ZodType<
   TacacsPlus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  data_length: z.number().int().optional(),
-  flags: z.number().int().optional(),
-  obfuscated: z.string().optional(),
-  seq_num: z.number().int().optional(),
-  session_id: z.number().int().optional(),
-  type: z.number().int().optional(),
-  version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "data_length": "dataLength",
-    "seq_num": "seqNum",
-    "session_id": "sessionId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data_length: z.number().int().optional(),
+    flags: z.number().int().optional(),
+    obfuscated: z.string().optional(),
+    seq_num: z.number().int().optional(),
+    session_id: z.number().int().optional(),
+    type: z.number().int().optional(),
+    version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "data_length": "dataLength",
+      "seq_num": "seqNum",
+      "session_id": "sessionId",
+    });
+  })
+);
 
 export function tacacsPlusFromJSON(
   jsonString: string,

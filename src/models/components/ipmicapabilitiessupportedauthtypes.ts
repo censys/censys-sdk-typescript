@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,19 +44,21 @@ export const IpmiCapabilitiesSupportedAuthTypes$inboundSchema: z.ZodType<
   IpmiCapabilitiesSupportedAuthTypes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extended: z.boolean().optional(),
-  md2: z.boolean().optional(),
-  md5: z.boolean().optional(),
-  none: z.boolean().optional(),
-  oem_proprietary: z.boolean().optional(),
-  password: z.boolean().optional(),
-  raw: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "oem_proprietary": "oemProprietary",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extended: z.boolean().optional(),
+    md2: z.boolean().optional(),
+    md5: z.boolean().optional(),
+    none: z.boolean().optional(),
+    oem_proprietary: z.boolean().optional(),
+    password: z.boolean().optional(),
+    raw: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "oem_proprietary": "oemProprietary",
+    });
+  })
+);
 
 export function ipmiCapabilitiesSupportedAuthTypesFromJSON(
   jsonString: string,

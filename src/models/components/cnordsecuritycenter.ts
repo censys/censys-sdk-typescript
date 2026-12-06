@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -27,24 +27,26 @@ export const CnordSecurityCenter$inboundSchema: z.ZodType<
   CnordSecurityCenter,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  events: z.nullable(z.array(CnordSecurityCenterEvent$inboundSchema))
-    .optional(),
-  exposed_subscriber_records: z.number().int().optional(),
-  header_generation: z.string().optional(),
-  license: z.string().optional(),
-  observed_frame_kinds: z.nullable(z.array(z.string())).optional(),
-  record_message_types: z.nullable(z.array(z.number().int())).optional(),
-  station_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "exposed_subscriber_records": "exposedSubscriberRecords",
-    "header_generation": "headerGeneration",
-    "observed_frame_kinds": "observedFrameKinds",
-    "record_message_types": "recordMessageTypes",
-    "station_name": "stationName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    events: z.nullable(z.array(CnordSecurityCenterEvent$inboundSchema))
+      .optional(),
+    exposed_subscriber_records: z.number().int().optional(),
+    header_generation: z.string().optional(),
+    license: z.string().optional(),
+    observed_frame_kinds: z.nullable(z.array(z.string())).optional(),
+    record_message_types: z.nullable(z.array(z.number().int())).optional(),
+    station_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "exposed_subscriber_records": "exposedSubscriberRecords",
+      "header_generation": "headerGeneration",
+      "observed_frame_kinds": "observedFrameKinds",
+      "record_message_types": "recordMessageTypes",
+      "station_name": "stationName",
+    });
+  })
+);
 
 export function cnordSecurityCenterFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { NtlmInfo, NtlmInfo$inboundSchema } from "./ntlminfo.js";
@@ -15,16 +15,18 @@ export type Winrm = {
 };
 
 /** @internal */
-export const Winrm$inboundSchema: z.ZodType<Winrm, z.ZodTypeDef, unknown> = z
-  .object({
-    auth_types: z.nullable(z.array(z.string())).optional(),
-    ntlm_info: NtlmInfo$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "auth_types": "authTypes",
-      "ntlm_info": "ntlmInfo",
-    });
-  });
+export const Winrm$inboundSchema: z.ZodType<Winrm, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth_types: z.nullable(z.array(z.string())).optional(),
+      ntlm_info: NtlmInfo$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "auth_types": "authTypes",
+        "ntlm_info": "ntlmInfo",
+      });
+    })
+  );
 
 export function winrmFromJSON(
   jsonString: string,

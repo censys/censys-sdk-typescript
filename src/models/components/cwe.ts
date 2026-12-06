@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,10 +15,12 @@ export type Cwe = {
 };
 
 /** @internal */
-export const Cwe$inboundSchema: z.ZodType<Cwe, z.ZodTypeDef, unknown> = z
-  .object({
-    entry: z.string().optional(),
-  });
+export const Cwe$inboundSchema: z.ZodType<Cwe, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      entry: z.string().optional(),
+    })
+  );
 
 export function cweFromJSON(
   jsonString: string,

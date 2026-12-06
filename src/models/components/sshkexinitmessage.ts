@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -57,33 +57,35 @@ export const SshKexInitMessage$inboundSchema: z.ZodType<
   SshKexInitMessage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  client_to_server_ciphers: z.nullable(z.array(z.string())).optional(),
-  client_to_server_compression: z.nullable(z.array(z.string())).optional(),
-  client_to_server_languages: z.nullable(z.array(z.string())).optional(),
-  client_to_server_macs: z.nullable(z.array(z.string())).optional(),
-  first_kex_follows: z.boolean().optional(),
-  host_key_algorithms: z.nullable(z.array(z.string())).optional(),
-  kex_algorithms: z.nullable(z.array(z.string())).optional(),
-  server_to_client_ciphers: z.nullable(z.array(z.string())).optional(),
-  server_to_client_compression: z.nullable(z.array(z.string())).optional(),
-  server_to_client_languages: z.nullable(z.array(z.string())).optional(),
-  server_to_client_macs: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "client_to_server_ciphers": "clientToServerCiphers",
-    "client_to_server_compression": "clientToServerCompression",
-    "client_to_server_languages": "clientToServerLanguages",
-    "client_to_server_macs": "clientToServerMacs",
-    "first_kex_follows": "firstKexFollows",
-    "host_key_algorithms": "hostKeyAlgorithms",
-    "kex_algorithms": "kexAlgorithms",
-    "server_to_client_ciphers": "serverToClientCiphers",
-    "server_to_client_compression": "serverToClientCompression",
-    "server_to_client_languages": "serverToClientLanguages",
-    "server_to_client_macs": "serverToClientMacs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    client_to_server_ciphers: z.nullable(z.array(z.string())).optional(),
+    client_to_server_compression: z.nullable(z.array(z.string())).optional(),
+    client_to_server_languages: z.nullable(z.array(z.string())).optional(),
+    client_to_server_macs: z.nullable(z.array(z.string())).optional(),
+    first_kex_follows: z.boolean().optional(),
+    host_key_algorithms: z.nullable(z.array(z.string())).optional(),
+    kex_algorithms: z.nullable(z.array(z.string())).optional(),
+    server_to_client_ciphers: z.nullable(z.array(z.string())).optional(),
+    server_to_client_compression: z.nullable(z.array(z.string())).optional(),
+    server_to_client_languages: z.nullable(z.array(z.string())).optional(),
+    server_to_client_macs: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "client_to_server_ciphers": "clientToServerCiphers",
+      "client_to_server_compression": "clientToServerCompression",
+      "client_to_server_languages": "clientToServerLanguages",
+      "client_to_server_macs": "clientToServerMacs",
+      "first_kex_follows": "firstKexFollows",
+      "host_key_algorithms": "hostKeyAlgorithms",
+      "kex_algorithms": "kexAlgorithms",
+      "server_to_client_ciphers": "serverToClientCiphers",
+      "server_to_client_compression": "serverToClientCompression",
+      "server_to_client_languages": "serverToClientLanguages",
+      "server_to_client_macs": "serverToClientMacs",
+    });
+  })
+);
 
 export function sshKexInitMessageFromJSON(
   jsonString: string,

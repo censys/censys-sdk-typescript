@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,14 +21,16 @@ export const PrometheusTarget$inboundSchema: z.ZodType<
   PrometheusTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  metric_families: z.nullable(z.array(PrometheusMetricFamily$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "metric_families": "metricFamilies",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    metric_families: z.nullable(z.array(PrometheusMetricFamily$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "metric_families": "metricFamilies",
+    });
+  })
+);
 
 export function prometheusTargetFromJSON(
   jsonString: string,

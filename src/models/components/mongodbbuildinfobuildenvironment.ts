@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,27 +25,29 @@ export const MongodbBuildInfoBuildEnvironment$inboundSchema: z.ZodType<
   MongodbBuildInfoBuildEnvironment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cc: z.string().optional(),
-  cc_flags: z.string().optional(),
-  cxx: z.string().optional(),
-  cxx_flags: z.string().optional(),
-  dist_arch: z.string().optional(),
-  dist_mod: z.string().optional(),
-  link_flags: z.string().optional(),
-  target_arch: z.string().optional(),
-  target_os: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cc_flags": "ccFlags",
-    "cxx_flags": "cxxFlags",
-    "dist_arch": "distArch",
-    "dist_mod": "distMod",
-    "link_flags": "linkFlags",
-    "target_arch": "targetArch",
-    "target_os": "targetOs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cc: z.string().optional(),
+    cc_flags: z.string().optional(),
+    cxx: z.string().optional(),
+    cxx_flags: z.string().optional(),
+    dist_arch: z.string().optional(),
+    dist_mod: z.string().optional(),
+    link_flags: z.string().optional(),
+    target_arch: z.string().optional(),
+    target_os: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cc_flags": "ccFlags",
+      "cxx_flags": "cxxFlags",
+      "dist_arch": "distArch",
+      "dist_mod": "distMod",
+      "link_flags": "linkFlags",
+      "target_arch": "targetArch",
+      "target_os": "targetOs",
+    });
+  })
+);
 
 export function mongodbBuildInfoBuildEnvironmentFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { GopherItem, GopherItem$inboundSchema } from "./gopheritem.js";
@@ -15,12 +15,14 @@ export type Gopher = {
 };
 
 /** @internal */
-export const Gopher$inboundSchema: z.ZodType<Gopher, z.ZodTypeDef, unknown> = z
-  .object({
-    body: z.string().optional(),
-    items: z.nullable(z.array(GopherItem$inboundSchema)).optional(),
-    title: z.string().optional(),
-  });
+export const Gopher$inboundSchema: z.ZodType<Gopher, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      body: z.string().optional(),
+      items: z.nullable(z.array(GopherItem$inboundSchema)).optional(),
+      title: z.string().optional(),
+    })
+  );
 
 export function gopherFromJSON(
   jsonString: string,

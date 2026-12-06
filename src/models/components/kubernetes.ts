@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -41,20 +41,22 @@ export const Kubernetes$inboundSchema: z.ZodType<
   Kubernetes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  endpoints: z.nullable(z.array(KubernetesEndpoint$inboundSchema)).optional(),
-  kubernetes_dashboard_found: z.boolean().optional(),
-  nodes: z.nullable(z.array(KubernetesNode$inboundSchema)).optional(),
-  pod_names: z.nullable(z.array(z.string())).optional(),
-  roles: z.nullable(z.array(KubernetesRole$inboundSchema)).optional(),
-  version_info: KubernetesVersionInfo$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "kubernetes_dashboard_found": "kubernetesDashboardFound",
-    "pod_names": "podNames",
-    "version_info": "versionInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endpoints: z.nullable(z.array(KubernetesEndpoint$inboundSchema)).optional(),
+    kubernetes_dashboard_found: z.boolean().optional(),
+    nodes: z.nullable(z.array(KubernetesNode$inboundSchema)).optional(),
+    pod_names: z.nullable(z.array(z.string())).optional(),
+    roles: z.nullable(z.array(KubernetesRole$inboundSchema)).optional(),
+    version_info: KubernetesVersionInfo$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "kubernetes_dashboard_found": "kubernetesDashboardFound",
+      "pod_names": "podNames",
+      "version_info": "versionInfo",
+    });
+  })
+);
 
 export function kubernetesFromJSON(
   jsonString: string,

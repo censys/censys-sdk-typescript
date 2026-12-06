@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -52,29 +52,31 @@ export const PrometheusResponse$inboundSchema: z.ZodType<
   PrometheusResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active_targets: z.nullable(
-    z.array(PrometheusResponseActiveTarget$inboundSchema),
-  ).optional(),
-  all_versions: z.nullable(z.array(z.string())).optional(),
-  config_exposed: z.boolean().optional(),
-  dropped_targets: z.nullable(
-    z.array(PrometheusResponseDroppedTarget$inboundSchema),
-  ).optional(),
-  go_versions: z.nullable(z.array(z.string())).optional(),
-  prometheus_versions: z.nullable(
-    z.array(PrometheusResponsePrometheusVersion$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "active_targets": "activeTargets",
-    "all_versions": "allVersions",
-    "config_exposed": "configExposed",
-    "dropped_targets": "droppedTargets",
-    "go_versions": "goVersions",
-    "prometheus_versions": "prometheusVersions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active_targets: z.nullable(
+      z.array(PrometheusResponseActiveTarget$inboundSchema),
+    ).optional(),
+    all_versions: z.nullable(z.array(z.string())).optional(),
+    config_exposed: z.boolean().optional(),
+    dropped_targets: z.nullable(
+      z.array(PrometheusResponseDroppedTarget$inboundSchema),
+    ).optional(),
+    go_versions: z.nullable(z.array(z.string())).optional(),
+    prometheus_versions: z.nullable(
+      z.array(PrometheusResponsePrometheusVersion$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "active_targets": "activeTargets",
+      "all_versions": "allVersions",
+      "config_exposed": "configExposed",
+      "dropped_targets": "droppedTargets",
+      "go_versions": "goVersions",
+      "prometheus_versions": "prometheusVersions",
+    });
+  })
+);
 
 export function prometheusResponseFromJSON(
   jsonString: string,

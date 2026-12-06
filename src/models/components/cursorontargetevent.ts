@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -41,25 +41,27 @@ export const CursorOnTargetEvent$inboundSchema: z.ZodType<
   CursorOnTargetEvent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  callsign: z.string().optional(),
-  endpoint: z.string().optional(),
-  how: z.string().optional(),
-  point: CursorOnTargetPoint$inboundSchema.optional(),
-  stale: z.string().optional(),
-  start: z.string().optional(),
-  status: CursorOnTargetStatus$inboundSchema.optional(),
-  takv: CursorOnTargetTakv$inboundSchema.optional(),
-  time: z.string().optional(),
-  type: z.string().optional(),
-  uid: z.string().optional(),
-  version: z.string().optional(),
-  video_url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "video_url": "videoUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    callsign: z.string().optional(),
+    endpoint: z.string().optional(),
+    how: z.string().optional(),
+    point: CursorOnTargetPoint$inboundSchema.optional(),
+    stale: z.string().optional(),
+    start: z.string().optional(),
+    status: CursorOnTargetStatus$inboundSchema.optional(),
+    takv: CursorOnTargetTakv$inboundSchema.optional(),
+    time: z.string().optional(),
+    type: z.string().optional(),
+    uid: z.string().optional(),
+    version: z.string().optional(),
+    video_url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "video_url": "videoUrl",
+    });
+  })
+);
 
 export function cursorOnTargetEventFromJSON(
   jsonString: string,

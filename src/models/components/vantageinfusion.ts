@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const VantageInfusion$inboundSchema: z.ZodType<
   VantageInfusion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  equinox_message_type: z.string().optional(),
-  firmware_version: z.string().optional(),
-  host_command_error: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "equinox_message_type": "equinoxMessageType",
-    "firmware_version": "firmwareVersion",
-    "host_command_error": "hostCommandError",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    equinox_message_type: z.string().optional(),
+    firmware_version: z.string().optional(),
+    host_command_error: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "equinox_message_type": "equinoxMessageType",
+      "firmware_version": "firmwareVersion",
+      "host_command_error": "hostCommandError",
+    });
+  })
+);
 
 export function vantageInfusionFromJSON(
   jsonString: string,

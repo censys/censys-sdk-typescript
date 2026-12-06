@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -50,32 +50,36 @@ export const JarmScanTransportProtocol$inboundSchema: z.ZodType<
   JarmScanTransportProtocol,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(JarmScanTransportProtocol);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(JarmScanTransportProtocol)
+);
 
 /** @internal */
 export const JarmScan$inboundSchema: z.ZodType<
   JarmScan,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cipher_and_version_fingerprint: z.string().optional(),
-  fingerprint: z.string().optional(),
-  hostname: z.string().optional(),
-  ip: z.string().optional(),
-  is_success: z.boolean().optional(),
-  port: z.number().int().optional(),
-  scan_time: z.string().optional(),
-  tls_extensions_sha256: z.string().optional(),
-  transport_protocol: JarmScanTransportProtocol$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cipher_and_version_fingerprint": "cipherAndVersionFingerprint",
-    "is_success": "isSuccess",
-    "scan_time": "scanTime",
-    "tls_extensions_sha256": "tlsExtensionsSha256",
-    "transport_protocol": "transportProtocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cipher_and_version_fingerprint: z.string().optional(),
+    fingerprint: z.string().optional(),
+    hostname: z.string().optional(),
+    ip: z.string().optional(),
+    is_success: z.boolean().optional(),
+    port: z.number().int().optional(),
+    scan_time: z.string().optional(),
+    tls_extensions_sha256: z.string().optional(),
+    transport_protocol: JarmScanTransportProtocol$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cipher_and_version_fingerprint": "cipherAndVersionFingerprint",
+      "is_success": "isSuccess",
+      "scan_time": "scanTime",
+      "tls_extensions_sha256": "tlsExtensionsSha256",
+      "transport_protocol": "transportProtocol",
+    });
+  })
+);
 
 export function jarmScanFromJSON(
   jsonString: string,

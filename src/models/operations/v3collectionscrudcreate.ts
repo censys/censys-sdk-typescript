@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,15 +37,18 @@ export const V3CollectionsCrudCreateRequest$outboundSchema: z.ZodType<
   V3CollectionsCrudCreateRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsCrudCreateRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  crudCreateInputBody: components.CrudCreateInputBody$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    crudCreateInputBody: "CrudCreateInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    crudCreateInputBody: components.CrudCreateInputBody$outboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      crudCreateInputBody: "CrudCreateInputBody",
+    });
+  })
+);
 
 export function v3CollectionsCrudCreateRequestToJSON(
   v3CollectionsCrudCreateRequest: V3CollectionsCrudCreateRequest,
@@ -62,15 +65,17 @@ export const V3CollectionsCrudCreateResponse$inboundSchema: z.ZodType<
   V3CollectionsCrudCreateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeCollection$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeCollection$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsCrudCreateResponseFromJSON(
   jsonString: string,

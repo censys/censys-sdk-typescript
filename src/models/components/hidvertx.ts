@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,21 +23,23 @@ export const HidVertx$inboundSchema: z.ZodType<
   HidVertx,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  firmware_date: z.string().optional(),
-  id: z.string().optional(),
-  ip: z.string().optional(),
-  mac_address: z.string().optional(),
-  make_model: z.string().optional(),
-  model: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "firmware_date": "firmwareDate",
-    "mac_address": "macAddress",
-    "make_model": "makeModel",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firmware_date: z.string().optional(),
+    id: z.string().optional(),
+    ip: z.string().optional(),
+    mac_address: z.string().optional(),
+    make_model: z.string().optional(),
+    model: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "firmware_date": "firmwareDate",
+      "mac_address": "macAddress",
+      "make_model": "makeModel",
+    });
+  })
+);
 
 export function hidVertxFromJSON(
   jsonString: string,

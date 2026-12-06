@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,15 +24,17 @@ export const IpmiCapabilitiesExtendedCapabilities$inboundSchema: z.ZodType<
   IpmiCapabilitiesExtendedCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  supports_ipmi_v1_5: z.boolean().optional(),
-  supports_ipmi_v2_0: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "supports_ipmi_v1_5": "supportsIpmiV15",
-    "supports_ipmi_v2_0": "supportsIpmiV20",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    supports_ipmi_v1_5: z.boolean().optional(),
+    supports_ipmi_v2_0: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "supports_ipmi_v1_5": "supportsIpmiV15",
+      "supports_ipmi_v2_0": "supportsIpmiV20",
+    });
+  })
+);
 
 export function ipmiCapabilitiesExtendedCapabilitiesFromJSON(
   jsonString: string,

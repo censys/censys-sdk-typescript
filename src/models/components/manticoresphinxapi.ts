@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,17 +23,19 @@ export const ManticoreSphinxapi$inboundSchema: z.ZodType<
   ManticoreSphinxapi,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  release_band: z.string().optional(),
-  status: z.nullable(z.array(ManticoreSphinxapiStatusEntry$inboundSchema))
-    .optional(),
-  status_row_count: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "release_band": "releaseBand",
-    "status_row_count": "statusRowCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    release_band: z.string().optional(),
+    status: z.nullable(z.array(ManticoreSphinxapiStatusEntry$inboundSchema))
+      .optional(),
+    status_row_count: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "release_band": "releaseBand",
+      "status_row_count": "statusRowCount",
+    });
+  })
+);
 
 export function manticoreSphinxapiFromJSON(
   jsonString: string,

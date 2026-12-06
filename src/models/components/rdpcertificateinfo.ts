@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,15 +22,17 @@ export const RdpCertificateInfo$inboundSchema: z.ZodType<
   RdpCertificateInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  internal_x509_chain_fps: z.nullable(z.array(z.string())).optional(),
-  proprietary_rsa_key: RdpEmbeddedRSACert$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "internal_x509_chain_fps": "internalX509ChainFps",
-    "proprietary_rsa_key": "proprietaryRsaKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    internal_x509_chain_fps: z.nullable(z.array(z.string())).optional(),
+    proprietary_rsa_key: RdpEmbeddedRSACert$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "internal_x509_chain_fps": "internalX509ChainFps",
+      "proprietary_rsa_key": "proprietaryRsaKey",
+    });
+  })
+);
 
 export function rdpCertificateInfoFromJSON(
   jsonString: string,

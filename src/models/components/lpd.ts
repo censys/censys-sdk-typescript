@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { LpdMessage, LpdMessage$inboundSchema } from "./lpdmessage.js";
@@ -20,22 +20,24 @@ export type Lpd = {
 };
 
 /** @internal */
-export const Lpd$inboundSchema: z.ZodType<Lpd, z.ZodTypeDef, unknown> = z
-  .object({
-    jobs: LpdMessage$inboundSchema.optional(),
-    long_state: z.string().optional(),
-    lpd_message: LpdMessage$inboundSchema.optional(),
-    printer: z.string().optional(),
-    raw: z.string().optional(),
-    short_state: z.string().optional(),
-    text: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "long_state": "longState",
-      "lpd_message": "lpdMessage",
-      "short_state": "shortState",
-    });
-  });
+export const Lpd$inboundSchema: z.ZodType<Lpd, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      jobs: LpdMessage$inboundSchema.optional(),
+      long_state: z.string().optional(),
+      lpd_message: LpdMessage$inboundSchema.optional(),
+      printer: z.string().optional(),
+      raw: z.string().optional(),
+      short_state: z.string().optional(),
+      text: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "long_state": "longState",
+        "lpd_message": "lpdMessage",
+        "short_state": "shortState",
+      });
+    })
+  );
 
 export function lpdFromJSON(
   jsonString: string,

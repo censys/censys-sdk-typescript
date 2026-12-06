@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -76,37 +76,41 @@ export const DnsResolutionRangeRecordRecordType$inboundSchema: z.ZodType<
   DnsResolutionRangeRecordRecordType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(DnsResolutionRangeRecordRecordType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DnsResolutionRangeRecordRecordType)
+);
 
 /** @internal */
 export const DnsResolutionRangeRecord$inboundSchema: z.ZodType<
   DnsResolutionRangeRecord,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  first_observed: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  ip: z.string().optional(),
-  last_observed: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  mail_server: z.string().optional(),
-  mname: z.string().optional(),
-  name_server: z.string().optional(),
-  priority: z.number().int().optional(),
-  record_type: DnsResolutionRangeRecordRecordType$inboundSchema,
-  rname: z.string().optional(),
-  value: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_observed": "firstObserved",
-    "last_observed": "lastObserved",
-    "mail_server": "mailServer",
-    "name_server": "nameServer",
-    "record_type": "recordType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    first_observed: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    ip: z.string().optional(),
+    last_observed: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    mail_server: z.string().optional(),
+    mname: z.string().optional(),
+    name_server: z.string().optional(),
+    priority: z.number().int().optional(),
+    record_type: DnsResolutionRangeRecordRecordType$inboundSchema,
+    rname: z.string().optional(),
+    value: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_observed": "firstObserved",
+      "last_observed": "lastObserved",
+      "mail_server": "mailServer",
+      "name_server": "nameServer",
+      "record_type": "recordType",
+    });
+  })
+);
 
 export function dnsResolutionRangeRecordFromJSON(
   jsonString: string,

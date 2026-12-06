@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -43,18 +43,22 @@ export const DnsResourceRecordType$inboundSchema: z.ZodType<
   DnsResourceRecordType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(DnsResourceRecordType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DnsResourceRecordType)
+);
 
 /** @internal */
 export const DnsResourceRecord$inboundSchema: z.ZodType<
   DnsResourceRecord,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  response: z.string().optional(),
-  type: DnsResourceRecordType$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    response: z.string().optional(),
+    type: DnsResourceRecordType$inboundSchema.optional(),
+  })
+);
 
 export function dnsResourceRecordFromJSON(
   jsonString: string,

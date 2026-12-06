@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Label, Label$inboundSchema } from "./label.js";
@@ -23,17 +23,19 @@ export const HostEnrichmentService$inboundSchema: z.ZodType<
   HostEnrichmentService,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  labels: z.nullable(z.array(Label$inboundSchema)).optional(),
-  port: z.number().int().optional(),
-  protocol: z.string().optional(),
-  scan_time: z.string().optional(),
-  threats: z.nullable(z.array(Threat$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "scan_time": "scanTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    labels: z.nullable(z.array(Label$inboundSchema)).optional(),
+    port: z.number().int().optional(),
+    protocol: z.string().optional(),
+    scan_time: z.string().optional(),
+    threats: z.nullable(z.array(Threat$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "scan_time": "scanTime",
+    });
+  })
+);
 
 export function hostEnrichmentServiceFromJSON(
   jsonString: string,

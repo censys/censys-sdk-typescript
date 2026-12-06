@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,23 +23,25 @@ export type Rtmp = {
 };
 
 /** @internal */
-export const Rtmp$inboundSchema: z.ZodType<Rtmp, z.ZodTypeDef, unknown> = z
-  .object({
-    capabilities: z.number().int().optional(),
-    mode: z.number().int().optional(),
-    peer_bandwidth: z.number().int().optional(),
-    protocol_version: z.number().int().optional(),
-    server_software: z.string().optional(),
-    status: RtmpConnectStatus$inboundSchema.optional(),
-    window_acknowledgement_size: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "peer_bandwidth": "peerBandwidth",
-      "protocol_version": "protocolVersion",
-      "server_software": "serverSoftware",
-      "window_acknowledgement_size": "windowAcknowledgementSize",
-    });
-  });
+export const Rtmp$inboundSchema: z.ZodType<Rtmp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      capabilities: z.number().int().optional(),
+      mode: z.number().int().optional(),
+      peer_bandwidth: z.number().int().optional(),
+      protocol_version: z.number().int().optional(),
+      server_software: z.string().optional(),
+      status: RtmpConnectStatus$inboundSchema.optional(),
+      window_acknowledgement_size: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "peer_bandwidth": "peerBandwidth",
+        "protocol_version": "protocolVersion",
+        "server_software": "serverSoftware",
+        "window_acknowledgement_size": "windowAcknowledgementSize",
+      });
+    })
+  );
 
 export function rtmpFromJSON(
   jsonString: string,

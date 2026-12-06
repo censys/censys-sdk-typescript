@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   CountCondition,
   CountCondition$Outbound,
@@ -32,14 +33,16 @@ export const SearchValueCountsInputBody$outboundSchema: z.ZodType<
   SearchValueCountsInputBody$Outbound,
   z.ZodTypeDef,
   SearchValueCountsInputBody
-> = z.object({
-  andCountConditions: z.nullable(z.array(CountCondition$outboundSchema)),
-  query: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    andCountConditions: "and_count_conditions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    andCountConditions: z.nullable(z.array(CountCondition$outboundSchema)),
+    query: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      andCountConditions: "and_count_conditions",
+    });
+  })
+);
 
 export function searchValueCountsInputBodyToJSON(
   searchValueCountsInputBody: SearchValueCountsInputBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,15 +18,17 @@ export const AuthorityInfoAccess$inboundSchema: z.ZodType<
   AuthorityInfoAccess,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  issuer_urls: z.nullable(z.array(z.string())).optional(),
-  ocsp_urls: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "issuer_urls": "issuerUrls",
-    "ocsp_urls": "ocspUrls",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    issuer_urls: z.nullable(z.array(z.string())).optional(),
+    ocsp_urls: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "issuer_urls": "issuerUrls",
+      "ocsp_urls": "ocspUrls",
+    });
+  })
+);
 
 export function authorityInfoAccessFromJSON(
   jsonString: string,

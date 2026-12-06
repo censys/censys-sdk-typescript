@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,25 +19,27 @@ export type Dlt = {
 };
 
 /** @internal */
-export const Dlt$inboundSchema: z.ZodType<Dlt, z.ZodTypeDef, unknown> = z
-  .object({
-    application_id: z.string().optional(),
-    context_id: z.string().optional(),
-    ecu_id: z.string().optional(),
-    htyp_flags: z.nullable(z.array(z.string())).optional(),
-    message_type_info_name: z.string().optional(),
-    message_type_name: z.string().optional(),
-    verbose: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "application_id": "applicationId",
-      "context_id": "contextId",
-      "ecu_id": "ecuId",
-      "htyp_flags": "htypFlags",
-      "message_type_info_name": "messageTypeInfoName",
-      "message_type_name": "messageTypeName",
-    });
-  });
+export const Dlt$inboundSchema: z.ZodType<Dlt, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      application_id: z.string().optional(),
+      context_id: z.string().optional(),
+      ecu_id: z.string().optional(),
+      htyp_flags: z.nullable(z.array(z.string())).optional(),
+      message_type_info_name: z.string().optional(),
+      message_type_name: z.string().optional(),
+      verbose: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "application_id": "applicationId",
+        "context_id": "contextId",
+        "ecu_id": "ecuId",
+        "htyp_flags": "htypFlags",
+        "message_type_info_name": "messageTypeInfoName",
+        "message_type_name": "messageTypeName",
+      });
+    })
+  );
 
 export function dltFromJSON(
   jsonString: string,

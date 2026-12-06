@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -29,16 +29,19 @@ export const MongodbBuildInfo$inboundSchema: z.ZodType<
   MongodbBuildInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_environment: MongodbBuildInfoBuildEnvironment$inboundSchema.optional(),
-  git_version: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_environment": "buildEnvironment",
-    "git_version": "gitVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_environment: MongodbBuildInfoBuildEnvironment$inboundSchema
+      .optional(),
+    git_version: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_environment": "buildEnvironment",
+      "git_version": "gitVersion",
+    });
+  })
+);
 
 export function mongodbBuildInfoFromJSON(
   jsonString: string,

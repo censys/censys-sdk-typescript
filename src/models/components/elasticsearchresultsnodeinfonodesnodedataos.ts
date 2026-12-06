@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,22 +24,24 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataOS$inboundSchema:
     ElasticSearchResultsNodeInfoNodesNodeDataOS,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    allocated_proc: z.number().int().optional(),
-    arch: z.string().optional(),
-    available_proc: z.number().int().optional(),
-    name: z.string().optional(),
-    pretty_name: z.string().optional(),
-    refresh_interval_ms: z.number().int().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "allocated_proc": "allocatedProc",
-      "available_proc": "availableProc",
-      "pretty_name": "prettyName",
-      "refresh_interval_ms": "refreshIntervalMs",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      allocated_proc: z.number().int().optional(),
+      arch: z.string().optional(),
+      available_proc: z.number().int().optional(),
+      name: z.string().optional(),
+      pretty_name: z.string().optional(),
+      refresh_interval_ms: z.number().int().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "allocated_proc": "allocatedProc",
+        "available_proc": "availableProc",
+        "pretty_name": "prettyName",
+        "refresh_interval_ms": "refreshIntervalMs",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataOSFromJSON(
   jsonString: string,

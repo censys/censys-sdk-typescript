@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,33 +27,35 @@ export const SystemCapabilities$inboundSchema: z.ZodType<
   SystemCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  discovery_bye: z.boolean().optional(),
-  discovery_resolve: z.boolean().optional(),
-  firmware_upgrade: z.boolean().optional(),
-  http_firmware_upgrade: z.boolean().optional(),
-  http_support_information: z.boolean().optional(),
-  http_system_backup: z.boolean().optional(),
-  http_system_logging: z.boolean().optional(),
-  remote_discovery: z.boolean().optional(),
-  storage_configuration: z.boolean().optional(),
-  system_backup: z.boolean().optional(),
-  system_logging: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "discovery_bye": "discoveryBye",
-    "discovery_resolve": "discoveryResolve",
-    "firmware_upgrade": "firmwareUpgrade",
-    "http_firmware_upgrade": "httpFirmwareUpgrade",
-    "http_support_information": "httpSupportInformation",
-    "http_system_backup": "httpSystemBackup",
-    "http_system_logging": "httpSystemLogging",
-    "remote_discovery": "remoteDiscovery",
-    "storage_configuration": "storageConfiguration",
-    "system_backup": "systemBackup",
-    "system_logging": "systemLogging",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    discovery_bye: z.boolean().optional(),
+    discovery_resolve: z.boolean().optional(),
+    firmware_upgrade: z.boolean().optional(),
+    http_firmware_upgrade: z.boolean().optional(),
+    http_support_information: z.boolean().optional(),
+    http_system_backup: z.boolean().optional(),
+    http_system_logging: z.boolean().optional(),
+    remote_discovery: z.boolean().optional(),
+    storage_configuration: z.boolean().optional(),
+    system_backup: z.boolean().optional(),
+    system_logging: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "discovery_bye": "discoveryBye",
+      "discovery_resolve": "discoveryResolve",
+      "firmware_upgrade": "firmwareUpgrade",
+      "http_firmware_upgrade": "httpFirmwareUpgrade",
+      "http_support_information": "httpSupportInformation",
+      "http_system_backup": "httpSystemBackup",
+      "http_system_logging": "httpSystemLogging",
+      "remote_discovery": "remoteDiscovery",
+      "storage_configuration": "storageConfiguration",
+      "system_backup": "systemBackup",
+      "system_logging": "systemLogging",
+    });
+  })
+);
 
 export function systemCapabilitiesFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -91,13 +91,14 @@ export type V3TagsListAssignmentsResponse = {
 
 /** @internal */
 export const V3TagsListAssignmentsQueryParamOrderBy$outboundSchema:
-  z.ZodNativeEnum<typeof V3TagsListAssignmentsQueryParamOrderBy> = z.nativeEnum(
-    V3TagsListAssignmentsQueryParamOrderBy,
-  );
+  z.ZodNativeEnum<typeof V3TagsListAssignmentsQueryParamOrderBy> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(V3TagsListAssignmentsQueryParamOrderBy)
+    );
 
 /** @internal */
-export const AssetType$outboundSchema: z.ZodNativeEnum<typeof AssetType> = z
-  .nativeEnum(AssetType);
+export const AssetType$outboundSchema: z.ZodNativeEnum<typeof AssetType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AssetType));
 
 /** @internal */
 export type V3TagsListAssignmentsRequest$Outbound = {
@@ -118,33 +119,35 @@ export const V3TagsListAssignmentsRequest$outboundSchema: z.ZodType<
   V3TagsListAssignmentsRequest$Outbound,
   z.ZodTypeDef,
   V3TagsListAssignmentsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  tagId: z.string(),
-  pageSize: z.number().int().default(100),
-  pageToken: z.string().optional(),
-  orderBy: V3TagsListAssignmentsQueryParamOrderBy$outboundSchema.default(
-    "create_time_desc",
-  ),
-  assetId: z.string().optional(),
-  assetType: AssetType$outboundSchema.optional(),
-  createdBefore: z.date().transform(v => v.toISOString()).optional(),
-  createdAfter: z.date().transform(v => v.toISOString()).optional(),
-  createdBy: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    tagId: "tag_id",
-    pageSize: "page_size",
-    pageToken: "page_token",
-    orderBy: "order_by",
-    assetId: "asset_id",
-    assetType: "asset_type",
-    createdBefore: "created_before",
-    createdAfter: "created_after",
-    createdBy: "created_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    tagId: z.string(),
+    pageSize: z.number().int().default(100),
+    pageToken: z.string().optional(),
+    orderBy: V3TagsListAssignmentsQueryParamOrderBy$outboundSchema.default(
+      "create_time_desc",
+    ),
+    assetId: z.string().optional(),
+    assetType: AssetType$outboundSchema.optional(),
+    createdBefore: z.date().transform(v => v.toISOString()).optional(),
+    createdAfter: z.date().transform(v => v.toISOString()).optional(),
+    createdBy: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      tagId: "tag_id",
+      pageSize: "page_size",
+      pageToken: "page_token",
+      orderBy: "order_by",
+      assetId: "asset_id",
+      assetType: "asset_type",
+      createdBefore: "created_before",
+      createdAfter: "created_after",
+      createdBy: "created_by",
+    });
+  })
+);
 
 export function v3TagsListAssignmentsRequestToJSON(
   v3TagsListAssignmentsRequest: V3TagsListAssignmentsRequest,
@@ -161,15 +164,17 @@ export const V3TagsListAssignmentsResponse$inboundSchema: z.ZodType<
   V3TagsListAssignmentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTagAssignmentsList$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTagAssignmentsList$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsListAssignmentsResponseFromJSON(
   jsonString: string,

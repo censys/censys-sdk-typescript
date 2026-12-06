@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,16 +20,18 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrML$inb
     ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrML,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    enabled: z.string().optional(),
-    machine_memory: z.string().optional(),
-    max_open_jobs: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "machine_memory": "machineMemory",
-      "max_open_jobs": "maxOpenJobs",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      enabled: z.string().optional(),
+      machine_memory: z.string().optional(),
+      max_open_jobs: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "machine_memory": "machineMemory",
+        "max_open_jobs": "maxOpenJobs",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNodeAttrMLFromJSON(
   jsonString: string,

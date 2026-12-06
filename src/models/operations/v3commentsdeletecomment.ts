@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -38,15 +38,17 @@ export const V3CommentsDeleteCommentRequest$outboundSchema: z.ZodType<
   V3CommentsDeleteCommentRequest$Outbound,
   z.ZodTypeDef,
   V3CommentsDeleteCommentRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  commentId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    commentId: "comment_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    commentId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      commentId: "comment_id",
+    });
+  })
+);
 
 export function v3CommentsDeleteCommentRequestToJSON(
   v3CommentsDeleteCommentRequest: V3CommentsDeleteCommentRequest,
@@ -63,13 +65,15 @@ export const V3CommentsDeleteCommentResponse$inboundSchema: z.ZodType<
   V3CommentsDeleteCommentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+    });
+  })
+);
 
 export function v3CommentsDeleteCommentResponseFromJSON(
   jsonString: string,

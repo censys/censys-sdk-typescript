@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -39,24 +39,26 @@ export const QcStatementsParsedStatements$inboundSchema: z.ZodType<
   QcStatementsParsedStatements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  etsi_compliance: z.nullable(z.array(z.boolean())).optional(),
-  legislation: z.nullable(z.array(QCStatementsQCLegislation$inboundSchema))
-    .optional(),
-  limit: z.nullable(z.array(QcStatementsMonetaryValue$inboundSchema))
-    .optional(),
-  pds_locations: z.nullable(z.array(QcStatementsPdsLocation$inboundSchema))
-    .optional(),
-  retention_period: z.nullable(z.array(z.number().int())).optional(),
-  sscd: z.nullable(z.array(z.boolean())).optional(),
-  types: z.nullable(z.array(QcStatementsQcType$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "etsi_compliance": "etsiCompliance",
-    "pds_locations": "pdsLocations",
-    "retention_period": "retentionPeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    etsi_compliance: z.nullable(z.array(z.boolean())).optional(),
+    legislation: z.nullable(z.array(QCStatementsQCLegislation$inboundSchema))
+      .optional(),
+    limit: z.nullable(z.array(QcStatementsMonetaryValue$inboundSchema))
+      .optional(),
+    pds_locations: z.nullable(z.array(QcStatementsPdsLocation$inboundSchema))
+      .optional(),
+    retention_period: z.nullable(z.array(z.number().int())).optional(),
+    sscd: z.nullable(z.array(z.boolean())).optional(),
+    types: z.nullable(z.array(QcStatementsQcType$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "etsi_compliance": "etsiCompliance",
+      "pds_locations": "pdsLocations",
+      "retention_period": "retentionPeriod",
+    });
+  })
+);
 
 export function qcStatementsParsedStatementsFromJSON(
   jsonString: string,

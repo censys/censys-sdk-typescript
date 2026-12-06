@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -36,20 +36,22 @@ export type Ipmi = {
 };
 
 /** @internal */
-export const Ipmi$inboundSchema: z.ZodType<Ipmi, z.ZodTypeDef, unknown> = z
-  .object({
-    capabilities: IpmiCapabilities$inboundSchema.optional(),
-    command_payload: IpmiCommandPayload$inboundSchema.optional(),
-    raw: z.string().optional(),
-    rmcp_header: IpmiRMCPHeader$inboundSchema.optional(),
-    session_header: IpmiSessionHeader$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "command_payload": "commandPayload",
-      "rmcp_header": "rmcpHeader",
-      "session_header": "sessionHeader",
-    });
-  });
+export const Ipmi$inboundSchema: z.ZodType<Ipmi, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      capabilities: IpmiCapabilities$inboundSchema.optional(),
+      command_payload: IpmiCommandPayload$inboundSchema.optional(),
+      raw: z.string().optional(),
+      rmcp_header: IpmiRMCPHeader$inboundSchema.optional(),
+      session_header: IpmiSessionHeader$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "command_payload": "commandPayload",
+        "rmcp_header": "rmcpHeader",
+        "session_header": "sessionHeader",
+      });
+    })
+  );
 
 export function ipmiFromJSON(
   jsonString: string,

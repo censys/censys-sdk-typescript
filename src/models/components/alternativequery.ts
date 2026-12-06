@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -30,17 +30,19 @@ export type AlternativeQuery = {
 
 /** @internal */
 export const Targets$inboundSchema: z.ZodType<Targets, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Targets);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Targets));
 
 /** @internal */
 export const AlternativeQuery$inboundSchema: z.ZodType<
   AlternativeQuery,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  query: z.string(),
-  targets: z.nullable(z.array(Targets$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    query: z.string(),
+    targets: z.nullable(z.array(Targets$inboundSchema)),
+  })
+);
 
 export function alternativeQueryFromJSON(
   jsonString: string,

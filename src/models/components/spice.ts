@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,20 +16,22 @@ export type Spice = {
 };
 
 /** @internal */
-export const Spice$inboundSchema: z.ZodType<Spice, z.ZodTypeDef, unknown> = z
-  .object({
-    major_version: z.number().int().optional(),
-    minor_version: z.number().int().optional(),
-    tls_only: z.boolean().optional(),
-    x509_public_key: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "major_version": "majorVersion",
-      "minor_version": "minorVersion",
-      "tls_only": "tlsOnly",
-      "x509_public_key": "x509PublicKey",
-    });
-  });
+export const Spice$inboundSchema: z.ZodType<Spice, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      major_version: z.number().int().optional(),
+      minor_version: z.number().int().optional(),
+      tls_only: z.boolean().optional(),
+      x509_public_key: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "major_version": "majorVersion",
+        "minor_version": "minorVersion",
+        "tls_only": "tlsOnly",
+        "x509_public_key": "x509PublicKey",
+      });
+    })
+  );
 
 export function spiceFromJSON(
   jsonString: string,

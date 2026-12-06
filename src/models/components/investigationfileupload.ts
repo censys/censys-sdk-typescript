@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,21 +32,23 @@ export const InvestigationFileUpload$inboundSchema: z.ZodType<
   InvestigationFileUpload,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  expire_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  file_id: z.string(),
-  upload_headers: z.record(z.string()),
-  upload_url: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "expire_time": "expireTime",
-    "file_id": "fileId",
-    "upload_headers": "uploadHeaders",
-    "upload_url": "uploadUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    expire_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    file_id: z.string(),
+    upload_headers: z.record(z.string()),
+    upload_url: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "expire_time": "expireTime",
+      "file_id": "fileId",
+      "upload_headers": "uploadHeaders",
+      "upload_url": "uploadUrl",
+    });
+  })
+);
 
 export function investigationFileUploadFromJSON(
   jsonString: string,

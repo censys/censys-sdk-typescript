@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,15 +22,18 @@ export const ElasticSearchResultsNodeInfoNodes$inboundSchema: z.ZodType<
   ElasticSearchResultsNodeInfoNodes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  node_data: ElasticSearchResultsNodeInfoNodesNodeData$inboundSchema.optional(),
-  node_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "node_data": "nodeData",
-    "node_name": "nodeName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    node_data: ElasticSearchResultsNodeInfoNodesNodeData$inboundSchema
+      .optional(),
+    node_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "node_data": "nodeData",
+      "node_name": "nodeName",
+    });
+  })
+);
 
 export function elasticSearchResultsNodeInfoNodesFromJSON(
   jsonString: string,

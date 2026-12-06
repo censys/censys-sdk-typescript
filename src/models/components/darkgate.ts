@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { DarkgateFile, DarkgateFile$inboundSchema } from "./darkgatefile.js";
@@ -17,9 +17,11 @@ export const Darkgate$inboundSchema: z.ZodType<
   Darkgate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  files: z.nullable(z.array(DarkgateFile$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    files: z.nullable(z.array(DarkgateFile$inboundSchema)).optional(),
+  })
+);
 
 export function darkgateFromJSON(
   jsonString: string,

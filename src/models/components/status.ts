@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,17 +16,19 @@ export type Status = {
 };
 
 /** @internal */
-export const Status$inboundSchema: z.ZodType<Status, z.ZodTypeDef, unknown> = z
-  .object({
-    available_workers: z.number().int().optional(),
-    function: z.string().optional(),
-    running: z.number().int().optional(),
-    total: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "available_workers": "availableWorkers",
-    });
-  });
+export const Status$inboundSchema: z.ZodType<Status, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      available_workers: z.number().int().optional(),
+      function: z.string().optional(),
+      running: z.number().int().optional(),
+      total: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "available_workers": "availableWorkers",
+      });
+    })
+  );
 
 export function statusFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,13 +21,15 @@ export const L2TpStopCcn$inboundSchema: z.ZodType<
   L2TpStopCcn,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attribute_values: L2TpAttributeValues$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "attribute_values": "attributeValues",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attribute_values: L2TpAttributeValues$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "attribute_values": "attributeValues",
+    });
+  })
+);
 
 export function l2TpStopCcnFromJSON(
   jsonString: string,

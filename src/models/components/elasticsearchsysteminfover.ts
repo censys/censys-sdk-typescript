@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,28 +25,30 @@ export const ElasticSearchSystemInfoVer$inboundSchema: z.ZodType<
   ElasticSearchSystemInfoVer,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_date: z.string().optional(),
-  build_flavor: z.string().optional(),
-  build_hash: z.string().optional(),
-  build_snapshot: z.boolean().optional(),
-  build_type: z.string().optional(),
-  lucene_version: z.string().optional(),
-  min_idx_compat_ver: z.string().optional(),
-  min_wire_compat_ver: z.string().optional(),
-  number: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_date": "buildDate",
-    "build_flavor": "buildFlavor",
-    "build_hash": "buildHash",
-    "build_snapshot": "buildSnapshot",
-    "build_type": "buildType",
-    "lucene_version": "luceneVersion",
-    "min_idx_compat_ver": "minIdxCompatVer",
-    "min_wire_compat_ver": "minWireCompatVer",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_date: z.string().optional(),
+    build_flavor: z.string().optional(),
+    build_hash: z.string().optional(),
+    build_snapshot: z.boolean().optional(),
+    build_type: z.string().optional(),
+    lucene_version: z.string().optional(),
+    min_idx_compat_ver: z.string().optional(),
+    min_wire_compat_ver: z.string().optional(),
+    number: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_date": "buildDate",
+      "build_flavor": "buildFlavor",
+      "build_hash": "buildHash",
+      "build_snapshot": "buildSnapshot",
+      "build_type": "buildType",
+      "lucene_version": "luceneVersion",
+      "min_idx_compat_ver": "minIdxCompatVer",
+      "min_wire_compat_ver": "minWireCompatVer",
+    });
+  })
+);
 
 export function elasticSearchSystemInfoVerFromJSON(
   jsonString: string,

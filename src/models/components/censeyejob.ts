@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -63,37 +63,42 @@ export type CenseyeJob = {
 
 /** @internal */
 export const State$inboundSchema: z.ZodType<State, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(State);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(State));
 
 /** @internal */
 export const CenseyeJob$inboundSchema: z.ZodType<
   CenseyeJob,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  at_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  create_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  delete_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  error: z.string().optional(),
-  job_id: z.string(),
-  result_count: z.number().int().optional(),
-  state: State$inboundSchema,
-  target: CenseyeTarget$inboundSchema,
-  update_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "at_time": "atTime",
-    "create_time": "createTime",
-    "delete_time": "deleteTime",
-    "job_id": "jobId",
-    "result_count": "resultCount",
-    "update_time": "updateTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    at_time: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
+    create_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    delete_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    error: z.string().optional(),
+    job_id: z.string(),
+    result_count: z.number().int().optional(),
+    state: State$inboundSchema,
+    target: CenseyeTarget$inboundSchema,
+    update_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "at_time": "atTime",
+      "create_time": "createTime",
+      "delete_time": "deleteTime",
+      "job_id": "jobId",
+      "result_count": "resultCount",
+      "update_time": "updateTime",
+    });
+  })
+);
 
 export function censeyeJobFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -30,39 +30,41 @@ export const NtlmInfo$inboundSchema: z.ZodType<
   NtlmInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  always_sign_supported: z.boolean().optional(),
-  challenge_type: z.number().int().optional(),
-  dns_domain_name: z.string().optional(),
-  dns_server_name: z.string().optional(),
-  dns_tree_name: z.string().optional(),
-  encryption_128bit_supported: z.boolean().optional(),
-  encryption_56bit_supported: z.boolean().optional(),
-  netbios_computer_name: z.string().optional(),
-  netbios_domain_name: z.string().optional(),
-  ntlm1_supported: z.boolean().optional(),
-  ntlm2_supported: z.boolean().optional(),
-  ntlm_version: z.number().int().optional(),
-  os_version: z.string().optional(),
-  target_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "always_sign_supported": "alwaysSignSupported",
-    "challenge_type": "challengeType",
-    "dns_domain_name": "dnsDomainName",
-    "dns_server_name": "dnsServerName",
-    "dns_tree_name": "dnsTreeName",
-    "encryption_128bit_supported": "encryption128bitSupported",
-    "encryption_56bit_supported": "encryption56bitSupported",
-    "netbios_computer_name": "netbiosComputerName",
-    "netbios_domain_name": "netbiosDomainName",
-    "ntlm1_supported": "ntlm1Supported",
-    "ntlm2_supported": "ntlm2Supported",
-    "ntlm_version": "ntlmVersion",
-    "os_version": "osVersion",
-    "target_name": "targetName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    always_sign_supported: z.boolean().optional(),
+    challenge_type: z.number().int().optional(),
+    dns_domain_name: z.string().optional(),
+    dns_server_name: z.string().optional(),
+    dns_tree_name: z.string().optional(),
+    encryption_128bit_supported: z.boolean().optional(),
+    encryption_56bit_supported: z.boolean().optional(),
+    netbios_computer_name: z.string().optional(),
+    netbios_domain_name: z.string().optional(),
+    ntlm1_supported: z.boolean().optional(),
+    ntlm2_supported: z.boolean().optional(),
+    ntlm_version: z.number().int().optional(),
+    os_version: z.string().optional(),
+    target_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "always_sign_supported": "alwaysSignSupported",
+      "challenge_type": "challengeType",
+      "dns_domain_name": "dnsDomainName",
+      "dns_server_name": "dnsServerName",
+      "dns_tree_name": "dnsTreeName",
+      "encryption_128bit_supported": "encryption128bitSupported",
+      "encryption_56bit_supported": "encryption56bitSupported",
+      "netbios_computer_name": "netbiosComputerName",
+      "netbios_domain_name": "netbiosDomainName",
+      "ntlm1_supported": "ntlm1Supported",
+      "ntlm2_supported": "ntlm2Supported",
+      "ntlm_version": "ntlmVersion",
+      "os_version": "osVersion",
+      "target_name": "targetName",
+    });
+  })
+);
 
 export function ntlmInfoFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -98,48 +98,56 @@ export const TagOperationStatus$inboundSchema: z.ZodType<
   TagOperationStatus,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TagOperationStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TagOperationStatus)
+);
 
 /** @internal */
 export const TagOperationType$inboundSchema: z.ZodType<
   TagOperationType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TagOperationType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TagOperationType)
+);
 
 /** @internal */
 export const TagOperation$inboundSchema: z.ZodType<
   TagOperation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ended_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  error_message: z.string().optional(),
-  id: z.string(),
-  processed_count: z.number().int(),
-  query: z.string().optional(),
-  status: TagOperationStatus$inboundSchema,
-  status_message: z.string().optional(),
-  successful_count: z.number().int(),
-  tag_id: z.string(),
-  tag_name: z.string(),
-  total_count: z.number().int(),
-  type: TagOperationType$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "ended_at": "endedAt",
-    "error_message": "errorMessage",
-    "processed_count": "processedCount",
-    "status_message": "statusMessage",
-    "successful_count": "successfulCount",
-    "tag_id": "tagId",
-    "tag_name": "tagName",
-    "total_count": "totalCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    ended_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
+    error_message: z.string().optional(),
+    id: z.string(),
+    processed_count: z.number().int(),
+    query: z.string().optional(),
+    status: TagOperationStatus$inboundSchema,
+    status_message: z.string().optional(),
+    successful_count: z.number().int(),
+    tag_id: z.string(),
+    tag_name: z.string(),
+    total_count: z.number().int(),
+    type: TagOperationType$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "ended_at": "endedAt",
+      "error_message": "errorMessage",
+      "processed_count": "processedCount",
+      "status_message": "statusMessage",
+      "successful_count": "successfulCount",
+      "tag_id": "tagId",
+      "tag_name": "tagName",
+      "total_count": "totalCount",
+    });
+  })
+);
 
 export function tagOperationFromJSON(
   jsonString: string,

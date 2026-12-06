@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -81,40 +81,42 @@ export const DistinguishedName$inboundSchema: z.ZodType<
   DistinguishedName,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  common_name: z.nullable(z.array(z.string())).optional(),
-  country: z.nullable(z.array(z.string())).optional(),
-  domain_component: z.nullable(z.array(z.string())).optional(),
-  email_address: z.nullable(z.array(z.string())).optional(),
-  given_name: z.nullable(z.array(z.string())).optional(),
-  jurisdiction_country: z.nullable(z.array(z.string())).optional(),
-  jurisdiction_locality: z.nullable(z.array(z.string())).optional(),
-  jurisdiction_province: z.nullable(z.array(z.string())).optional(),
-  locality: z.nullable(z.array(z.string())).optional(),
-  organization: z.nullable(z.array(z.string())).optional(),
-  organization_id: z.nullable(z.array(z.string())).optional(),
-  organizational_unit: z.nullable(z.array(z.string())).optional(),
-  postal_code: z.nullable(z.array(z.string())).optional(),
-  province: z.nullable(z.array(z.string())).optional(),
-  serial_number: z.nullable(z.array(z.string())).optional(),
-  street_address: z.nullable(z.array(z.string())).optional(),
-  surname: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "common_name": "commonName",
-    "domain_component": "domainComponent",
-    "email_address": "emailAddress",
-    "given_name": "givenName",
-    "jurisdiction_country": "jurisdictionCountry",
-    "jurisdiction_locality": "jurisdictionLocality",
-    "jurisdiction_province": "jurisdictionProvince",
-    "organization_id": "organizationId",
-    "organizational_unit": "organizationalUnit",
-    "postal_code": "postalCode",
-    "serial_number": "serialNumber",
-    "street_address": "streetAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    common_name: z.nullable(z.array(z.string())).optional(),
+    country: z.nullable(z.array(z.string())).optional(),
+    domain_component: z.nullable(z.array(z.string())).optional(),
+    email_address: z.nullable(z.array(z.string())).optional(),
+    given_name: z.nullable(z.array(z.string())).optional(),
+    jurisdiction_country: z.nullable(z.array(z.string())).optional(),
+    jurisdiction_locality: z.nullable(z.array(z.string())).optional(),
+    jurisdiction_province: z.nullable(z.array(z.string())).optional(),
+    locality: z.nullable(z.array(z.string())).optional(),
+    organization: z.nullable(z.array(z.string())).optional(),
+    organization_id: z.nullable(z.array(z.string())).optional(),
+    organizational_unit: z.nullable(z.array(z.string())).optional(),
+    postal_code: z.nullable(z.array(z.string())).optional(),
+    province: z.nullable(z.array(z.string())).optional(),
+    serial_number: z.nullable(z.array(z.string())).optional(),
+    street_address: z.nullable(z.array(z.string())).optional(),
+    surname: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "common_name": "commonName",
+      "domain_component": "domainComponent",
+      "email_address": "emailAddress",
+      "given_name": "givenName",
+      "jurisdiction_country": "jurisdictionCountry",
+      "jurisdiction_locality": "jurisdictionLocality",
+      "jurisdiction_province": "jurisdictionProvince",
+      "organization_id": "organizationId",
+      "organizational_unit": "organizationalUnit",
+      "postal_code": "postalCode",
+      "serial_number": "serialNumber",
+      "street_address": "streetAddress",
+    });
+  })
+);
 
 export function distinguishedNameFromJSON(
   jsonString: string,

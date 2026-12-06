@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -50,18 +50,20 @@ export const V3GlobaldataAssetCertificateRequest$outboundSchema: z.ZodType<
   V3GlobaldataAssetCertificateRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataAssetCertificateRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  certificateId: z.string(),
-  fields: z.string().optional(),
-  excludeFields: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    certificateId: "certificate_id",
-    excludeFields: "exclude_fields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    certificateId: z.string(),
+    fields: z.string().optional(),
+    excludeFields: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      certificateId: "certificate_id",
+      excludeFields: "exclude_fields",
+    });
+  })
+);
 
 export function v3GlobaldataAssetCertificateRequestToJSON(
   v3GlobaldataAssetCertificateRequest: V3GlobaldataAssetCertificateRequest,
@@ -78,15 +80,17 @@ export const V3GlobaldataAssetCertificateResponse$inboundSchema: z.ZodType<
   V3GlobaldataAssetCertificateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeCertificateAsset$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeCertificateAsset$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataAssetCertificateResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,27 +24,29 @@ export const RdpDomainParameters$inboundSchema: z.ZodType<
   RdpDomainParameters,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  domain_protocol_version: z.number().int().optional(),
-  max_channel_ids: z.number().int().optional(),
-  max_mcspdu_size: z.number().int().optional(),
-  max_provider_height: z.number().int().optional(),
-  max_token_ids: z.number().int().optional(),
-  max_user_id_channels: z.number().int().optional(),
-  min_throughput: z.number().int().optional(),
-  num_priorities: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "domain_protocol_version": "domainProtocolVersion",
-    "max_channel_ids": "maxChannelIds",
-    "max_mcspdu_size": "maxMcspduSize",
-    "max_provider_height": "maxProviderHeight",
-    "max_token_ids": "maxTokenIds",
-    "max_user_id_channels": "maxUserIdChannels",
-    "min_throughput": "minThroughput",
-    "num_priorities": "numPriorities",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    domain_protocol_version: z.number().int().optional(),
+    max_channel_ids: z.number().int().optional(),
+    max_mcspdu_size: z.number().int().optional(),
+    max_provider_height: z.number().int().optional(),
+    max_token_ids: z.number().int().optional(),
+    max_user_id_channels: z.number().int().optional(),
+    min_throughput: z.number().int().optional(),
+    num_priorities: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "domain_protocol_version": "domainProtocolVersion",
+      "max_channel_ids": "maxChannelIds",
+      "max_mcspdu_size": "maxMcspduSize",
+      "max_provider_height": "maxProviderHeight",
+      "max_token_ids": "maxTokenIds",
+      "max_user_id_channels": "maxUserIdChannels",
+      "min_throughput": "minThroughput",
+      "num_priorities": "numPriorities",
+    });
+  })
+);
 
 export function rdpDomainParametersFromJSON(
   jsonString: string,

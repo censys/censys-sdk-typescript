@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -12,10 +12,12 @@ export type Auth = {
 };
 
 /** @internal */
-export const Auth$inboundSchema: z.ZodType<Auth, z.ZodTypeDef, unknown> = z
-  .object({
-    enabled: z.boolean().optional(),
-  });
+export const Auth$inboundSchema: z.ZodType<Auth, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      enabled: z.boolean().optional(),
+    })
+  );
 
 export function authFromJSON(
   jsonString: string,

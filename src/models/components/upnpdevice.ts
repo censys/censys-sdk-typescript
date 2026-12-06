@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { UpnpService, UpnpService$inboundSchema } from "./upnpservice.js";
@@ -35,37 +35,39 @@ export const UpnpDevice$inboundSchema: z.ZodType<
   UpnpDevice,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  device_type: z.string().optional(),
-  friendly_name: z.string().optional(),
-  id: z.number().int().optional(),
-  manufacturer: z.string().optional(),
-  manufacturer_url: z.string().optional(),
-  model_description: z.string().optional(),
-  model_name: z.string().optional(),
-  model_number: z.string().optional(),
-  model_url: z.string().optional(),
-  parent_id: z.number().int().optional(),
-  presentation_url: z.string().optional(),
-  serial_number: z.string().optional(),
-  service_list: z.nullable(z.array(UpnpService$inboundSchema)).optional(),
-  udn: z.string().optional(),
-  upc: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_type": "deviceType",
-    "friendly_name": "friendlyName",
-    "manufacturer_url": "manufacturerUrl",
-    "model_description": "modelDescription",
-    "model_name": "modelName",
-    "model_number": "modelNumber",
-    "model_url": "modelUrl",
-    "parent_id": "parentId",
-    "presentation_url": "presentationUrl",
-    "serial_number": "serialNumber",
-    "service_list": "serviceList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    device_type: z.string().optional(),
+    friendly_name: z.string().optional(),
+    id: z.number().int().optional(),
+    manufacturer: z.string().optional(),
+    manufacturer_url: z.string().optional(),
+    model_description: z.string().optional(),
+    model_name: z.string().optional(),
+    model_number: z.string().optional(),
+    model_url: z.string().optional(),
+    parent_id: z.number().int().optional(),
+    presentation_url: z.string().optional(),
+    serial_number: z.string().optional(),
+    service_list: z.nullable(z.array(UpnpService$inboundSchema)).optional(),
+    udn: z.string().optional(),
+    upc: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_type": "deviceType",
+      "friendly_name": "friendlyName",
+      "manufacturer_url": "manufacturerUrl",
+      "model_description": "modelDescription",
+      "model_name": "modelName",
+      "model_number": "modelNumber",
+      "model_url": "modelUrl",
+      "parent_id": "parentId",
+      "presentation_url": "presentationUrl",
+      "serial_number": "serialNumber",
+      "service_list": "serviceList",
+    });
+  })
+);
 
 export function upnpDeviceFromJSON(
   jsonString: string,

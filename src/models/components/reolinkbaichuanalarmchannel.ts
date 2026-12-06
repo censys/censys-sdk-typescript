@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,18 +21,20 @@ export const ReolinkBaichuanAlarmChannel$inboundSchema: z.ZodType<
   ReolinkBaichuanAlarmChannel,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ai_type: z.string().optional(),
-  channel_id: z.number().int().optional(),
-  recording: z.number().int().optional(),
-  status: z.string().optional(),
-  timestamp: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ai_type": "aiType",
-    "channel_id": "channelId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ai_type: z.string().optional(),
+    channel_id: z.number().int().optional(),
+    recording: z.number().int().optional(),
+    status: z.string().optional(),
+    timestamp: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ai_type": "aiType",
+      "channel_id": "channelId",
+    });
+  })
+);
 
 export function reolinkBaichuanAlarmChannelFromJSON(
   jsonString: string,

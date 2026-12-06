@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { DsaPublicKey, DsaPublicKey$inboundSchema } from "./dsapublickey.js";
@@ -36,19 +36,21 @@ export const SubjectKeyInfo$inboundSchema: z.ZodType<
   SubjectKeyInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  dsa: DsaPublicKey$inboundSchema.optional(),
-  ecdsa: EcdsaPublicKey$inboundSchema.optional(),
-  fingerprint_sha256: z.string().optional(),
-  key_algorithm: KeyAlgorithm$inboundSchema.optional(),
-  rsa: RsaPublicKey$inboundSchema.optional(),
-  unrecognized: UnrecognizedPublicKey$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "fingerprint_sha256": "fingerprintSha256",
-    "key_algorithm": "keyAlgorithm",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dsa: DsaPublicKey$inboundSchema.optional(),
+    ecdsa: EcdsaPublicKey$inboundSchema.optional(),
+    fingerprint_sha256: z.string().optional(),
+    key_algorithm: KeyAlgorithm$inboundSchema.optional(),
+    rsa: RsaPublicKey$inboundSchema.optional(),
+    unrecognized: UnrecognizedPublicKey$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "fingerprint_sha256": "fingerprintSha256",
+      "key_algorithm": "keyAlgorithm",
+    });
+  })
+);
 
 export function subjectKeyInfoFromJSON(
   jsonString: string,

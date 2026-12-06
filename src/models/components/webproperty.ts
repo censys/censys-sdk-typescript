@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Attribute, Attribute$inboundSchema } from "./attribute.js";
@@ -44,29 +44,31 @@ export const Webproperty$inboundSchema: z.ZodType<
   Webproperty,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cert: Certificate$inboundSchema.optional(),
-  compromises: z.nullable(z.array(Risk$inboundSchema)).optional(),
-  endpoints: z.nullable(z.array(EndpointScanState$inboundSchema)).optional(),
-  exposures: z.nullable(z.array(Risk$inboundSchema)).optional(),
-  hardware: z.nullable(z.array(Attribute$inboundSchema)).optional(),
-  hostname: z.string().optional(),
-  jarm: JarmScan$inboundSchema.optional(),
-  labels: z.nullable(z.array(Label$inboundSchema)).optional(),
-  misconfigs: z.nullable(z.array(Risk$inboundSchema)).optional(),
-  operating_systems: z.nullable(z.array(Attribute$inboundSchema)).optional(),
-  port: z.number().int().optional(),
-  scan_time: z.string().optional(),
-  software: z.nullable(z.array(Attribute$inboundSchema)).optional(),
-  threats: z.nullable(z.array(Threat$inboundSchema)).optional(),
-  tls: Tls$inboundSchema.optional(),
-  vulns: z.nullable(z.array(Vuln$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "operating_systems": "operatingSystems",
-    "scan_time": "scanTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cert: Certificate$inboundSchema.optional(),
+    compromises: z.nullable(z.array(Risk$inboundSchema)).optional(),
+    endpoints: z.nullable(z.array(EndpointScanState$inboundSchema)).optional(),
+    exposures: z.nullable(z.array(Risk$inboundSchema)).optional(),
+    hardware: z.nullable(z.array(Attribute$inboundSchema)).optional(),
+    hostname: z.string().optional(),
+    jarm: JarmScan$inboundSchema.optional(),
+    labels: z.nullable(z.array(Label$inboundSchema)).optional(),
+    misconfigs: z.nullable(z.array(Risk$inboundSchema)).optional(),
+    operating_systems: z.nullable(z.array(Attribute$inboundSchema)).optional(),
+    port: z.number().int().optional(),
+    scan_time: z.string().optional(),
+    software: z.nullable(z.array(Attribute$inboundSchema)).optional(),
+    threats: z.nullable(z.array(Threat$inboundSchema)).optional(),
+    tls: Tls$inboundSchema.optional(),
+    vulns: z.nullable(z.array(Vuln$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "operating_systems": "operatingSystems",
+      "scan_time": "scanTime",
+    });
+  })
+);
 
 export function webpropertyFromJSON(
   jsonString: string,

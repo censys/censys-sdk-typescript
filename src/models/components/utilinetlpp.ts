@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,25 +23,27 @@ export const UtilinetLpp$inboundSchema: z.ZodType<
   UtilinetLpp,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  firmware_version: z.string().optional(),
-  local_radios: z.nullable(z.array(z.string())).optional(),
-  logical_port_count: z.number().int().optional(),
-  network_id: z.string().optional(),
-  security_level: z.number().int().optional(),
-  security_modes: z.nullable(z.array(z.string())).optional(),
-  wan_address: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "firmware_version": "firmwareVersion",
-    "local_radios": "localRadios",
-    "logical_port_count": "logicalPortCount",
-    "network_id": "networkId",
-    "security_level": "securityLevel",
-    "security_modes": "securityModes",
-    "wan_address": "wanAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firmware_version: z.string().optional(),
+    local_radios: z.nullable(z.array(z.string())).optional(),
+    logical_port_count: z.number().int().optional(),
+    network_id: z.string().optional(),
+    security_level: z.number().int().optional(),
+    security_modes: z.nullable(z.array(z.string())).optional(),
+    wan_address: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "firmware_version": "firmwareVersion",
+      "local_radios": "localRadios",
+      "logical_port_count": "logicalPortCount",
+      "network_id": "networkId",
+      "security_level": "securityLevel",
+      "security_modes": "securityModes",
+      "wan_address": "wanAddress",
+    });
+  })
+);
 
 export function utilinetLppFromJSON(
   jsonString: string,

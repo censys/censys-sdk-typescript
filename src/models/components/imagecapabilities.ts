@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const ImageCapabilities$inboundSchema: z.ZodType<
   ImageCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  image_stabilization: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "image_stabilization": "imageStabilization",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    image_stabilization: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "image_stabilization": "imageStabilization",
+    });
+  })
+);
 
 export function imageCapabilitiesFromJSON(
   jsonString: string,

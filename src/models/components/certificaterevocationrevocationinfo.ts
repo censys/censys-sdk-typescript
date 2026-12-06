@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -49,24 +49,26 @@ export type CertificateRevocationRevocationInfo = {
 
 /** @internal */
 export const Reason$inboundSchema: z.ZodType<Reason, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Reason);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Reason));
 
 /** @internal */
 export const CertificateRevocationRevocationInfo$inboundSchema: z.ZodType<
   CertificateRevocationRevocationInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  next_update: z.string().optional(),
-  reason: Reason$inboundSchema.optional(),
-  revocation_time: z.string().optional(),
-  revoked: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_update": "nextUpdate",
-    "revocation_time": "revocationTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    next_update: z.string().optional(),
+    reason: Reason$inboundSchema.optional(),
+    revocation_time: z.string().optional(),
+    revoked: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_update": "nextUpdate",
+      "revocation_time": "revocationTime",
+    });
+  })
+);
 
 export function certificateRevocationRevocationInfoFromJSON(
   jsonString: string,

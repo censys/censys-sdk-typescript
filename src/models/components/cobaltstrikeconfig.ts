@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -40,38 +40,40 @@ export const CobaltStrikeConfig$inboundSchema: z.ZodType<
   CobaltStrikeConfig,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cookie_beacon: z.number().int().optional(),
-  crypto_scheme: z.number().int().optional(),
-  dns: z.boolean().optional(),
-  host_header: z.string().optional(),
-  http_get: CobaltStrikeHttpConfig$inboundSchema.optional(),
-  http_post: CobaltStrikeHttpConfig$inboundSchema.optional(),
-  jitter: z.number().int().optional(),
-  killdate: z.number().int().optional(),
-  post_ex: CobaltStrikePostEx$inboundSchema.optional(),
-  public_key: z.string().optional(),
-  sleep_time: z.number().int().optional(),
-  ssl: z.boolean().optional(),
-  unknown_bytes: z.record(z.nullable(z.string())).optional(),
-  unknown_int: z.record(z.number().int()).optional(),
-  user_agent: z.string().optional(),
-  watermark: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cookie_beacon": "cookieBeacon",
-    "crypto_scheme": "cryptoScheme",
-    "host_header": "hostHeader",
-    "http_get": "httpGet",
-    "http_post": "httpPost",
-    "post_ex": "postEx",
-    "public_key": "publicKey",
-    "sleep_time": "sleepTime",
-    "unknown_bytes": "unknownBytes",
-    "unknown_int": "unknownInt",
-    "user_agent": "userAgent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cookie_beacon: z.number().int().optional(),
+    crypto_scheme: z.number().int().optional(),
+    dns: z.boolean().optional(),
+    host_header: z.string().optional(),
+    http_get: CobaltStrikeHttpConfig$inboundSchema.optional(),
+    http_post: CobaltStrikeHttpConfig$inboundSchema.optional(),
+    jitter: z.number().int().optional(),
+    killdate: z.number().int().optional(),
+    post_ex: CobaltStrikePostEx$inboundSchema.optional(),
+    public_key: z.string().optional(),
+    sleep_time: z.number().int().optional(),
+    ssl: z.boolean().optional(),
+    unknown_bytes: z.record(z.nullable(z.string())).optional(),
+    unknown_int: z.record(z.number().int()).optional(),
+    user_agent: z.string().optional(),
+    watermark: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cookie_beacon": "cookieBeacon",
+      "crypto_scheme": "cryptoScheme",
+      "host_header": "hostHeader",
+      "http_get": "httpGet",
+      "http_post": "httpPost",
+      "post_ex": "postEx",
+      "public_key": "publicKey",
+      "sleep_time": "sleepTime",
+      "unknown_bytes": "unknownBytes",
+      "unknown_int": "unknownInt",
+      "user_agent": "userAgent",
+    });
+  })
+);
 
 export function cobaltStrikeConfigFromJSON(
   jsonString: string,
