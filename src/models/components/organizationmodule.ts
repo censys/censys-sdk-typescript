@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -44,21 +44,23 @@ export const OrganizationModule$inboundSchema: z.ZodType<
   OrganizationModule,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  display_name: z.string(),
-  included_with: z.string().optional(),
-  module: z.string(),
-  roles: z.array(ModuleRoleOption$inboundSchema),
-  seat_limit: z.number().int().optional(),
-  seats_assigned: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "display_name": "displayName",
-    "included_with": "includedWith",
-    "seat_limit": "seatLimit",
-    "seats_assigned": "seatsAssigned",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    display_name: z.string(),
+    included_with: z.string().optional(),
+    module: z.string(),
+    roles: z.array(ModuleRoleOption$inboundSchema),
+    seat_limit: z.number().int().optional(),
+    seats_assigned: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "display_name": "displayName",
+      "included_with": "includedWith",
+      "seat_limit": "seatLimit",
+      "seats_assigned": "seatsAssigned",
+    });
+  })
+);
 
 export function organizationModuleFromJSON(
   jsonString: string,

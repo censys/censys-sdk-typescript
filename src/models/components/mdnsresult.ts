@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,19 +23,21 @@ export const MdnsResult$inboundSchema: z.ZodType<
   MdnsResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  addresses: z.nullable(z.array(z.string())).optional(),
-  full_name: z.string().optional(),
-  port: z.number().int().optional(),
-  priority: z.number().int().optional(),
-  target: z.string().optional(),
-  texts: z.nullable(z.array(z.string())).optional(),
-  weight: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "full_name": "fullName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    addresses: z.nullable(z.array(z.string())).optional(),
+    full_name: z.string().optional(),
+    port: z.number().int().optional(),
+    priority: z.number().int().optional(),
+    target: z.string().optional(),
+    texts: z.nullable(z.array(z.string())).optional(),
+    weight: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "full_name": "fullName",
+    });
+  })
+);
 
 export function mdnsResultFromJSON(
   jsonString: string,

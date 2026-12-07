@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,26 +24,28 @@ export const OrencoAtrtu$inboundSchema: z.ZodType<
   OrencoAtrtu,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  custom_number: z.string().optional(),
-  firmware_version: z.string().optional(),
-  hostname: z.string().optional(),
-  lan_addresses: z.nullable(z.array(z.string())).optional(),
-  panel_status: z.string().optional(),
-  quote_number: z.string().optional(),
-  site_config: z.string().optional(),
-  site_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "custom_number": "customNumber",
-    "firmware_version": "firmwareVersion",
-    "lan_addresses": "lanAddresses",
-    "panel_status": "panelStatus",
-    "quote_number": "quoteNumber",
-    "site_config": "siteConfig",
-    "site_name": "siteName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    custom_number: z.string().optional(),
+    firmware_version: z.string().optional(),
+    hostname: z.string().optional(),
+    lan_addresses: z.nullable(z.array(z.string())).optional(),
+    panel_status: z.string().optional(),
+    quote_number: z.string().optional(),
+    site_config: z.string().optional(),
+    site_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "custom_number": "customNumber",
+      "firmware_version": "firmwareVersion",
+      "lan_addresses": "lanAddresses",
+      "panel_status": "panelStatus",
+      "quote_number": "quoteNumber",
+      "site_config": "siteConfig",
+      "site_name": "siteName",
+    });
+  })
+);
 
 export function orencoAtrtuFromJSON(
   jsonString: string,

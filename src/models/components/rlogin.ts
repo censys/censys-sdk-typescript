@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,18 +16,20 @@ export type Rlogin = {
 };
 
 /** @internal */
-export const Rlogin$inboundSchema: z.ZodType<Rlogin, z.ZodTypeDef, unknown> = z
-  .object({
-    error: z.string().optional(),
-    operating_system: z.string().optional(),
-    software: z.string().optional(),
-    software_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "operating_system": "operatingSystem",
-      "software_version": "softwareVersion",
-    });
-  });
+export const Rlogin$inboundSchema: z.ZodType<Rlogin, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error: z.string().optional(),
+      operating_system: z.string().optional(),
+      software: z.string().optional(),
+      software_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "operating_system": "operatingSystem",
+        "software_version": "softwareVersion",
+      });
+    })
+  );
 
 export function rloginFromJSON(
   jsonString: string,

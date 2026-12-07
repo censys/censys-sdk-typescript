@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { HostDns, HostDns$inboundSchema } from "./hostdns.js";
@@ -55,27 +55,31 @@ export const HostEnrichment$inboundSchema: z.ZodType<
   HostEnrichment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  autonomous_system: Routing$inboundSchema.optional(),
-  dns: HostDns$inboundSchema.optional(),
-  greynoise: HostEnrichmentGreynoise$inboundSchema.optional(),
-  ip: z.string().optional(),
-  labels: z.nullable(z.array(Label$inboundSchema)).optional(),
-  location: Location$inboundSchema.optional(),
-  network: z.nullable(z.array(NetworkClassification$inboundSchema)).optional(),
-  privacy: z.nullable(z.array(Privacy$inboundSchema)).optional(),
-  reputation: Reputation$inboundSchema.optional(),
-  service_count: z.number().int().optional(),
-  services: z.nullable(z.array(HostEnrichmentService$inboundSchema)).optional(),
-  third_party: ThirdParty$inboundSchema.optional(),
-  whois: Whois$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "autonomous_system": "autonomousSystem",
-    "service_count": "serviceCount",
-    "third_party": "thirdParty",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    autonomous_system: Routing$inboundSchema.optional(),
+    dns: HostDns$inboundSchema.optional(),
+    greynoise: HostEnrichmentGreynoise$inboundSchema.optional(),
+    ip: z.string().optional(),
+    labels: z.nullable(z.array(Label$inboundSchema)).optional(),
+    location: Location$inboundSchema.optional(),
+    network: z.nullable(z.array(NetworkClassification$inboundSchema))
+      .optional(),
+    privacy: z.nullable(z.array(Privacy$inboundSchema)).optional(),
+    reputation: Reputation$inboundSchema.optional(),
+    service_count: z.number().int().optional(),
+    services: z.nullable(z.array(HostEnrichmentService$inboundSchema))
+      .optional(),
+    third_party: ThirdParty$inboundSchema.optional(),
+    whois: Whois$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "autonomous_system": "autonomousSystem",
+      "service_count": "serviceCount",
+      "third_party": "thirdParty",
+    });
+  })
+);
 
 export function hostEnrichmentFromJSON(
   jsonString: string,

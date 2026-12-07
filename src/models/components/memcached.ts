@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -36,19 +36,21 @@ export const Memcached$inboundSchema: z.ZodType<
   Memcached,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ascii_binding_protocol_enabled: z.boolean().optional(),
-  binary_binding_protocol_enabled: z.boolean().optional(),
-  responds_to_udp: z.boolean().optional(),
-  stats: z.record(z.string()).optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ascii_binding_protocol_enabled": "asciiBindingProtocolEnabled",
-    "binary_binding_protocol_enabled": "binaryBindingProtocolEnabled",
-    "responds_to_udp": "respondsToUdp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ascii_binding_protocol_enabled: z.boolean().optional(),
+    binary_binding_protocol_enabled: z.boolean().optional(),
+    responds_to_udp: z.boolean().optional(),
+    stats: z.record(z.string()).optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ascii_binding_protocol_enabled": "asciiBindingProtocolEnabled",
+      "binary_binding_protocol_enabled": "binaryBindingProtocolEnabled",
+      "responds_to_udp": "respondsToUdp",
+    });
+  })
+);
 
 export function memcachedFromJSON(
   jsonString: string,

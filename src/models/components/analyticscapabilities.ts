@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,20 +20,22 @@ export const AnalyticsCapabilities$inboundSchema: z.ZodType<
   AnalyticsCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  analytics_module_support: z.boolean().optional(),
-  cell_based_scene_description_supported: z.boolean().optional(),
-  rule_options_supported: z.boolean().optional(),
-  rule_support: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "analytics_module_support": "analyticsModuleSupport",
-    "cell_based_scene_description_supported":
-      "cellBasedSceneDescriptionSupported",
-    "rule_options_supported": "ruleOptionsSupported",
-    "rule_support": "ruleSupport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    analytics_module_support: z.boolean().optional(),
+    cell_based_scene_description_supported: z.boolean().optional(),
+    rule_options_supported: z.boolean().optional(),
+    rule_support: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "analytics_module_support": "analyticsModuleSupport",
+      "cell_based_scene_description_supported":
+        "cellBasedSceneDescriptionSupported",
+      "rule_options_supported": "ruleOptionsSupported",
+      "rule_support": "ruleSupport",
+    });
+  })
+);
 
 export function analyticsCapabilitiesFromJSON(
   jsonString: string,

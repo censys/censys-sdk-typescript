@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -150,71 +150,73 @@ export const PrivacyTorInfoRelay$inboundSchema: z.ZodType<
   PrivacyTorInfoRelay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  advertised_bandwidth: z.number().int().optional(),
-  alleged_family: z.nullable(z.array(z.string())).optional(),
-  bandwidth_burst: z.number().int().optional(),
-  bandwidth_rate: z.number().int().optional(),
-  blocklist: z.nullable(z.array(z.string())).optional(),
-  bridge: z.boolean().optional(),
-  bridgedb_distributor: z.string().optional(),
-  consensus_weight: z.number().int().optional(),
-  consensus_weight_fraction: z.number().optional(),
-  contact: z.string().optional(),
-  dir_address: z.string().optional(),
-  effective_family: z.nullable(z.array(z.string())).optional(),
-  exit_addresses: z.nullable(z.array(z.string())).optional(),
-  exit_policy: z.nullable(z.array(z.string())).optional(),
-  exit_policy_summary: PrivacyTorInfoRelayExitPolicySummary$inboundSchema
-    .optional(),
-  exit_policy_v6_summary: PrivacyTorInfoRelayExitPolicySummary$inboundSchema
-    .optional(),
-  exit_probability: z.number().optional(),
-  fingerprint: z.string().optional(),
-  flags: z.nullable(z.array(z.string())).optional(),
-  guard_probability: z.number().optional(),
-  hashed_fingerprint: z.string().optional(),
-  indirect_family: z.nullable(z.array(z.string())).optional(),
-  measured: z.boolean().optional(),
-  middle_probability: z.number().optional(),
-  nickname: z.string().optional(),
-  observed_bandwidth: z.number().int().optional(),
-  or_addresses: z.nullable(z.array(z.string())).optional(),
-  overload_general_timestamp: z.number().int().optional(),
-  platform: z.string().optional(),
-  recommended_version: z.boolean().optional(),
-  transports: z.nullable(z.array(z.string())).optional(),
-  unreachable_or_addresses: z.nullable(z.array(z.string())).optional(),
-  version: z.string().optional(),
-  version_status: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "advertised_bandwidth": "advertisedBandwidth",
-    "alleged_family": "allegedFamily",
-    "bandwidth_burst": "bandwidthBurst",
-    "bandwidth_rate": "bandwidthRate",
-    "bridgedb_distributor": "bridgedbDistributor",
-    "consensus_weight": "consensusWeight",
-    "consensus_weight_fraction": "consensusWeightFraction",
-    "dir_address": "dirAddress",
-    "effective_family": "effectiveFamily",
-    "exit_addresses": "exitAddresses",
-    "exit_policy": "exitPolicy",
-    "exit_policy_summary": "exitPolicySummary",
-    "exit_policy_v6_summary": "exitPolicyV6Summary",
-    "exit_probability": "exitProbability",
-    "guard_probability": "guardProbability",
-    "hashed_fingerprint": "hashedFingerprint",
-    "indirect_family": "indirectFamily",
-    "middle_probability": "middleProbability",
-    "observed_bandwidth": "observedBandwidth",
-    "or_addresses": "orAddresses",
-    "overload_general_timestamp": "overloadGeneralTimestamp",
-    "recommended_version": "recommendedVersion",
-    "unreachable_or_addresses": "unreachableOrAddresses",
-    "version_status": "versionStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    advertised_bandwidth: z.number().int().optional(),
+    alleged_family: z.nullable(z.array(z.string())).optional(),
+    bandwidth_burst: z.number().int().optional(),
+    bandwidth_rate: z.number().int().optional(),
+    blocklist: z.nullable(z.array(z.string())).optional(),
+    bridge: z.boolean().optional(),
+    bridgedb_distributor: z.string().optional(),
+    consensus_weight: z.number().int().optional(),
+    consensus_weight_fraction: z.number().optional(),
+    contact: z.string().optional(),
+    dir_address: z.string().optional(),
+    effective_family: z.nullable(z.array(z.string())).optional(),
+    exit_addresses: z.nullable(z.array(z.string())).optional(),
+    exit_policy: z.nullable(z.array(z.string())).optional(),
+    exit_policy_summary: PrivacyTorInfoRelayExitPolicySummary$inboundSchema
+      .optional(),
+    exit_policy_v6_summary: PrivacyTorInfoRelayExitPolicySummary$inboundSchema
+      .optional(),
+    exit_probability: z.number().optional(),
+    fingerprint: z.string().optional(),
+    flags: z.nullable(z.array(z.string())).optional(),
+    guard_probability: z.number().optional(),
+    hashed_fingerprint: z.string().optional(),
+    indirect_family: z.nullable(z.array(z.string())).optional(),
+    measured: z.boolean().optional(),
+    middle_probability: z.number().optional(),
+    nickname: z.string().optional(),
+    observed_bandwidth: z.number().int().optional(),
+    or_addresses: z.nullable(z.array(z.string())).optional(),
+    overload_general_timestamp: z.number().int().optional(),
+    platform: z.string().optional(),
+    recommended_version: z.boolean().optional(),
+    transports: z.nullable(z.array(z.string())).optional(),
+    unreachable_or_addresses: z.nullable(z.array(z.string())).optional(),
+    version: z.string().optional(),
+    version_status: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "advertised_bandwidth": "advertisedBandwidth",
+      "alleged_family": "allegedFamily",
+      "bandwidth_burst": "bandwidthBurst",
+      "bandwidth_rate": "bandwidthRate",
+      "bridgedb_distributor": "bridgedbDistributor",
+      "consensus_weight": "consensusWeight",
+      "consensus_weight_fraction": "consensusWeightFraction",
+      "dir_address": "dirAddress",
+      "effective_family": "effectiveFamily",
+      "exit_addresses": "exitAddresses",
+      "exit_policy": "exitPolicy",
+      "exit_policy_summary": "exitPolicySummary",
+      "exit_policy_v6_summary": "exitPolicyV6Summary",
+      "exit_probability": "exitProbability",
+      "guard_probability": "guardProbability",
+      "hashed_fingerprint": "hashedFingerprint",
+      "indirect_family": "indirectFamily",
+      "middle_probability": "middleProbability",
+      "observed_bandwidth": "observedBandwidth",
+      "or_addresses": "orAddresses",
+      "overload_general_timestamp": "overloadGeneralTimestamp",
+      "recommended_version": "recommendedVersion",
+      "unreachable_or_addresses": "unreachableOrAddresses",
+      "version_status": "versionStatus",
+    });
+  })
+);
 
 export function privacyTorInfoRelayFromJSON(
   jsonString: string,

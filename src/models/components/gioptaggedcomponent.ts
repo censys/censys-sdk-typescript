@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,20 +21,22 @@ export const GiopTaggedComponent$inboundSchema: z.ZodType<
   GiopTaggedComponent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ssl_port: z.number().int().optional(),
-  ssl_requires: z.nullable(z.array(z.string())).optional(),
-  ssl_supports: z.nullable(z.array(z.string())).optional(),
-  tag: z.number().int().optional(),
-  tag_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ssl_port": "sslPort",
-    "ssl_requires": "sslRequires",
-    "ssl_supports": "sslSupports",
-    "tag_name": "tagName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ssl_port: z.number().int().optional(),
+    ssl_requires: z.nullable(z.array(z.string())).optional(),
+    ssl_supports: z.nullable(z.array(z.string())).optional(),
+    tag: z.number().int().optional(),
+    tag_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ssl_port": "sslPort",
+      "ssl_requires": "sslRequires",
+      "ssl_supports": "sslSupports",
+      "tag_name": "tagName",
+    });
+  })
+);
 
 export function giopTaggedComponentFromJSON(
   jsonString: string,

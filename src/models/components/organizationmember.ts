@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -56,31 +56,34 @@ export const OrganizationMember$inboundSchema: z.ZodType<
   OrganizationMember,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  email: z.string(),
-  first_login_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  first_name: z.string(),
-  last_name: z.string(),
-  latest_login_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  module_roles: z.array(MemberModuleRole$inboundSchema).optional(),
-  roles: z.nullable(z.array(z.string())),
-  uid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "first_login_time": "firstLoginTime",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "latest_login_time": "latestLoginTime",
-    "module_roles": "moduleRoles",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    email: z.string(),
+    first_login_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    first_name: z.string(),
+    last_name: z.string(),
+    latest_login_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    module_roles: z.array(MemberModuleRole$inboundSchema).optional(),
+    roles: z.nullable(z.array(z.string())),
+    uid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "first_login_time": "firstLoginTime",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "latest_login_time": "latestLoginTime",
+      "module_roles": "moduleRoles",
+    });
+  })
+);
 
 export function organizationMemberFromJSON(
   jsonString: string,

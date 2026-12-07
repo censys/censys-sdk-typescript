@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,20 +44,22 @@ export const NTPNTPHeader$inboundSchema: z.ZodType<
   NTPNTPHeader,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  leap_indicator: z.number().int().optional(),
-  mode: z.number().int().optional(),
-  poll: z.number().int().optional(),
-  precision: z.number().int().optional(),
-  reference_id: z.string().optional(),
-  stratum: z.number().int().optional(),
-  version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "leap_indicator": "leapIndicator",
-    "reference_id": "referenceId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    leap_indicator: z.number().int().optional(),
+    mode: z.number().int().optional(),
+    poll: z.number().int().optional(),
+    precision: z.number().int().optional(),
+    reference_id: z.string().optional(),
+    stratum: z.number().int().optional(),
+    version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "leap_indicator": "leapIndicator",
+      "reference_id": "referenceId",
+    });
+  })
+);
 
 export function ntpNTPHeaderFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,16 +23,18 @@ export type Argocd = {
 };
 
 /** @internal */
-export const Argocd$inboundSchema: z.ZodType<Argocd, z.ZodTypeDef, unknown> = z
-  .object({
-    anonymous_exposure: ArgocdAnonymousExposure$inboundSchema.optional(),
-    settings: ArgocdSettings$inboundSchema.optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "anonymous_exposure": "anonymousExposure",
-    });
-  });
+export const Argocd$inboundSchema: z.ZodType<Argocd, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      anonymous_exposure: ArgocdAnonymousExposure$inboundSchema.optional(),
+      settings: ArgocdSettings$inboundSchema.optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "anonymous_exposure": "anonymousExposure",
+      });
+    })
+  );
 
 export function argocdFromJSON(
   jsonString: string,

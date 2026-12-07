@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -32,27 +32,29 @@ export const OpcUaEndpoint$inboundSchema: z.ZodType<
   OpcUaEndpoint,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  endpoint_url: z.string().optional(),
-  security_level: z.number().int().optional(),
-  security_mode: z.number().int().optional(),
-  security_policy_uri: z.string().optional(),
-  serve_cert: z.string().optional(),
-  server: OpcUaDescription$inboundSchema.optional(),
-  transport_profile_uri: z.string().optional(),
-  user_identity_token: z.nullable(z.array(OpcUaUserTokenPolicy$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "endpoint_url": "endpointUrl",
-    "security_level": "securityLevel",
-    "security_mode": "securityMode",
-    "security_policy_uri": "securityPolicyUri",
-    "serve_cert": "serveCert",
-    "transport_profile_uri": "transportProfileUri",
-    "user_identity_token": "userIdentityToken",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endpoint_url: z.string().optional(),
+    security_level: z.number().int().optional(),
+    security_mode: z.number().int().optional(),
+    security_policy_uri: z.string().optional(),
+    serve_cert: z.string().optional(),
+    server: OpcUaDescription$inboundSchema.optional(),
+    transport_profile_uri: z.string().optional(),
+    user_identity_token: z.nullable(z.array(OpcUaUserTokenPolicy$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "endpoint_url": "endpointUrl",
+      "security_level": "securityLevel",
+      "security_mode": "securityMode",
+      "security_policy_uri": "securityPolicyUri",
+      "serve_cert": "serveCert",
+      "transport_profile_uri": "transportProfileUri",
+      "user_identity_token": "userIdentityToken",
+    });
+  })
+);
 
 export function opcUaEndpointFromJSON(
   jsonString: string,

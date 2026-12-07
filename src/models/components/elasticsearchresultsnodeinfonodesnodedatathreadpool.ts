@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,18 +22,20 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataThreadPool$inboundSchema:
     ElasticSearchResultsNodeInfoNodesNodeDataThreadPool,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    keep_alive: z.string().optional(),
-    max: z.number().int().optional(),
-    min: z.number().int().optional(),
-    queue_size: z.number().int().optional(),
-    type: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "keep_alive": "keepAlive",
-      "queue_size": "queueSize",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      keep_alive: z.string().optional(),
+      max: z.number().int().optional(),
+      min: z.number().int().optional(),
+      queue_size: z.number().int().optional(),
+      type: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "keep_alive": "keepAlive",
+        "queue_size": "queueSize",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataThreadPoolFromJSON(
   jsonString: string,

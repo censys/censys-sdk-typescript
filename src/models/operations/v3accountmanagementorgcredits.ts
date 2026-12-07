@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -31,13 +31,15 @@ export const V3AccountmanagementOrgCreditsRequest$outboundSchema: z.ZodType<
   V3AccountmanagementOrgCreditsRequest$Outbound,
   z.ZodTypeDef,
   V3AccountmanagementOrgCreditsRequest
-> = z.object({
-  organizationId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+    });
+  })
+);
 
 export function v3AccountmanagementOrgCreditsRequestToJSON(
   v3AccountmanagementOrgCreditsRequest: V3AccountmanagementOrgCreditsRequest,
@@ -54,15 +56,17 @@ export const V3AccountmanagementOrgCreditsResponse$inboundSchema: z.ZodType<
   V3AccountmanagementOrgCreditsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeOrganizationCredits$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeOrganizationCredits$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3AccountmanagementOrgCreditsResponseFromJSON(
   jsonString: string,

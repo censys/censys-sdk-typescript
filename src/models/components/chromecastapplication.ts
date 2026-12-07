@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,22 +26,25 @@ export const ChromecastApplication$inboundSchema: z.ZodType<
   ChromecastApplication,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  app_id: z.string().optional(),
-  app_type: z.string().optional(),
-  display_name: z.string().optional(),
-  namespaces: z.nullable(z.array(ChromecastNamespace$inboundSchema)).optional(),
-  session_id: z.string().optional(),
-  transport_id: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "app_id": "appId",
-    "app_type": "appType",
-    "display_name": "displayName",
-    "session_id": "sessionId",
-    "transport_id": "transportId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    app_id: z.string().optional(),
+    app_type: z.string().optional(),
+    display_name: z.string().optional(),
+    namespaces: z.nullable(z.array(ChromecastNamespace$inboundSchema))
+      .optional(),
+    session_id: z.string().optional(),
+    transport_id: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "app_id": "appId",
+      "app_type": "appType",
+      "display_name": "displayName",
+      "session_id": "sessionId",
+      "transport_id": "transportId",
+    });
+  })
+);
 
 export function chromecastApplicationFromJSON(
   jsonString: string,

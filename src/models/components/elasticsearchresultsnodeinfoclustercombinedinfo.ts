@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -32,18 +32,20 @@ export const ElasticSearchResultsNodeInfoClusterCombinedInfo$inboundSchema:
     ElasticSearchResultsNodeInfoClusterCombinedInfo,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    filesystem:
-      ElasticSearchResultsNodeInfoClusterCombinedInfoFilesystem$inboundSchema
-        .optional(),
-    indices:
-      ElasticSearchResultsNodeInfoClusterCombinedInfoIndices$inboundSchema
-        .optional(),
-    name: z.string().optional(),
-    status: z.string().optional(),
-    timestamp: z.number().int().optional(),
-    uuid: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      filesystem:
+        ElasticSearchResultsNodeInfoClusterCombinedInfoFilesystem$inboundSchema
+          .optional(),
+      indices:
+        ElasticSearchResultsNodeInfoClusterCombinedInfoIndices$inboundSchema
+          .optional(),
+      name: z.string().optional(),
+      status: z.string().optional(),
+      timestamp: z.number().int().optional(),
+      uuid: z.string().optional(),
+    })
+  );
 
 export function elasticSearchResultsNodeInfoClusterCombinedInfoFromJSON(
   jsonString: string,

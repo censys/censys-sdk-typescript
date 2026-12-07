@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -26,33 +26,36 @@ export type S7 = {
 };
 
 /** @internal */
-export const S7$inboundSchema: z.ZodType<S7, z.ZodTypeDef, unknown> = z.object({
-  copyright: z.string().optional(),
-  cpu_profile: z.string().optional(),
-  firmware: z.string().optional(),
-  hardware: z.string().optional(),
-  location: z.string().optional(),
-  memory_serial_number: z.string().optional(),
-  module: z.string().optional(),
-  module_id: z.string().optional(),
-  module_type: z.string().optional(),
-  oem_id: z.string().optional(),
-  plant_id: z.string().optional(),
-  reserved_for_os: z.string().optional(),
-  serial_number: z.string().optional(),
-  system: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "cpu_profile": "cpuProfile",
-    "memory_serial_number": "memorySerialNumber",
-    "module_id": "moduleId",
-    "module_type": "moduleType",
-    "oem_id": "oemId",
-    "plant_id": "plantId",
-    "reserved_for_os": "reservedForOs",
-    "serial_number": "serialNumber",
-  });
-});
+export const S7$inboundSchema: z.ZodType<S7, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      copyright: z.string().optional(),
+      cpu_profile: z.string().optional(),
+      firmware: z.string().optional(),
+      hardware: z.string().optional(),
+      location: z.string().optional(),
+      memory_serial_number: z.string().optional(),
+      module: z.string().optional(),
+      module_id: z.string().optional(),
+      module_type: z.string().optional(),
+      oem_id: z.string().optional(),
+      plant_id: z.string().optional(),
+      reserved_for_os: z.string().optional(),
+      serial_number: z.string().optional(),
+      system: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "cpu_profile": "cpuProfile",
+        "memory_serial_number": "memorySerialNumber",
+        "module_id": "moduleId",
+        "module_type": "moduleType",
+        "oem_id": "oemId",
+        "plant_id": "plantId",
+        "reserved_for_os": "reservedForOs",
+        "serial_number": "serialNumber",
+      });
+    })
+  );
 
 export function s7FromJSON(
   jsonString: string,

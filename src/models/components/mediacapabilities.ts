@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { MediaProfile, MediaProfile$inboundSchema } from "./mediaprofile.js";
@@ -27,19 +27,21 @@ export const MediaCapabilities$inboundSchema: z.ZodType<
   MediaCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  osd: z.boolean().optional(),
-  profile: MediaProfile$inboundSchema.optional(),
-  rotation: z.boolean().optional(),
-  snapshot_uri: z.boolean().optional(),
-  streaming: MediaStreaming$inboundSchema.optional(),
-  video_source_mode: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "snapshot_uri": "snapshotUri",
-    "video_source_mode": "videoSourceMode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    osd: z.boolean().optional(),
+    profile: MediaProfile$inboundSchema.optional(),
+    rotation: z.boolean().optional(),
+    snapshot_uri: z.boolean().optional(),
+    streaming: MediaStreaming$inboundSchema.optional(),
+    video_source_mode: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "snapshot_uri": "snapshotUri",
+      "video_source_mode": "videoSourceMode",
+    });
+  })
+);
 
 export function mediaCapabilitiesFromJSON(
   jsonString: string,

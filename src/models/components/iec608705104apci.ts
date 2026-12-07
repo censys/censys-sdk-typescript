@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const Iec608705104Apci$inboundSchema: z.ZodType<
   Iec608705104Apci,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  format: z.string().optional(),
-  u_subtype: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "u_subtype": "uSubtype",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    format: z.string().optional(),
+    u_subtype: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "u_subtype": "uSubtype",
+    });
+  })
+);
 
 export function iec608705104ApciFromJSON(
   jsonString: string,

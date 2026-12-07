@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -27,23 +27,27 @@ export const ChangeType$inboundSchema: z.ZodType<
   ChangeType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ChangeType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ChangeType));
 
 /** @internal */
 export const EventAssetChange$inboundSchema: z.ZodType<
   EventAssetChange,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  change_type: ChangeType$inboundSchema,
-  event_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  reason: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "change_type": "changeType",
-    "event_time": "eventTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    change_type: ChangeType$inboundSchema,
+    event_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    reason: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "change_type": "changeType",
+      "event_time": "eventTime",
+    });
+  })
+);
 
 export function eventAssetChangeFromJSON(
   jsonString: string,

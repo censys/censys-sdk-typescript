@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,16 +32,18 @@ export const SourceUsageBreakdown$inboundSchema: z.ZodType<
   SourceUsageBreakdown,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  api: z.number().int(),
-  auto_replenishment: z.number().int().optional(),
-  other: z.number().int().optional(),
-  ui: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "auto_replenishment": "autoReplenishment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    api: z.number().int(),
+    auto_replenishment: z.number().int().optional(),
+    other: z.number().int().optional(),
+    ui: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auto_replenishment": "autoReplenishment",
+    });
+  })
+);
 
 export function sourceUsageBreakdownFromJSON(
   jsonString: string,

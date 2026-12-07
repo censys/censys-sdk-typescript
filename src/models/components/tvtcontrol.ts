@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const TvtControl$inboundSchema: z.ZodType<
   TvtControl,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  mac_address: z.string().optional(),
-  vendor: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "mac_address": "macAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    mac_address: z.string().optional(),
+    vendor: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "mac_address": "macAddress",
+    });
+  })
+);
 
 export function tvtControlFromJSON(
   jsonString: string,

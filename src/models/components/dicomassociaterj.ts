@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const DicomAssociateRj$inboundSchema: z.ZodType<
   DicomAssociateRj,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  reason_name: z.string().optional(),
-  result_name: z.string().optional(),
-  source_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "reason_name": "reasonName",
-    "result_name": "resultName",
-    "source_name": "sourceName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    reason_name: z.string().optional(),
+    result_name: z.string().optional(),
+    source_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "reason_name": "reasonName",
+      "result_name": "resultName",
+      "source_name": "sourceName",
+    });
+  })
+);
 
 export function dicomAssociateRjFromJSON(
   jsonString: string,

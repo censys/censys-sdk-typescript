@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -48,29 +48,31 @@ export const HostTimelineEvent$inboundSchema: z.ZodType<
   HostTimelineEvent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  endpoint_scanned: EndpointScanned$inboundSchema.optional(),
-  event_time: z.string().optional(),
-  forward_dns_resolved: ForwardDnsResolved$inboundSchema.optional(),
-  jarm_scanned: JarmScanned$inboundSchema.optional(),
-  location_updated: LocationUpdated$inboundSchema.optional(),
-  reverse_dns_resolved: ReverseDnsResolved$inboundSchema.optional(),
-  route_updated: RouteUpdated$inboundSchema.optional(),
-  service_scanned: ServiceScanned$inboundSchema.optional(),
-  whois_updated: WhoisUpdated$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "endpoint_scanned": "endpointScanned",
-    "event_time": "eventTime",
-    "forward_dns_resolved": "forwardDnsResolved",
-    "jarm_scanned": "jarmScanned",
-    "location_updated": "locationUpdated",
-    "reverse_dns_resolved": "reverseDnsResolved",
-    "route_updated": "routeUpdated",
-    "service_scanned": "serviceScanned",
-    "whois_updated": "whoisUpdated",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    endpoint_scanned: EndpointScanned$inboundSchema.optional(),
+    event_time: z.string().optional(),
+    forward_dns_resolved: ForwardDnsResolved$inboundSchema.optional(),
+    jarm_scanned: JarmScanned$inboundSchema.optional(),
+    location_updated: LocationUpdated$inboundSchema.optional(),
+    reverse_dns_resolved: ReverseDnsResolved$inboundSchema.optional(),
+    route_updated: RouteUpdated$inboundSchema.optional(),
+    service_scanned: ServiceScanned$inboundSchema.optional(),
+    whois_updated: WhoisUpdated$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "endpoint_scanned": "endpointScanned",
+      "event_time": "eventTime",
+      "forward_dns_resolved": "forwardDnsResolved",
+      "jarm_scanned": "jarmScanned",
+      "location_updated": "locationUpdated",
+      "reverse_dns_resolved": "reverseDnsResolved",
+      "route_updated": "routeUpdated",
+      "service_scanned": "serviceScanned",
+      "whois_updated": "whoisUpdated",
+    });
+  })
+);
 
 export function hostTimelineEventFromJSON(
   jsonString: string,

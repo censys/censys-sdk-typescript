@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,25 +23,27 @@ export const DeviceIOCapabilities$inboundSchema: z.ZodType<
   DeviceIOCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  audio_outputs: z.number().int().optional(),
-  audio_sources: z.number().int().optional(),
-  digital_inputs: z.number().int().optional(),
-  relay_outputs: z.number().int().optional(),
-  serial_ports: z.number().int().optional(),
-  video_outputs: z.number().int().optional(),
-  video_source: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "audio_outputs": "audioOutputs",
-    "audio_sources": "audioSources",
-    "digital_inputs": "digitalInputs",
-    "relay_outputs": "relayOutputs",
-    "serial_ports": "serialPorts",
-    "video_outputs": "videoOutputs",
-    "video_source": "videoSource",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    audio_outputs: z.number().int().optional(),
+    audio_sources: z.number().int().optional(),
+    digital_inputs: z.number().int().optional(),
+    relay_outputs: z.number().int().optional(),
+    serial_ports: z.number().int().optional(),
+    video_outputs: z.number().int().optional(),
+    video_source: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "audio_outputs": "audioOutputs",
+      "audio_sources": "audioSources",
+      "digital_inputs": "digitalInputs",
+      "relay_outputs": "relayOutputs",
+      "serial_ports": "serialPorts",
+      "video_outputs": "videoOutputs",
+      "video_source": "videoSource",
+    });
+  })
+);
 
 export function deviceIOCapabilitiesFromJSON(
   jsonString: string,

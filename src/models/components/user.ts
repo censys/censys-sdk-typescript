@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -14,15 +14,17 @@ export type User = {
 };
 
 /** @internal */
-export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> = z
-  .object({
-    auth_key_id: z.string().optional(),
-    steamid: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "auth_key_id": "authKeyId",
-    });
-  });
+export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth_key_id: z.string().optional(),
+      steamid: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "auth_key_id": "authKeyId",
+      });
+    })
+  );
 
 export function userFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,22 +24,24 @@ export const NodeInfoV0$inboundSchema: z.ZodType<
   NodeInfoV0,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  features: z.nullable(z.array(z.string())).optional(),
-  is_healthy: z.boolean().optional(),
-  latest_milestone: z.number().int().optional(),
-  latest_uncommitted_milestone: z.number().int().optional(),
-  name: z.string().optional(),
-  neighbors: z.number().int().optional(),
-  tips: z.number().int().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "is_healthy": "isHealthy",
-    "latest_milestone": "latestMilestone",
-    "latest_uncommitted_milestone": "latestUncommittedMilestone",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    features: z.nullable(z.array(z.string())).optional(),
+    is_healthy: z.boolean().optional(),
+    latest_milestone: z.number().int().optional(),
+    latest_uncommitted_milestone: z.number().int().optional(),
+    name: z.string().optional(),
+    neighbors: z.number().int().optional(),
+    tips: z.number().int().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "is_healthy": "isHealthy",
+      "latest_milestone": "latestMilestone",
+      "latest_uncommitted_milestone": "latestUncommittedMilestone",
+    });
+  })
+);
 
 export function nodeInfoV0FromJSON(
   jsonString: string,

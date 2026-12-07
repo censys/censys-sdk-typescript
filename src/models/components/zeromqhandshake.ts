@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,15 +19,17 @@ export const ZeromqHandshake$inboundSchema: z.ZodType<
   ZeromqHandshake,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  raw: z.string().optional(),
-  ready: z.boolean().optional(),
-  socket_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "socket_type": "socketType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    raw: z.string().optional(),
+    ready: z.boolean().optional(),
+    socket_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "socket_type": "socketType",
+    });
+  })
+);
 
 export function zeromqHandshakeFromJSON(
   jsonString: string,

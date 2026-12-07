@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { DicomAAbort, DicomAAbort$inboundSchema } from "./dicomaabort.js";
@@ -25,20 +25,22 @@ export type Dicom = {
 };
 
 /** @internal */
-export const Dicom$inboundSchema: z.ZodType<Dicom, z.ZodTypeDef, unknown> = z
-  .object({
-    a_abort: DicomAAbort$inboundSchema.optional(),
-    associate_ac: DicomAssociateAc$inboundSchema.optional(),
-    associate_rj: DicomAssociateRj$inboundSchema.optional(),
-    pdu_type_name: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "a_abort": "aAbort",
-      "associate_ac": "associateAc",
-      "associate_rj": "associateRj",
-      "pdu_type_name": "pduTypeName",
-    });
-  });
+export const Dicom$inboundSchema: z.ZodType<Dicom, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      a_abort: DicomAAbort$inboundSchema.optional(),
+      associate_ac: DicomAssociateAc$inboundSchema.optional(),
+      associate_rj: DicomAssociateRj$inboundSchema.optional(),
+      pdu_type_name: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "a_abort": "aAbort",
+        "associate_ac": "associateAc",
+        "associate_rj": "associateRj",
+        "pdu_type_name": "pduTypeName",
+      });
+    })
+  );
 
 export function dicomFromJSON(
   jsonString: string,

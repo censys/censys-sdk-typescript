@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -27,25 +27,27 @@ export const OpcUaDescription$inboundSchema: z.ZodType<
   OpcUaDescription,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_name: OpcUaLocalizedText$inboundSchema.optional(),
-  application_type: z.number().int().optional(),
-  application_uri: z.string().optional(),
-  discovery_profile_uri: z.string().optional(),
-  discovery_urls: z.nullable(z.array(z.string())).optional(),
-  gateway_server_uri: z.string().optional(),
-  product_uri: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_name": "applicationName",
-    "application_type": "applicationType",
-    "application_uri": "applicationUri",
-    "discovery_profile_uri": "discoveryProfileUri",
-    "discovery_urls": "discoveryUrls",
-    "gateway_server_uri": "gatewayServerUri",
-    "product_uri": "productUri",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_name: OpcUaLocalizedText$inboundSchema.optional(),
+    application_type: z.number().int().optional(),
+    application_uri: z.string().optional(),
+    discovery_profile_uri: z.string().optional(),
+    discovery_urls: z.nullable(z.array(z.string())).optional(),
+    gateway_server_uri: z.string().optional(),
+    product_uri: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_name": "applicationName",
+      "application_type": "applicationType",
+      "application_uri": "applicationUri",
+      "discovery_profile_uri": "discoveryProfileUri",
+      "discovery_urls": "discoveryUrls",
+      "gateway_server_uri": "gatewayServerUri",
+      "product_uri": "productUri",
+    });
+  })
+);
 
 export function opcUaDescriptionFromJSON(
   jsonString: string,

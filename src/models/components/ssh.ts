@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -30,22 +30,24 @@ export type Ssh = {
 };
 
 /** @internal */
-export const Ssh$inboundSchema: z.ZodType<Ssh, z.ZodTypeDef, unknown> = z
-  .object({
-    algorithm_selection: SshAlgorithmSelection$inboundSchema.optional(),
-    endpoint_id: SshEndpointId$inboundSchema.optional(),
-    hassh_fingerprint: z.string().optional(),
-    kex_init_message: SshKexInitMessage$inboundSchema.optional(),
-    server_host_key: SshServerHostKey$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "algorithm_selection": "algorithmSelection",
-      "endpoint_id": "endpointId",
-      "hassh_fingerprint": "hasshFingerprint",
-      "kex_init_message": "kexInitMessage",
-      "server_host_key": "serverHostKey",
-    });
-  });
+export const Ssh$inboundSchema: z.ZodType<Ssh, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      algorithm_selection: SshAlgorithmSelection$inboundSchema.optional(),
+      endpoint_id: SshEndpointId$inboundSchema.optional(),
+      hassh_fingerprint: z.string().optional(),
+      kex_init_message: SshKexInitMessage$inboundSchema.optional(),
+      server_host_key: SshServerHostKey$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "algorithm_selection": "algorithmSelection",
+        "endpoint_id": "endpointId",
+        "hassh_fingerprint": "hasshFingerprint",
+        "kex_init_message": "kexInitMessage",
+        "server_host_key": "serverHostKey",
+      });
+    })
+  );
 
 export function sshFromJSON(
   jsonString: string,

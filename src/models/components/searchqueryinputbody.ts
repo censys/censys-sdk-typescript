@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type SearchQueryInputBody = {
   /**
@@ -37,17 +38,19 @@ export const SearchQueryInputBody$outboundSchema: z.ZodType<
   SearchQueryInputBody$Outbound,
   z.ZodTypeDef,
   SearchQueryInputBody
-> = z.object({
-  fields: z.nullable(z.array(z.string())).optional(),
-  pageSize: z.nullable(z.number().int()).optional(),
-  pageToken: z.string().optional(),
-  query: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    pageSize: "page_size",
-    pageToken: "page_token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fields: z.nullable(z.array(z.string())).optional(),
+    pageSize: z.nullable(z.number().int()).optional(),
+    pageToken: z.string().optional(),
+    query: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      pageSize: "page_size",
+      pageToken: "page_token",
+    });
+  })
+);
 
 export function searchQueryInputBodyToJSON(
   searchQueryInputBody: SearchQueryInputBody,

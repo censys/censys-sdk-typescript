@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -76,33 +76,41 @@ export const DnsResolutionRecordRecordType$inboundSchema: z.ZodType<
   DnsResolutionRecordRecordType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(DnsResolutionRecordRecordType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DnsResolutionRecordRecordType)
+);
 
 /** @internal */
 export const DnsResolutionRecord$inboundSchema: z.ZodType<
   DnsResolutionRecord,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  first_seen: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ip: z.string().optional(),
-  last_seen: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  mail_server: z.string().optional(),
-  mname: z.string().optional(),
-  name_server: z.string().optional(),
-  priority: z.number().int().optional(),
-  record_type: DnsResolutionRecordRecordType$inboundSchema,
-  rname: z.string().optional(),
-  value: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_seen": "firstSeen",
-    "last_seen": "lastSeen",
-    "mail_server": "mailServer",
-    "name_server": "nameServer",
-    "record_type": "recordType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    first_seen: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    ip: z.string().optional(),
+    last_seen: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    mail_server: z.string().optional(),
+    mname: z.string().optional(),
+    name_server: z.string().optional(),
+    priority: z.number().int().optional(),
+    record_type: DnsResolutionRecordRecordType$inboundSchema,
+    rname: z.string().optional(),
+    value: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_seen": "firstSeen",
+      "last_seen": "lastSeen",
+      "mail_server": "mailServer",
+      "name_server": "nameServer",
+      "record_type": "recordType",
+    });
+  })
+);
 
 export function dnsResolutionRecordFromJSON(
   jsonString: string,

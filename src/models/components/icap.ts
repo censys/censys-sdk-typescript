@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -17,14 +17,16 @@ export type Icap = {
 };
 
 /** @internal */
-export const Icap$inboundSchema: z.ZodType<Icap, z.ZodTypeDef, unknown> = z
-  .object({
-    options_response: IcapOptionsResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "options_response": "optionsResponse",
-    });
-  });
+export const Icap$inboundSchema: z.ZodType<Icap, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      options_response: IcapOptionsResponse$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "options_response": "optionsResponse",
+      });
+    })
+  );
 
 export function icapFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,22 +23,24 @@ export const CiscoIpslaMeasureResponse$inboundSchema: z.ZodType<
   CiscoIpslaMeasureResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  flags: z.number().int().optional(),
-  payload: z.string().optional(),
-  receive_seq: z.number().int().optional(),
-  receive_time: z.number().int().optional(),
-  send_seq: z.number().int().optional(),
-  send_time: z.number().int().optional(),
-  type: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "receive_seq": "receiveSeq",
-    "receive_time": "receiveTime",
-    "send_seq": "sendSeq",
-    "send_time": "sendTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    flags: z.number().int().optional(),
+    payload: z.string().optional(),
+    receive_seq: z.number().int().optional(),
+    receive_time: z.number().int().optional(),
+    send_seq: z.number().int().optional(),
+    send_time: z.number().int().optional(),
+    type: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "receive_seq": "receiveSeq",
+      "receive_time": "receiveTime",
+      "send_seq": "sendSeq",
+      "send_time": "sendTime",
+    });
+  })
+);
 
 export function ciscoIpslaMeasureResponseFromJSON(
   jsonString: string,

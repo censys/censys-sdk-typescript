@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -27,17 +27,20 @@ export const RustdeskRendezvous$inboundSchema: z.ZodType<
   RustdeskRendezvous,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key_exchange: RustdeskRendezvousKeyExchange$inboundSchema.optional(),
-  message_type: z.string().optional(),
-  test_nat_response: RustdeskRendezvousTestNatResponse$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "key_exchange": "keyExchange",
-    "message_type": "messageType",
-    "test_nat_response": "testNatResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key_exchange: RustdeskRendezvousKeyExchange$inboundSchema.optional(),
+    message_type: z.string().optional(),
+    test_nat_response: RustdeskRendezvousTestNatResponse$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "key_exchange": "keyExchange",
+      "message_type": "messageType",
+      "test_nat_response": "testNatResponse",
+    });
+  })
+);
 
 export function rustdeskRendezvousFromJSON(
   jsonString: string,

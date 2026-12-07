@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,18 +43,20 @@ export const V3TagsCreateAssignmentRequest$outboundSchema: z.ZodType<
   V3TagsCreateAssignmentRequest$Outbound,
   z.ZodTypeDef,
   V3TagsCreateAssignmentRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  tagId: z.string(),
-  createTagAssignmentInputBody:
-    components.CreateTagAssignmentInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    tagId: "tag_id",
-    createTagAssignmentInputBody: "CreateTagAssignmentInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    tagId: z.string(),
+    createTagAssignmentInputBody:
+      components.CreateTagAssignmentInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      tagId: "tag_id",
+      createTagAssignmentInputBody: "CreateTagAssignmentInputBody",
+    });
+  })
+);
 
 export function v3TagsCreateAssignmentRequestToJSON(
   v3TagsCreateAssignmentRequest: V3TagsCreateAssignmentRequest,
@@ -71,15 +73,17 @@ export const V3TagsCreateAssignmentResponse$inboundSchema: z.ZodType<
   V3TagsCreateAssignmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeTagAssignment$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeTagAssignment$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3TagsCreateAssignmentResponseFromJSON(
   jsonString: string,

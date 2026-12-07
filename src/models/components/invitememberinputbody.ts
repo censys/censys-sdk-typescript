@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type InviteMemberInputBody = {
   /**
@@ -21,9 +22,11 @@ export const InviteMemberInputBody$outboundSchema: z.ZodType<
   InviteMemberInputBody$Outbound,
   z.ZodTypeDef,
   InviteMemberInputBody
-> = z.object({
-  email: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.string(),
+  })
+);
 
 export function inviteMemberInputBodyToJSON(
   inviteMemberInputBody: InviteMemberInputBody,

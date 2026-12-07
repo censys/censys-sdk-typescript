@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -25,20 +25,22 @@ export const SearchQueryResponse$inboundSchema: z.ZodType<
   SearchQueryResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hits: z.nullable(z.array(SearchQueryHit$inboundSchema)),
-  next_page_token: z.string(),
-  previous_page_token: z.string(),
-  query_duration_millis: z.number().int(),
-  total_hits: z.number(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-    "previous_page_token": "previousPageToken",
-    "query_duration_millis": "queryDurationMillis",
-    "total_hits": "totalHits",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hits: z.nullable(z.array(SearchQueryHit$inboundSchema)),
+    next_page_token: z.string(),
+    previous_page_token: z.string(),
+    query_duration_millis: z.number().int(),
+    total_hits: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+      "previous_page_token": "previousPageToken",
+      "query_duration_millis": "queryDurationMillis",
+      "total_hits": "totalHits",
+    });
+  })
+);
 
 export function searchQueryResponseFromJSON(
   jsonString: string,

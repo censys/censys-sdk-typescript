@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -29,24 +29,26 @@ export const RecordType$inboundSchema: z.ZodType<
   RecordType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RecordType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RecordType));
 
 /** @internal */
 export const HostDnsForwardResolution$inboundSchema: z.ZodType<
   HostDnsForwardResolution,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  record_type: RecordType$inboundSchema.optional(),
-  resolve_time: z.string().optional(),
-  server: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "record_type": "recordType",
-    "resolve_time": "resolveTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    record_type: RecordType$inboundSchema.optional(),
+    resolve_time: z.string().optional(),
+    server: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "record_type": "recordType",
+      "resolve_time": "resolveTime",
+    });
+  })
+);
 
 export function hostDnsForwardResolutionFromJSON(
   jsonString: string,

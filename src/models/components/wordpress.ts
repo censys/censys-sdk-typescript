@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,19 +22,21 @@ export const Wordpress$inboundSchema: z.ZodType<
   Wordpress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  gmt_offset: z.string().optional(),
-  home: z.string().optional(),
-  name: z.string().optional(),
-  namespaces: z.nullable(z.array(z.string())).optional(),
-  timezone_string: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "gmt_offset": "gmtOffset",
-    "timezone_string": "timezoneString",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    gmt_offset: z.string().optional(),
+    home: z.string().optional(),
+    name: z.string().optional(),
+    namespaces: z.nullable(z.array(z.string())).optional(),
+    timezone_string: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "gmt_offset": "gmtOffset",
+      "timezone_string": "timezoneString",
+    });
+  })
+);
 
 export function wordpressFromJSON(
   jsonString: string,

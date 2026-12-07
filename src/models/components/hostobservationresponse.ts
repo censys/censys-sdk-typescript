@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,16 +23,18 @@ export const HostObservationResponse$inboundSchema: z.ZodType<
   HostObservationResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  next_page_token: z.string().optional(),
-  ranges: z.nullable(z.array(HostObservationRange$inboundSchema)),
-  total_results: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-    "total_results": "totalResults",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    next_page_token: z.string().optional(),
+    ranges: z.nullable(z.array(HostObservationRange$inboundSchema)),
+    total_results: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+      "total_results": "totalResults",
+    });
+  })
+);
 
 export function hostObservationResponseFromJSON(
   jsonString: string,

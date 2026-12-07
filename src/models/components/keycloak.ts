@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,22 +21,25 @@ export const Keycloak$inboundSchema: z.ZodType<
   Keycloak,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  grant_types_supported: z.nullable(z.array(z.string())).optional(),
-  id_token_signing_alg_values_supported: z.nullable(z.array(z.string()))
-    .optional(),
-  public_key: z.string().optional(),
-  realm_base_path: z.string().optional(),
-  token_service: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "grant_types_supported": "grantTypesSupported",
-    "id_token_signing_alg_values_supported": "idTokenSigningAlgValuesSupported",
-    "public_key": "publicKey",
-    "realm_base_path": "realmBasePath",
-    "token_service": "tokenService",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    grant_types_supported: z.nullable(z.array(z.string())).optional(),
+    id_token_signing_alg_values_supported: z.nullable(z.array(z.string()))
+      .optional(),
+    public_key: z.string().optional(),
+    realm_base_path: z.string().optional(),
+    token_service: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "grant_types_supported": "grantTypesSupported",
+      "id_token_signing_alg_values_supported":
+        "idTokenSigningAlgValuesSupported",
+      "public_key": "publicKey",
+      "realm_base_path": "realmBasePath",
+      "token_service": "tokenService",
+    });
+  })
+);
 
 export function keycloakFromJSON(
   jsonString: string,

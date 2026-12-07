@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,18 +24,20 @@ export type Zeromq = {
 };
 
 /** @internal */
-export const Zeromq$inboundSchema: z.ZodType<Zeromq, z.ZodTypeDef, unknown> = z
-  .object({
-    greeting: ZeromqGreeting$inboundSchema.optional(),
-    handshake: ZeromqHandshake$inboundSchema.optional(),
-    subscription_data: z.string().optional(),
-    subscription_match: z.record(z.boolean()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "subscription_data": "subscriptionData",
-      "subscription_match": "subscriptionMatch",
-    });
-  });
+export const Zeromq$inboundSchema: z.ZodType<Zeromq, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      greeting: ZeromqGreeting$inboundSchema.optional(),
+      handshake: ZeromqHandshake$inboundSchema.optional(),
+      subscription_data: z.string().optional(),
+      subscription_match: z.record(z.boolean()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "subscription_data": "subscriptionData",
+        "subscription_match": "subscriptionMatch",
+      });
+    })
+  );
 
 export function zeromqFromJSON(
   jsonString: string,

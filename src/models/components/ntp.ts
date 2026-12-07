@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { NTPNTPHeader, NTPNTPHeader$inboundSchema } from "./ntpntpheader.js";
@@ -14,14 +14,16 @@ export type Ntp = {
 };
 
 /** @internal */
-export const Ntp$inboundSchema: z.ZodType<Ntp, z.ZodTypeDef, unknown> = z
-  .object({
-    get_time_header: NTPNTPHeader$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "get_time_header": "getTimeHeader",
-    });
-  });
+export const Ntp$inboundSchema: z.ZodType<Ntp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      get_time_header: NTPNTPHeader$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "get_time_header": "getTimeHeader",
+      });
+    })
+  );
 
 export function ntpFromJSON(
   jsonString: string,

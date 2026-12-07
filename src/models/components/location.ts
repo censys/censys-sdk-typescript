@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Coordinates, Coordinates$inboundSchema } from "./coordinates.js";
@@ -54,25 +54,27 @@ export const Location$inboundSchema: z.ZodType<
   Location,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  city: z.string().optional(),
-  continent: z.string().optional(),
-  coordinates: Coordinates$inboundSchema.optional(),
-  country: z.string().optional(),
-  country_code: z.string().optional(),
-  postal_code: z.string().optional(),
-  province: z.string().optional(),
-  registered_country: z.string().optional(),
-  registered_country_code: z.string().optional(),
-  timezone: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "country_code": "countryCode",
-    "postal_code": "postalCode",
-    "registered_country": "registeredCountry",
-    "registered_country_code": "registeredCountryCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    city: z.string().optional(),
+    continent: z.string().optional(),
+    coordinates: Coordinates$inboundSchema.optional(),
+    country: z.string().optional(),
+    country_code: z.string().optional(),
+    postal_code: z.string().optional(),
+    province: z.string().optional(),
+    registered_country: z.string().optional(),
+    registered_country_code: z.string().optional(),
+    timezone: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "country_code": "countryCode",
+      "postal_code": "postalCode",
+      "registered_country": "registeredCountry",
+      "registered_country_code": "registeredCountryCode",
+    });
+  })
+);
 
 export function locationFromJSON(
   jsonString: string,

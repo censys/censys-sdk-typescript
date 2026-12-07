@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,15 +39,17 @@ export const V3GlobaldataAssetCertificateRawRequest$outboundSchema: z.ZodType<
   V3GlobaldataAssetCertificateRawRequest$Outbound,
   z.ZodTypeDef,
   V3GlobaldataAssetCertificateRawRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  certificateId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    certificateId: "certificate_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    certificateId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      certificateId: "certificate_id",
+    });
+  })
+);
 
 export function v3GlobaldataAssetCertificateRawRequestToJSON(
   v3GlobaldataAssetCertificateRawRequest:
@@ -65,15 +67,17 @@ export const V3GlobaldataAssetCertificateRawResponse$inboundSchema: z.ZodType<
   V3GlobaldataAssetCertificateRawResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: z.instanceof(ReadableStream<Uint8Array>),
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: z.instanceof(ReadableStream<Uint8Array>),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3GlobaldataAssetCertificateRawResponseFromJSON(
   jsonString: string,

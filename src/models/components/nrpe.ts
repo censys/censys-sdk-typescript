@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -14,15 +14,17 @@ export type Nrpe = {
 };
 
 /** @internal */
-export const Nrpe$inboundSchema: z.ZodType<Nrpe, z.ZodTypeDef, unknown> = z
-  .object({
-    packet_version: z.number().int().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "packet_version": "packetVersion",
-    });
-  });
+export const Nrpe$inboundSchema: z.ZodType<Nrpe, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      packet_version: z.number().int().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "packet_version": "packetVersion",
+      });
+    })
+  );
 
 export function nrpeFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,21 +21,23 @@ export const RdpProtocolFlags$inboundSchema: z.ZodType<
   RdpProtocolFlags,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  dynvc_graphics_pipeline: z.boolean().optional(),
-  extended_client_data_supported: z.boolean().optional(),
-  neg_resp_reserved: z.boolean().optional(),
-  restricted_admin_mode: z.boolean().optional(),
-  restricted_auth_mode: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "dynvc_graphics_pipeline": "dynvcGraphicsPipeline",
-    "extended_client_data_supported": "extendedClientDataSupported",
-    "neg_resp_reserved": "negRespReserved",
-    "restricted_admin_mode": "restrictedAdminMode",
-    "restricted_auth_mode": "restrictedAuthMode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dynvc_graphics_pipeline: z.boolean().optional(),
+    extended_client_data_supported: z.boolean().optional(),
+    neg_resp_reserved: z.boolean().optional(),
+    restricted_admin_mode: z.boolean().optional(),
+    restricted_auth_mode: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "dynvc_graphics_pipeline": "dynvcGraphicsPipeline",
+      "extended_client_data_supported": "extendedClientDataSupported",
+      "neg_resp_reserved": "negRespReserved",
+      "restricted_admin_mode": "restrictedAdminMode",
+      "restricted_auth_mode": "restrictedAuthMode",
+    });
+  })
+);
 
 export function rdpProtocolFlagsFromJSON(
   jsonString: string,

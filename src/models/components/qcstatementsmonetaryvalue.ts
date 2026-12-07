@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,16 +20,18 @@ export const QcStatementsMonetaryValue$inboundSchema: z.ZodType<
   QcStatementsMonetaryValue,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.number().int().optional(),
-  currency: z.string().optional(),
-  currency_number: z.number().int().optional(),
-  exponent: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "currency_number": "currencyNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.number().int().optional(),
+    currency: z.string().optional(),
+    currency_number: z.number().int().optional(),
+    exponent: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "currency_number": "currencyNumber",
+    });
+  })
+);
 
 export function qcStatementsMonetaryValueFromJSON(
   jsonString: string,

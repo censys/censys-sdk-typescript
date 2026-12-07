@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,22 +19,24 @@ export type Target = {
 };
 
 /** @internal */
-export const Target$inboundSchema: z.ZodType<Target, z.ZodTypeDef, unknown> = z
-  .object({
-    alias: z.string().optional(),
-    auths: z.nullable(z.array(z.string())).optional(),
-    dns_portals: z.nullable(z.array(z.string())).optional(),
-    errors: z.nullable(z.array(z.string())).optional(),
-    name: z.string().optional(),
-    private_portals: z.nullable(z.array(z.string())).optional(),
-    public_portals: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "dns_portals": "dnsPortals",
-      "private_portals": "privatePortals",
-      "public_portals": "publicPortals",
-    });
-  });
+export const Target$inboundSchema: z.ZodType<Target, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      alias: z.string().optional(),
+      auths: z.nullable(z.array(z.string())).optional(),
+      dns_portals: z.nullable(z.array(z.string())).optional(),
+      errors: z.nullable(z.array(z.string())).optional(),
+      name: z.string().optional(),
+      private_portals: z.nullable(z.array(z.string())).optional(),
+      public_portals: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "dns_portals": "dnsPortals",
+        "private_portals": "privatePortals",
+        "public_portals": "publicPortals",
+      });
+    })
+  );
 
 export function targetFromJSON(
   jsonString: string,

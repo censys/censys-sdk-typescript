@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,19 +20,21 @@ export const FourdServer$inboundSchema: z.ZodType<
   FourdServer,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  application_name: z.string().optional(),
-  application_version: z.string().optional(),
-  database_file: z.string().optional(),
-  transport_label: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "application_name": "applicationName",
-    "application_version": "applicationVersion",
-    "database_file": "databaseFile",
-    "transport_label": "transportLabel",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    application_name: z.string().optional(),
+    application_version: z.string().optional(),
+    database_file: z.string().optional(),
+    transport_label: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "application_name": "applicationName",
+      "application_version": "applicationVersion",
+      "database_file": "databaseFile",
+      "transport_label": "transportLabel",
+    });
+  })
+);
 
 export function fourdServerFromJSON(
   jsonString: string,

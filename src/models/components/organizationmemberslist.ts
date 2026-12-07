@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,10 +28,12 @@ export const OrganizationMembersList$inboundSchema: z.ZodType<
   OrganizationMembersList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  members: z.nullable(z.array(OrganizationMember$inboundSchema)),
-  pagination: PaginationInfo$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    members: z.nullable(z.array(OrganizationMember$inboundSchema)),
+    pagination: PaginationInfo$inboundSchema,
+  })
+);
 
 export function organizationMembersListFromJSON(
   jsonString: string,

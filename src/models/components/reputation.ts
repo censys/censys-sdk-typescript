@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -43,31 +43,33 @@ export const ScoreLevel$inboundSchema: z.ZodType<
   ScoreLevel,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ScoreLevel);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ScoreLevel));
 
 /** @internal */
 export const Reputation$inboundSchema: z.ZodType<
   Reputation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  class_probabilities: z.nullable(
-    z.array(ReputationClassProbability$inboundSchema),
-  ).optional(),
-  evidence: z.nullable(z.array(ReputationEvidence$inboundSchema)).optional(),
-  label: z.string().optional(),
-  model_version: z.string().optional(),
-  score: z.number().optional(),
-  score_level: ScoreLevel$inboundSchema.optional(),
-  score_suppressed: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "class_probabilities": "classProbabilities",
-    "model_version": "modelVersion",
-    "score_level": "scoreLevel",
-    "score_suppressed": "scoreSuppressed",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    class_probabilities: z.nullable(
+      z.array(ReputationClassProbability$inboundSchema),
+    ).optional(),
+    evidence: z.nullable(z.array(ReputationEvidence$inboundSchema)).optional(),
+    label: z.string().optional(),
+    model_version: z.string().optional(),
+    score: z.number().optional(),
+    score_level: ScoreLevel$inboundSchema.optional(),
+    score_suppressed: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "class_probabilities": "classProbabilities",
+      "model_version": "modelVersion",
+      "score_level": "scoreLevel",
+      "score_suppressed": "scoreSuppressed",
+    });
+  })
+);
 
 export function reputationFromJSON(
   jsonString: string,

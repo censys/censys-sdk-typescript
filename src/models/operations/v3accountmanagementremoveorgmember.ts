@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,15 +35,17 @@ export const V3AccountmanagementRemoveOrgMemberRequest$outboundSchema:
     V3AccountmanagementRemoveOrgMemberRequest$Outbound,
     z.ZodTypeDef,
     V3AccountmanagementRemoveOrgMemberRequest
-  > = z.object({
-    organizationId: z.string(),
-    userId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      userId: "user_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string(),
+      userId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        userId: "user_id",
+      });
+    })
+  );
 
 export function v3AccountmanagementRemoveOrgMemberRequestToJSON(
   v3AccountmanagementRemoveOrgMemberRequest:
@@ -59,13 +61,15 @@ export function v3AccountmanagementRemoveOrgMemberRequestToJSON(
 /** @internal */
 export const V3AccountmanagementRemoveOrgMemberResponse$inboundSchema:
   z.ZodType<V3AccountmanagementRemoveOrgMemberResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      Headers: z.record(z.array(z.string())).default({}),
-    }).transform((v) => {
-      return remap$(v, {
-        "Headers": "headers",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        Headers: z.record(z.array(z.string())).default({}),
+      }).transform((v) => {
+        return remap$(v, {
+          "Headers": "headers",
+        });
+      })
+    );
 
 export function v3AccountmanagementRemoveOrgMemberResponseFromJSON(
   jsonString: string,

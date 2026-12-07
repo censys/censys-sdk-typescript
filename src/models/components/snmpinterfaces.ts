@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,13 +20,15 @@ export const SnmpInterfaces$inboundSchema: z.ZodType<
   SnmpInterfaces,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  num_ifaces: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "num_ifaces": "numIfaces",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    num_ifaces: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "num_ifaces": "numIfaces",
+    });
+  })
+);
 
 export function snmpInterfacesFromJSON(
   jsonString: string,

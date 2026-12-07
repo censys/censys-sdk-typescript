@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,19 +26,21 @@ export const ClickHouseHttp$inboundSchema: z.ZodType<
   ClickHouseHttp,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  databases: z.nullable(z.array(z.string())).optional(),
-  databases_exposed: z.boolean().optional(),
-  display_name: z.string().optional(),
-  error: ClickHouseHttpError$inboundSchema.optional(),
-  timezone: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "databases_exposed": "databasesExposed",
-    "display_name": "displayName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    databases: z.nullable(z.array(z.string())).optional(),
+    databases_exposed: z.boolean().optional(),
+    display_name: z.string().optional(),
+    error: ClickHouseHttpError$inboundSchema.optional(),
+    timezone: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "databases_exposed": "databasesExposed",
+      "display_name": "displayName",
+    });
+  })
+);
 
 export function clickHouseHttpFromJSON(
   jsonString: string,

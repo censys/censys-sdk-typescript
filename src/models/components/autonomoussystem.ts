@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,19 +40,21 @@ export const AutonomousSystem$inboundSchema: z.ZodType<
   AutonomousSystem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  asn: z.number().int().optional(),
-  bgp_prefix: z.string().optional(),
-  country_code: z.string().optional(),
-  description: z.string().optional(),
-  name: z.string().optional(),
-  organization: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "bgp_prefix": "bgpPrefix",
-    "country_code": "countryCode",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    asn: z.number().int().optional(),
+    bgp_prefix: z.string().optional(),
+    country_code: z.string().optional(),
+    description: z.string().optional(),
+    name: z.string().optional(),
+    organization: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "bgp_prefix": "bgpPrefix",
+      "country_code": "countryCode",
+    });
+  })
+);
 
 export function autonomousSystemFromJSON(
   jsonString: string,

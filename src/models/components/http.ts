@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { HttpCopyright, HttpCopyright$inboundSchema } from "./httpcopyright.js";
@@ -74,43 +74,45 @@ export type Http = {
 };
 
 /** @internal */
-export const Http$inboundSchema: z.ZodType<Http, z.ZodTypeDef, unknown> = z
-  .object({
-    body: z.string().optional(),
-    body_hash_sha1: z.string().optional(),
-    body_hash_sha256: z.string().optional(),
-    body_hash_tlsh: z.string().optional(),
-    body_size: z.number().int().optional(),
-    copyrights: z.nullable(z.array(HttpCopyright$inboundSchema)).optional(),
-    favicons: z.nullable(z.array(HttpFavicon$inboundSchema)).optional(),
-    google_site_verification: z.nullable(z.array(z.string())).optional(),
-    headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
-    html_tags: z.nullable(z.array(z.string())).optional(),
-    html_title: z.string().optional(),
-    network_log: NetworkLog$inboundSchema.optional(),
-    protocol: z.string().optional(),
-    redirect_chain: z.nullable(z.array(HttpRedirectChainLink$inboundSchema))
-      .optional(),
-    status_code: z.number().int().optional(),
-    status_reason: z.string().optional(),
-    supported_versions: z.nullable(z.array(z.string())).optional(),
-    uri: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "body_hash_sha1": "bodyHashSha1",
-      "body_hash_sha256": "bodyHashSha256",
-      "body_hash_tlsh": "bodyHashTlsh",
-      "body_size": "bodySize",
-      "google_site_verification": "googleSiteVerification",
-      "html_tags": "htmlTags",
-      "html_title": "htmlTitle",
-      "network_log": "networkLog",
-      "redirect_chain": "redirectChain",
-      "status_code": "statusCode",
-      "status_reason": "statusReason",
-      "supported_versions": "supportedVersions",
-    });
-  });
+export const Http$inboundSchema: z.ZodType<Http, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      body: z.string().optional(),
+      body_hash_sha1: z.string().optional(),
+      body_hash_sha256: z.string().optional(),
+      body_hash_tlsh: z.string().optional(),
+      body_size: z.number().int().optional(),
+      copyrights: z.nullable(z.array(HttpCopyright$inboundSchema)).optional(),
+      favicons: z.nullable(z.array(HttpFavicon$inboundSchema)).optional(),
+      google_site_verification: z.nullable(z.array(z.string())).optional(),
+      headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
+      html_tags: z.nullable(z.array(z.string())).optional(),
+      html_title: z.string().optional(),
+      network_log: NetworkLog$inboundSchema.optional(),
+      protocol: z.string().optional(),
+      redirect_chain: z.nullable(z.array(HttpRedirectChainLink$inboundSchema))
+        .optional(),
+      status_code: z.number().int().optional(),
+      status_reason: z.string().optional(),
+      supported_versions: z.nullable(z.array(z.string())).optional(),
+      uri: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "body_hash_sha1": "bodyHashSha1",
+        "body_hash_sha256": "bodyHashSha256",
+        "body_hash_tlsh": "bodyHashTlsh",
+        "body_size": "bodySize",
+        "google_site_verification": "googleSiteVerification",
+        "html_tags": "htmlTags",
+        "html_title": "htmlTitle",
+        "network_log": "networkLog",
+        "redirect_chain": "redirectChain",
+        "status_code": "statusCode",
+        "status_reason": "statusReason",
+        "supported_versions": "supportedVersions",
+      });
+    })
+  );
 
 export function httpFromJSON(
   jsonString: string,

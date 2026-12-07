@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,13 +20,15 @@ export const PortmapV2Entry$inboundSchema: z.ZodType<
   PortmapV2Entry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  port: z.number().int().optional(),
-  protocol: z.string().optional(),
-  shorthand: z.string().optional(),
-  version: z.number().int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    port: z.number().int().optional(),
+    protocol: z.string().optional(),
+    shorthand: z.string().optional(),
+    version: z.number().int().optional(),
+  })
+);
 
 export function portmapV2EntryFromJSON(
   jsonString: string,

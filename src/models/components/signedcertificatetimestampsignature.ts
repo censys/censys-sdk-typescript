@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,16 +19,18 @@ export const SignedCertificateTimestampSignature$inboundSchema: z.ZodType<
   SignedCertificateTimestampSignature,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hash_algorithm: z.string().optional(),
-  signature: z.string().optional(),
-  signature_algorithm: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hash_algorithm": "hashAlgorithm",
-    "signature_algorithm": "signatureAlgorithm",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hash_algorithm: z.string().optional(),
+    signature: z.string().optional(),
+    signature_algorithm: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hash_algorithm": "hashAlgorithm",
+      "signature_algorithm": "signatureAlgorithm",
+    });
+  })
+);
 
 export function signedCertificateTimestampSignatureFromJSON(
   jsonString: string,

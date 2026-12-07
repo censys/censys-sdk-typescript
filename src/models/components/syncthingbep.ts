@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,19 +21,21 @@ export const SyncthingBep$inboundSchema: z.ZodType<
   SyncthingBep,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  device_name: z.string().optional(),
-  num_connections: z.number().int().optional(),
-  server_name: z.string().optional(),
-  timestamp: z.number().int().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_name": "deviceName",
-    "num_connections": "numConnections",
-    "server_name": "serverName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    device_name: z.string().optional(),
+    num_connections: z.number().int().optional(),
+    server_name: z.string().optional(),
+    timestamp: z.number().int().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_name": "deviceName",
+      "num_connections": "numConnections",
+      "server_name": "serverName",
+    });
+  })
+);
 
 export function syncthingBepFromJSON(
   jsonString: string,

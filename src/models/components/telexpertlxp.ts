@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const TelexperTlxp$inboundSchema: z.ZodType<
   TelexperTlxp,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  frame_type: z.string().optional(),
-  image_height_px: z.number().int().optional(),
-  image_width_px: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "frame_type": "frameType",
-    "image_height_px": "imageHeightPx",
-    "image_width_px": "imageWidthPx",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    frame_type: z.string().optional(),
+    image_height_px: z.number().int().optional(),
+    image_width_px: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "frame_type": "frameType",
+      "image_height_px": "imageHeightPx",
+      "image_width_px": "imageWidthPx",
+    });
+  })
+);
 
 export function telexperTlxpFromJSON(
   jsonString: string,

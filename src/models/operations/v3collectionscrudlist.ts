@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
@@ -49,7 +49,7 @@ export type V3CollectionsCrudListResponse = {
 /** @internal */
 export const CollectionStatuses$outboundSchema: z.ZodNativeEnum<
   typeof CollectionStatuses
-> = z.nativeEnum(CollectionStatuses);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CollectionStatuses));
 
 /** @internal */
 export type V3CollectionsCrudListRequest$Outbound = {
@@ -64,20 +64,22 @@ export const V3CollectionsCrudListRequest$outboundSchema: z.ZodType<
   V3CollectionsCrudListRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsCrudListRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  pageToken: z.string().optional(),
-  pageSize: z.number().int().optional(),
-  collectionStatuses: z.nullable(z.array(CollectionStatuses$outboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    pageToken: "page_token",
-    pageSize: "page_size",
-    collectionStatuses: "collection_statuses",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    pageToken: z.string().optional(),
+    pageSize: z.number().int().optional(),
+    collectionStatuses: z.nullable(z.array(CollectionStatuses$outboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      pageToken: "page_token",
+      pageSize: "page_size",
+      collectionStatuses: "collection_statuses",
+    });
+  })
+);
 
 export function v3CollectionsCrudListRequestToJSON(
   v3CollectionsCrudListRequest: V3CollectionsCrudListRequest,
@@ -94,15 +96,17 @@ export const V3CollectionsCrudListResponse$inboundSchema: z.ZodType<
   V3CollectionsCrudListResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeListCollectionsResponseV1$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeListCollectionsResponseV1$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsCrudListResponseFromJSON(
   jsonString: string,

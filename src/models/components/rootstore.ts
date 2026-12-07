@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -65,31 +65,33 @@ export type RootStore = {
 
 /** @internal */
 export const Type$inboundSchema: z.ZodType<Type, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Type);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Type));
 
 /** @internal */
 export const RootStore$inboundSchema: z.ZodType<
   RootStore,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  chains: z.nullable(z.array(RootStoreChain$inboundSchema)).optional(),
-  ever_valid: z.boolean().optional(),
-  had_trusted_path: z.boolean().optional(),
-  has_trusted_path: z.boolean().optional(),
-  in_revocation_set: z.boolean().optional(),
-  is_valid: z.boolean().optional(),
-  parents: z.nullable(z.array(z.string())).optional(),
-  type: Type$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ever_valid": "everValid",
-    "had_trusted_path": "hadTrustedPath",
-    "has_trusted_path": "hasTrustedPath",
-    "in_revocation_set": "inRevocationSet",
-    "is_valid": "isValid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    chains: z.nullable(z.array(RootStoreChain$inboundSchema)).optional(),
+    ever_valid: z.boolean().optional(),
+    had_trusted_path: z.boolean().optional(),
+    has_trusted_path: z.boolean().optional(),
+    in_revocation_set: z.boolean().optional(),
+    is_valid: z.boolean().optional(),
+    parents: z.nullable(z.array(z.string())).optional(),
+    type: Type$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ever_valid": "everValid",
+      "had_trusted_path": "hadTrustedPath",
+      "has_trusted_path": "hasTrustedPath",
+      "in_revocation_set": "inRevocationSet",
+      "is_valid": "isValid",
+    });
+  })
+);
 
 export function rootStoreFromJSON(
   jsonString: string,

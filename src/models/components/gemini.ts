@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,18 +16,20 @@ export type Gemini = {
 };
 
 /** @internal */
-export const Gemini$inboundSchema: z.ZodType<Gemini, z.ZodTypeDef, unknown> = z
-  .object({
-    body: z.string().optional(),
-    client_cert_required: z.boolean().optional(),
-    meta: z.string().optional(),
-    status_code: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "client_cert_required": "clientCertRequired",
-      "status_code": "statusCode",
-    });
-  });
+export const Gemini$inboundSchema: z.ZodType<Gemini, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      body: z.string().optional(),
+      client_cert_required: z.boolean().optional(),
+      meta: z.string().optional(),
+      status_code: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "client_cert_required": "clientCertRequired",
+        "status_code": "statusCode",
+      });
+    })
+  );
 
 export function geminiFromJSON(
   jsonString: string,

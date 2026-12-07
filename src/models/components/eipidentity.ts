@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,32 +28,34 @@ export const EipIdentity$inboundSchema: z.ZodType<
   EipIdentity,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  device_type: z.string().optional(),
-  device_type_code: z.number().int().optional(),
-  product_code: z.number().int().optional(),
-  product_name: z.string().optional(),
-  revision: z.string().optional(),
-  serial_number: z.number().int().optional(),
-  socket_addr: z.string().optional(),
-  socket_port: z.number().int().optional(),
-  state: z.number().int().optional(),
-  status: z.number().int().optional(),
-  vendor_id: z.string().optional(),
-  vendor_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_type": "deviceType",
-    "device_type_code": "deviceTypeCode",
-    "product_code": "productCode",
-    "product_name": "productName",
-    "serial_number": "serialNumber",
-    "socket_addr": "socketAddr",
-    "socket_port": "socketPort",
-    "vendor_id": "vendorId",
-    "vendor_name": "vendorName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    device_type: z.string().optional(),
+    device_type_code: z.number().int().optional(),
+    product_code: z.number().int().optional(),
+    product_name: z.string().optional(),
+    revision: z.string().optional(),
+    serial_number: z.number().int().optional(),
+    socket_addr: z.string().optional(),
+    socket_port: z.number().int().optional(),
+    state: z.number().int().optional(),
+    status: z.number().int().optional(),
+    vendor_id: z.string().optional(),
+    vendor_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_type": "deviceType",
+      "device_type_code": "deviceTypeCode",
+      "product_code": "productCode",
+      "product_name": "productName",
+      "serial_number": "serialNumber",
+      "socket_addr": "socketAddr",
+      "socket_port": "socketPort",
+      "vendor_id": "vendorId",
+      "vendor_name": "vendorName",
+    });
+  })
+);
 
 export function eipIdentityFromJSON(
   jsonString: string,

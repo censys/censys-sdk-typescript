@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,16 +20,18 @@ export const Screenshot$inboundSchema: z.ZodType<
   Screenshot,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extracted_text: z.string().optional(),
-  handle: z.string().optional(),
-  palsimhash: z.string().optional(),
-  phash: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "extracted_text": "extractedText",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extracted_text: z.string().optional(),
+    handle: z.string().optional(),
+    palsimhash: z.string().optional(),
+    phash: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "extracted_text": "extractedText",
+    });
+  })
+);
 
 export function screenshotFromJSON(
   jsonString: string,

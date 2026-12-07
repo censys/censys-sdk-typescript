@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,16 +20,18 @@ export const WsDiscovery$inboundSchema: z.ZodType<
   WsDiscovery,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  addresses: z.nullable(z.array(z.string())).optional(),
-  metadata_version: z.number().int().optional(),
-  scopes: z.nullable(z.array(z.string())).optional(),
-  types: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "metadata_version": "metadataVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    addresses: z.nullable(z.array(z.string())).optional(),
+    metadata_version: z.number().int().optional(),
+    scopes: z.nullable(z.array(z.string())).optional(),
+    types: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "metadata_version": "metadataVersion",
+    });
+  })
+);
 
 export function wsDiscoveryFromJSON(
   jsonString: string,

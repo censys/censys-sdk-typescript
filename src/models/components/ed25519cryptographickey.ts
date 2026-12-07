@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const Ed25519CryptographicKey$inboundSchema: z.ZodType<
   Ed25519CryptographicKey,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  public_bytes: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "public_bytes": "publicBytes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    public_bytes: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "public_bytes": "publicBytes",
+    });
+  })
+);
 
 export function ed25519CryptographicKeyFromJSON(
   jsonString: string,

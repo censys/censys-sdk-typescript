@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -25,19 +25,21 @@ export const Memberlist$inboundSchema: z.ZodType<
   Memberlist,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  encrypted: z.boolean().optional(),
-  encrypted_len: z.number().int().optional(),
-  encryption_version: z.number().int().optional(),
-  error_message: z.string().optional(),
-  node: MemberlistNodeInfo$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "encrypted_len": "encryptedLen",
-    "encryption_version": "encryptionVersion",
-    "error_message": "errorMessage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    encrypted: z.boolean().optional(),
+    encrypted_len: z.number().int().optional(),
+    encryption_version: z.number().int().optional(),
+    error_message: z.string().optional(),
+    node: MemberlistNodeInfo$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "encrypted_len": "encryptedLen",
+      "encryption_version": "encryptionVersion",
+      "error_message": "errorMessage",
+    });
+  })
+);
 
 export function memberlistFromJSON(
   jsonString: string,

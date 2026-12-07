@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,17 +21,19 @@ export const JenkinsBuild$inboundSchema: z.ZodType<
   JenkinsBuild,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  duration_seconds: z.number().int().optional(),
-  number: z.number().int().optional(),
-  result: z.string().optional(),
-  timestamp: z.number().int().optional(),
-  url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "duration_seconds": "durationSeconds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    duration_seconds: z.number().int().optional(),
+    number: z.number().int().optional(),
+    result: z.string().optional(),
+    timestamp: z.number().int().optional(),
+    url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "duration_seconds": "durationSeconds",
+    });
+  })
+);
 
 export function jenkinsBuildFromJSON(
   jsonString: string,

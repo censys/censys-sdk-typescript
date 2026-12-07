@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type CreateCommentInputBody = {
   /**
@@ -27,14 +28,16 @@ export const CreateCommentInputBody$outboundSchema: z.ZodType<
   CreateCommentInputBody$Outbound,
   z.ZodTypeDef,
   CreateCommentInputBody
-> = z.object({
-  assetId: z.string(),
-  body: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    assetId: "asset_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    assetId: z.string(),
+    body: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      assetId: "asset_id",
+    });
+  })
+);
 
 export function createCommentInputBodyToJSON(
   createCommentInputBody: CreateCommentInputBody,

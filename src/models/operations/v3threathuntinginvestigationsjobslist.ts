@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -46,17 +46,19 @@ export const V3ThreathuntingInvestigationsJobsListRequest$outboundSchema:
     V3ThreathuntingInvestigationsJobsListRequest$Outbound,
     z.ZodTypeDef,
     V3ThreathuntingInvestigationsJobsListRequest
-  > = z.object({
-    organizationId: z.string().optional(),
-    pageSize: z.number().int().default(50),
-    pageToken: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      pageSize: "page_size",
-      pageToken: "page_token",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string().optional(),
+      pageSize: z.number().int().default(50),
+      pageToken: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        pageSize: "page_size",
+        pageToken: "page_token",
+      });
+    })
+  );
 
 export function v3ThreathuntingInvestigationsJobsListRequestToJSON(
   v3ThreathuntingInvestigationsJobsListRequest:
@@ -75,15 +77,17 @@ export const V3ThreathuntingInvestigationsJobsListResponse$inboundSchema:
     V3ThreathuntingInvestigationsJobsListResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.ResponseEnvelopeInvestigationJobsList$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Headers: z.record(z.array(z.string())).default({}),
+      Result: components.ResponseEnvelopeInvestigationJobsList$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    })
+  );
 
 export function v3ThreathuntingInvestigationsJobsListResponseFromJSON(
   jsonString: string,

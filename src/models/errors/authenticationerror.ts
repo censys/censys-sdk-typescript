@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import * as components from "../components/index.js";
 import { SDKBaseError } from "./sdkbaseerror.js";
 
@@ -35,16 +36,20 @@ export const AuthenticationError$inboundSchema: z.ZodType<
   AuthenticationError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error: components.AuthenticationErrorDetail$inboundSchema.optional(),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new AuthenticationError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error: components.AuthenticationErrorDetail$inboundSchema.optional(),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new AuthenticationError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const DenonHeos$inboundSchema: z.ZodType<
   DenonHeos,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  mac_address: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "mac_address": "macAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    mac_address: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "mac_address": "macAddress",
+    });
+  })
+);
 
 export function denonHeosFromJSON(
   jsonString: string,

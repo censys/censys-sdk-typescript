@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type AssetCertificateListInputBody = {
   /**
@@ -22,13 +23,15 @@ export const AssetCertificateListInputBody$outboundSchema: z.ZodType<
   AssetCertificateListInputBody$Outbound,
   z.ZodTypeDef,
   AssetCertificateListInputBody
-> = z.object({
-  certificateIds: z.nullable(z.array(z.string())),
-}).transform((v) => {
-  return remap$(v, {
-    certificateIds: "certificate_ids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificateIds: z.nullable(z.array(z.string())),
+  }).transform((v) => {
+    return remap$(v, {
+      certificateIds: "certificate_ids",
+    });
+  })
+);
 
 export function assetCertificateListInputBodyToJSON(
   assetCertificateListInputBody: AssetCertificateListInputBody,

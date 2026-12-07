@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   FieldValuePair,
   FieldValuePair$Outbound,
@@ -27,13 +28,15 @@ export const CountCondition$outboundSchema: z.ZodType<
   CountCondition$Outbound,
   z.ZodTypeDef,
   CountCondition
-> = z.object({
-  fieldValuePairs: z.nullable(z.array(FieldValuePair$outboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    fieldValuePairs: "field_value_pairs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fieldValuePairs: z.nullable(z.array(FieldValuePair$outboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      fieldValuePairs: "field_value_pairs",
+    });
+  })
+);
 
 export function countConditionToJSON(countCondition: CountCondition): string {
   return JSON.stringify(CountCondition$outboundSchema.parse(countCondition));

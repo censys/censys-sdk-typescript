@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -38,20 +38,24 @@ export const IpmiCommandPayload$inboundSchema: z.ZodType<
   IpmiCommandPayload,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  checksum_error: z.boolean().optional(),
-  data: z.string().optional(),
-  ipmi_command_number: IpmiCommandPayloadCommandNumber$inboundSchema.optional(),
-  network_function_code: IpmiCommandPayloadPackedNetFn$inboundSchema.optional(),
-  requestor_sequence_number: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "checksum_error": "checksumError",
-    "ipmi_command_number": "ipmiCommandNumber",
-    "network_function_code": "networkFunctionCode",
-    "requestor_sequence_number": "requestorSequenceNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    checksum_error: z.boolean().optional(),
+    data: z.string().optional(),
+    ipmi_command_number: IpmiCommandPayloadCommandNumber$inboundSchema
+      .optional(),
+    network_function_code: IpmiCommandPayloadPackedNetFn$inboundSchema
+      .optional(),
+    requestor_sequence_number: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "checksum_error": "checksumError",
+      "ipmi_command_number": "ipmiCommandNumber",
+      "network_function_code": "networkFunctionCode",
+      "requestor_sequence_number": "requestorSequenceNumber",
+    });
+  })
+);
 
 export function ipmiCommandPayloadFromJSON(
   jsonString: string,

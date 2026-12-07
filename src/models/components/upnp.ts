@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,13 +24,15 @@ export type Upnp = {
 };
 
 /** @internal */
-export const Upnp$inboundSchema: z.ZodType<Upnp, z.ZodTypeDef, unknown> = z
-  .object({
-    devices: z.nullable(z.array(UpnpDevice$inboundSchema)).optional(),
-    endpoint: z.string().optional(),
-    headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
-    spec: UpnpSpecVersion$inboundSchema.optional(),
-  });
+export const Upnp$inboundSchema: z.ZodType<Upnp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      devices: z.nullable(z.array(UpnpDevice$inboundSchema)).optional(),
+      endpoint: z.string().optional(),
+      headers: z.record(HttpRepeatedHeaders$inboundSchema).optional(),
+      spec: UpnpSpecVersion$inboundSchema.optional(),
+    })
+  );
 
 export function upnpFromJSON(
   jsonString: string,

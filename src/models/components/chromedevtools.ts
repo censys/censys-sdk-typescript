@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,21 +26,23 @@ export const ChromeDevtools$inboundSchema: z.ZodType<
   ChromeDevtools,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  browser: z.string().optional(),
-  protocol_version: z.string().optional(),
-  targets: z.nullable(z.array(ChromeDevtoolsTarget$inboundSchema)).optional(),
-  user_agent: z.string().optional(),
-  v8_version: z.string().optional(),
-  webkit_version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "protocol_version": "protocolVersion",
-    "user_agent": "userAgent",
-    "v8_version": "v8Version",
-    "webkit_version": "webkitVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    browser: z.string().optional(),
+    protocol_version: z.string().optional(),
+    targets: z.nullable(z.array(ChromeDevtoolsTarget$inboundSchema)).optional(),
+    user_agent: z.string().optional(),
+    v8_version: z.string().optional(),
+    webkit_version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "protocol_version": "protocolVersion",
+      "user_agent": "userAgent",
+      "v8_version": "v8Version",
+      "webkit_version": "webkitVersion",
+    });
+  })
+);
 
 export function chromeDevtoolsFromJSON(
   jsonString: string,

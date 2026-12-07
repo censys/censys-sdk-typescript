@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,18 +20,20 @@ export const RippleClioResults$inboundSchema: z.ZodType<
   RippleClioResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  clio_version: z.string().optional(),
-  rippled_version: z.string().optional(),
-  validated: z.boolean().optional(),
-  validation_quorum: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "clio_version": "clioVersion",
-    "rippled_version": "rippledVersion",
-    "validation_quorum": "validationQuorum",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clio_version: z.string().optional(),
+    rippled_version: z.string().optional(),
+    validated: z.boolean().optional(),
+    validation_quorum: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "clio_version": "clioVersion",
+      "rippled_version": "rippledVersion",
+      "validation_quorum": "validationQuorum",
+    });
+  })
+);
 
 export function rippleClioResultsFromJSON(
   jsonString: string,

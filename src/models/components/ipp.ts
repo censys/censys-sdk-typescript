@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { IppAttribute, IppAttribute$inboundSchema } from "./ippattribute.js";
@@ -45,27 +45,29 @@ export type Ipp = {
 };
 
 /** @internal */
-export const Ipp$inboundSchema: z.ZodType<Ipp, z.ZodTypeDef, unknown> = z
-  .object({
-    attribute_cups_version: z.string().optional(),
-    attribute_ipp_versions: z.nullable(z.array(z.string())).optional(),
-    attribute_printer_uris: z.nullable(z.array(z.string())).optional(),
-    attributes: z.nullable(z.array(IppAttribute$inboundSchema)).optional(),
-    cups_version: z.string().optional(),
-    major_version: z.number().int().optional(),
-    minor_version: z.number().int().optional(),
-    version_string: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "attribute_cups_version": "attributeCupsVersion",
-      "attribute_ipp_versions": "attributeIppVersions",
-      "attribute_printer_uris": "attributePrinterUris",
-      "cups_version": "cupsVersion",
-      "major_version": "majorVersion",
-      "minor_version": "minorVersion",
-      "version_string": "versionString",
-    });
-  });
+export const Ipp$inboundSchema: z.ZodType<Ipp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      attribute_cups_version: z.string().optional(),
+      attribute_ipp_versions: z.nullable(z.array(z.string())).optional(),
+      attribute_printer_uris: z.nullable(z.array(z.string())).optional(),
+      attributes: z.nullable(z.array(IppAttribute$inboundSchema)).optional(),
+      cups_version: z.string().optional(),
+      major_version: z.number().int().optional(),
+      minor_version: z.number().int().optional(),
+      version_string: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "attribute_cups_version": "attributeCupsVersion",
+        "attribute_ipp_versions": "attributeIppVersions",
+        "attribute_printer_uris": "attributePrinterUris",
+        "cups_version": "cupsVersion",
+        "major_version": "majorVersion",
+        "minor_version": "minorVersion",
+        "version_string": "versionString",
+      });
+    })
+  );
 
 export function ippFromJSON(
   jsonString: string,

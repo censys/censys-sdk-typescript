@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,20 +23,22 @@ export const OpenDirectoryFile$inboundSchema: z.ZodType<
   OpenDirectoryFile,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extension: z.string().optional(),
-  last_modified: z.string().optional(),
-  name: z.string().optional(),
-  path: z.string().optional(),
-  size: z.number().int().optional(),
-  suspicious_score: z.number().optional(),
-  type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_modified": "lastModified",
-    "suspicious_score": "suspiciousScore",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extension: z.string().optional(),
+    last_modified: z.string().optional(),
+    name: z.string().optional(),
+    path: z.string().optional(),
+    size: z.number().int().optional(),
+    suspicious_score: z.number().optional(),
+    type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_modified": "lastModified",
+      "suspicious_score": "suspiciousScore",
+    });
+  })
+);
 
 export function openDirectoryFileFromJSON(
   jsonString: string,

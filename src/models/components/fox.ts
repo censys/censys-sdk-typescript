@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -30,44 +30,46 @@ export type Fox = {
 };
 
 /** @internal */
-export const Fox$inboundSchema: z.ZodType<Fox, z.ZodTypeDef, unknown> = z
-  .object({
-    app_name: z.string().optional(),
-    app_version: z.string().optional(),
-    auth_agent_type: z.string().optional(),
-    brand_id: z.string().optional(),
-    host_address: z.string().optional(),
-    host_id: z.string().optional(),
-    hostname: z.string().optional(),
-    id: z.number().int().optional(),
-    language: z.string().optional(),
-    os_name: z.string().optional(),
-    os_version: z.string().optional(),
-    station_name: z.string().optional(),
-    sys_info: z.string().optional(),
-    time_zone: z.string().optional(),
-    version: z.string().optional(),
-    vm_name: z.string().optional(),
-    vm_uuid: z.string().optional(),
-    vm_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "app_name": "appName",
-      "app_version": "appVersion",
-      "auth_agent_type": "authAgentType",
-      "brand_id": "brandId",
-      "host_address": "hostAddress",
-      "host_id": "hostId",
-      "os_name": "osName",
-      "os_version": "osVersion",
-      "station_name": "stationName",
-      "sys_info": "sysInfo",
-      "time_zone": "timeZone",
-      "vm_name": "vmName",
-      "vm_uuid": "vmUuid",
-      "vm_version": "vmVersion",
-    });
-  });
+export const Fox$inboundSchema: z.ZodType<Fox, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      app_name: z.string().optional(),
+      app_version: z.string().optional(),
+      auth_agent_type: z.string().optional(),
+      brand_id: z.string().optional(),
+      host_address: z.string().optional(),
+      host_id: z.string().optional(),
+      hostname: z.string().optional(),
+      id: z.number().int().optional(),
+      language: z.string().optional(),
+      os_name: z.string().optional(),
+      os_version: z.string().optional(),
+      station_name: z.string().optional(),
+      sys_info: z.string().optional(),
+      time_zone: z.string().optional(),
+      version: z.string().optional(),
+      vm_name: z.string().optional(),
+      vm_uuid: z.string().optional(),
+      vm_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "app_name": "appName",
+        "app_version": "appVersion",
+        "auth_agent_type": "authAgentType",
+        "brand_id": "brandId",
+        "host_address": "hostAddress",
+        "host_id": "hostId",
+        "os_name": "osName",
+        "os_version": "osVersion",
+        "station_name": "stationName",
+        "sys_info": "sysInfo",
+        "time_zone": "timeZone",
+        "vm_name": "vmName",
+        "vm_uuid": "vmUuid",
+        "vm_version": "vmVersion",
+      });
+    })
+  );
 
 export function foxFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,24 +44,26 @@ export const SnmpPhysical$inboundSchema: z.ZodType<
   SnmpPhysical,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  firmware_rev: z.string().optional(),
-  hardware_rev: z.string().optional(),
-  mfg_name: z.string().optional(),
-  model_name: z.string().optional(),
-  name: z.string().optional(),
-  serial_num: z.string().optional(),
-  software_rev: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "firmware_rev": "firmwareRev",
-    "hardware_rev": "hardwareRev",
-    "mfg_name": "mfgName",
-    "model_name": "modelName",
-    "serial_num": "serialNum",
-    "software_rev": "softwareRev",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firmware_rev: z.string().optional(),
+    hardware_rev: z.string().optional(),
+    mfg_name: z.string().optional(),
+    model_name: z.string().optional(),
+    name: z.string().optional(),
+    serial_num: z.string().optional(),
+    software_rev: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "firmware_rev": "firmwareRev",
+      "hardware_rev": "hardwareRev",
+      "mfg_name": "mfgName",
+      "model_name": "modelName",
+      "serial_num": "serialNum",
+      "software_rev": "softwareRev",
+    });
+  })
+);
 
 export function snmpPhysicalFromJSON(
   jsonString: string,

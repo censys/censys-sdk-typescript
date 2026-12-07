@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,10 +17,12 @@ export const TaurusStbGroup$inboundSchema: z.ZodType<
   TaurusStbGroup,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  commands: z.nullable(z.array(z.string())).optional(),
-  name: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    commands: z.nullable(z.array(z.string())).optional(),
+    name: z.string().optional(),
+  })
+);
 
 export function taurusStbGroupFromJSON(
   jsonString: string,

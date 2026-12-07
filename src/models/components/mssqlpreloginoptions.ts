@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -29,25 +29,27 @@ export const MssqlPreloginOptions$inboundSchema: z.ZodType<
   MssqlPreloginOptions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  encrypt_mode: z.string().optional(),
-  fed_auth_required: z.boolean().optional(),
-  instance: z.string().optional(),
-  mars: z.boolean().optional(),
-  nonce: z.string().optional(),
-  server_version: MssqlPreloginOptionsServerVersion$inboundSchema.optional(),
-  thread_id: z.number().int().optional(),
-  trace_id: z.string().optional(),
-  unknown: z.record(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "encrypt_mode": "encryptMode",
-    "fed_auth_required": "fedAuthRequired",
-    "server_version": "serverVersion",
-    "thread_id": "threadId",
-    "trace_id": "traceId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    encrypt_mode: z.string().optional(),
+    fed_auth_required: z.boolean().optional(),
+    instance: z.string().optional(),
+    mars: z.boolean().optional(),
+    nonce: z.string().optional(),
+    server_version: MssqlPreloginOptionsServerVersion$inboundSchema.optional(),
+    thread_id: z.number().int().optional(),
+    trace_id: z.string().optional(),
+    unknown: z.record(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "encrypt_mode": "encryptMode",
+      "fed_auth_required": "fedAuthRequired",
+      "server_version": "serverVersion",
+      "thread_id": "threadId",
+      "trace_id": "traceId",
+    });
+  })
+);
 
 export function mssqlPreloginOptionsFromJSON(
   jsonString: string,

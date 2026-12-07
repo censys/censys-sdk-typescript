@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,16 +23,18 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataNodeSettings$inboundSchema
     ElasticSearchResultsNodeInfoNodesNodeDataNodeSettings,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    cluster_name: z.string().optional(),
-    node:
-      ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNode$inboundSchema
-        .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "cluster_name": "clusterName",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      cluster_name: z.string().optional(),
+      node:
+        ElasticSearchResultsNodeInfoNodesNodeDataNodeSettingsNode$inboundSchema
+          .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "cluster_name": "clusterName",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataNodeSettingsFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { OpcUaEndpoint, OpcUaEndpoint$inboundSchema } from "./opcuaendpoint.js";
@@ -19,23 +19,25 @@ export type OpcUa = {
 };
 
 /** @internal */
-export const OpcUa$inboundSchema: z.ZodType<OpcUa, z.ZodTypeDef, unknown> = z
-  .object({
-    endpoints: z.nullable(z.array(OpcUaEndpoint$inboundSchema)).optional(),
-    max_chunk_size: z.number().int().optional(),
-    max_message_size: z.number().int().optional(),
-    protocol_version: z.number().int().optional(),
-    receive_buffer_size: z.number().int().optional(),
-    send_buffer_size: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "max_chunk_size": "maxChunkSize",
-      "max_message_size": "maxMessageSize",
-      "protocol_version": "protocolVersion",
-      "receive_buffer_size": "receiveBufferSize",
-      "send_buffer_size": "sendBufferSize",
-    });
-  });
+export const OpcUa$inboundSchema: z.ZodType<OpcUa, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      endpoints: z.nullable(z.array(OpcUaEndpoint$inboundSchema)).optional(),
+      max_chunk_size: z.number().int().optional(),
+      max_message_size: z.number().int().optional(),
+      protocol_version: z.number().int().optional(),
+      receive_buffer_size: z.number().int().optional(),
+      send_buffer_size: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "max_chunk_size": "maxChunkSize",
+        "max_message_size": "maxMessageSize",
+        "protocol_version": "protocolVersion",
+        "receive_buffer_size": "receiveBufferSize",
+        "send_buffer_size": "sendBufferSize",
+      });
+    })
+  );
 
 export function opcUaFromJSON(
   jsonString: string,

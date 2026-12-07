@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,24 +23,26 @@ export const Realport$inboundSchema: z.ZodType<
   Realport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hardware_id: z.number().int().optional(),
-  hardware_version: z.number().int().optional(),
-  num_ports: z.number().int().optional(),
-  product_name: z.string().optional(),
-  software_version: z.number().int().optional(),
-  unpatched_etherlite: z.boolean().optional(),
-  vpd: z.record(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hardware_id": "hardwareId",
-    "hardware_version": "hardwareVersion",
-    "num_ports": "numPorts",
-    "product_name": "productName",
-    "software_version": "softwareVersion",
-    "unpatched_etherlite": "unpatchedEtherlite",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hardware_id: z.number().int().optional(),
+    hardware_version: z.number().int().optional(),
+    num_ports: z.number().int().optional(),
+    product_name: z.string().optional(),
+    software_version: z.number().int().optional(),
+    unpatched_etherlite: z.boolean().optional(),
+    vpd: z.record(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hardware_id": "hardwareId",
+      "hardware_version": "hardwareVersion",
+      "num_ports": "numPorts",
+      "product_name": "productName",
+      "software_version": "softwareVersion",
+      "unpatched_etherlite": "unpatchedEtherlite",
+    });
+  })
+);
 
 export function realportFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -29,33 +29,35 @@ export const SpotifyConnect$inboundSchema: z.ZodType<
   SpotifyConnect,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  account_req: z.string().optional(),
-  availability: z.string().optional(),
-  device_id: z.string().optional(),
-  group_status: z.string().optional(),
-  model_display_name: z.string().optional(),
-  public_key: z.string().optional(),
-  remote_name: z.string().optional(),
-  resolver_version: z.string().optional(),
-  scope: z.string().optional(),
-  status: z.string().optional(),
-  token_type: z.string().optional(),
-  version: z.string().optional(),
-  voice_support: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "account_req": "accountReq",
-    "device_id": "deviceId",
-    "group_status": "groupStatus",
-    "model_display_name": "modelDisplayName",
-    "public_key": "publicKey",
-    "remote_name": "remoteName",
-    "resolver_version": "resolverVersion",
-    "token_type": "tokenType",
-    "voice_support": "voiceSupport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    account_req: z.string().optional(),
+    availability: z.string().optional(),
+    device_id: z.string().optional(),
+    group_status: z.string().optional(),
+    model_display_name: z.string().optional(),
+    public_key: z.string().optional(),
+    remote_name: z.string().optional(),
+    resolver_version: z.string().optional(),
+    scope: z.string().optional(),
+    status: z.string().optional(),
+    token_type: z.string().optional(),
+    version: z.string().optional(),
+    voice_support: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "account_req": "accountReq",
+      "device_id": "deviceId",
+      "group_status": "groupStatus",
+      "model_display_name": "modelDisplayName",
+      "public_key": "publicKey",
+      "remote_name": "remoteName",
+      "resolver_version": "resolverVersion",
+      "token_type": "tokenType",
+      "voice_support": "voiceSupport",
+    });
+  })
+);
 
 export function spotifyConnectFromJSON(
   jsonString: string,

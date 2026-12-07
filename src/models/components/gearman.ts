@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Status, Status$inboundSchema } from "./status.js";
@@ -17,11 +17,13 @@ export type Gearman = {
 
 /** @internal */
 export const Gearman$inboundSchema: z.ZodType<Gearman, z.ZodTypeDef, unknown> =
-  z.object({
-    status: z.nullable(z.array(Status$inboundSchema)).optional(),
-    version: z.string().optional(),
-    workers: z.nullable(z.array(Worker$inboundSchema)).optional(),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      status: z.nullable(z.array(Status$inboundSchema)).optional(),
+      version: z.string().optional(),
+      workers: z.nullable(z.array(Worker$inboundSchema)).optional(),
+    })
+  );
 
 export function gearmanFromJSON(
   jsonString: string,

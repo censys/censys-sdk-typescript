@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,17 +28,19 @@ export const CenseyeTarget$inboundSchema: z.ZodType<
   CenseyeTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  certificate_id: z.string().optional(),
-  host_id: z.string().optional(),
-  webproperty_id: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "certificate_id": "certificateId",
-    "host_id": "hostId",
-    "webproperty_id": "webpropertyId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificate_id: z.string().optional(),
+    host_id: z.string().optional(),
+    webproperty_id: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "certificate_id": "certificateId",
+      "host_id": "hostId",
+      "webproperty_id": "webpropertyId",
+    });
+  })
+);
 /** @internal */
 export type CenseyeTarget$Outbound = {
   certificate_id?: string | undefined;
@@ -51,17 +53,19 @@ export const CenseyeTarget$outboundSchema: z.ZodType<
   CenseyeTarget$Outbound,
   z.ZodTypeDef,
   CenseyeTarget
-> = z.object({
-  certificateId: z.string().optional(),
-  hostId: z.string().optional(),
-  webpropertyId: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    certificateId: "certificate_id",
-    hostId: "host_id",
-    webpropertyId: "webproperty_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificateId: z.string().optional(),
+    hostId: z.string().optional(),
+    webpropertyId: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      certificateId: "certificate_id",
+      hostId: "host_id",
+      webpropertyId: "webproperty_id",
+    });
+  })
+);
 
 export function censeyeTargetToJSON(censeyeTarget: CenseyeTarget): string {
   return JSON.stringify(CenseyeTarget$outboundSchema.parse(censeyeTarget));

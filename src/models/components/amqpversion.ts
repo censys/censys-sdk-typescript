@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,11 +18,13 @@ export const AmqpVersion$inboundSchema: z.ZodType<
   AmqpVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  major: z.number().int().optional(),
-  minor: z.number().int().optional(),
-  revision: z.number().int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    major: z.number().int().optional(),
+    minor: z.number().int().optional(),
+    revision: z.number().int().optional(),
+  })
+);
 
 export function amqpVersionFromJSON(
   jsonString: string,

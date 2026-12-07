@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type AssetWebpropertyListInputBody = {
   /**
@@ -27,15 +28,17 @@ export const AssetWebpropertyListInputBody$outboundSchema: z.ZodType<
   AssetWebpropertyListInputBody$Outbound,
   z.ZodTypeDef,
   AssetWebpropertyListInputBody
-> = z.object({
-  atTime: z.date().transform(v => v.toISOString()).optional(),
-  webpropertyIds: z.nullable(z.array(z.string())),
-}).transform((v) => {
-  return remap$(v, {
-    atTime: "at_time",
-    webpropertyIds: "webproperty_ids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atTime: z.date().transform(v => v.toISOString()).optional(),
+    webpropertyIds: z.nullable(z.array(z.string())),
+  }).transform((v) => {
+    return remap$(v, {
+      atTime: "at_time",
+      webpropertyIds: "webproperty_ids",
+    });
+  })
+);
 
 export function assetWebpropertyListInputBodyToJSON(
   assetWebpropertyListInputBody: AssetWebpropertyListInputBody,

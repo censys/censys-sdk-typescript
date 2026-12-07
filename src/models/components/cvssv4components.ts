@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -219,130 +219,151 @@ export const CVSSv4ComponentsAttackComplexity$inboundSchema: z.ZodType<
   CVSSv4ComponentsAttackComplexity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsAttackComplexity);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsAttackComplexity)
+);
 
 /** @internal */
 export const AttackRequirements$inboundSchema: z.ZodType<
   AttackRequirements,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AttackRequirements);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AttackRequirements)
+);
 
 /** @internal */
 export const CVSSv4ComponentsAttackVector$inboundSchema: z.ZodType<
   CVSSv4ComponentsAttackVector,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsAttackVector);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsAttackVector)
+);
 
 /** @internal */
 export const Automatable$inboundSchema: z.ZodType<
   Automatable,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Automatable);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Automatable));
 
 /** @internal */
 export const CVSSv4ComponentsAvailability$inboundSchema: z.ZodType<
   CVSSv4ComponentsAvailability,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsAvailability);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsAvailability)
+);
 
 /** @internal */
 export const CVSSv4ComponentsConfidentiality$inboundSchema: z.ZodType<
   CVSSv4ComponentsConfidentiality,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsConfidentiality);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsConfidentiality)
+);
 
 /** @internal */
 export const CVSSv4ComponentsIntegrity$inboundSchema: z.ZodType<
   CVSSv4ComponentsIntegrity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsIntegrity);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsIntegrity)
+);
 
 /** @internal */
 export const CVSSv4ComponentsPrivilegesRequired$inboundSchema: z.ZodType<
   CVSSv4ComponentsPrivilegesRequired,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsPrivilegesRequired);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsPrivilegesRequired)
+);
 
 /** @internal */
 export const ProviderUrgency$inboundSchema: z.ZodType<
   ProviderUrgency,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ProviderUrgency);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ProviderUrgency));
 
 /** @internal */
 export const Recovery$inboundSchema: z.ZodType<
   Recovery,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Recovery);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Recovery));
 
 /** @internal */
 export const Safety$inboundSchema: z.ZodType<Safety, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Safety);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Safety));
 
 /** @internal */
 export const CVSSv4ComponentsUserInteraction$inboundSchema: z.ZodType<
   CVSSv4ComponentsUserInteraction,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CVSSv4ComponentsUserInteraction);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CVSSv4ComponentsUserInteraction)
+);
 
 /** @internal */
 export const ValueDensity$inboundSchema: z.ZodType<
   ValueDensity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ValueDensity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ValueDensity));
 
 /** @internal */
 export const VulnerabilityResponseEffort$inboundSchema: z.ZodType<
   VulnerabilityResponseEffort,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(VulnerabilityResponseEffort);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(VulnerabilityResponseEffort)
+);
 
 /** @internal */
 export const CVSSv4Components$inboundSchema: z.ZodType<
   CVSSv4Components,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attack_complexity: CVSSv4ComponentsAttackComplexity$inboundSchema.optional(),
-  attack_requirements: AttackRequirements$inboundSchema.optional(),
-  attack_vector: CVSSv4ComponentsAttackVector$inboundSchema.optional(),
-  automatable: Automatable$inboundSchema.optional(),
-  availability: CVSSv4ComponentsAvailability$inboundSchema.optional(),
-  confidentiality: CVSSv4ComponentsConfidentiality$inboundSchema.optional(),
-  integrity: CVSSv4ComponentsIntegrity$inboundSchema.optional(),
-  privileges_required: CVSSv4ComponentsPrivilegesRequired$inboundSchema
-    .optional(),
-  provider_urgency: ProviderUrgency$inboundSchema.optional(),
-  recovery: Recovery$inboundSchema.optional(),
-  safety: Safety$inboundSchema.optional(),
-  user_interaction: CVSSv4ComponentsUserInteraction$inboundSchema.optional(),
-  value_density: ValueDensity$inboundSchema.optional(),
-  vulnerability_response_effort: VulnerabilityResponseEffort$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "attack_complexity": "attackComplexity",
-    "attack_requirements": "attackRequirements",
-    "attack_vector": "attackVector",
-    "privileges_required": "privilegesRequired",
-    "provider_urgency": "providerUrgency",
-    "user_interaction": "userInteraction",
-    "value_density": "valueDensity",
-    "vulnerability_response_effort": "vulnerabilityResponseEffort",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attack_complexity: CVSSv4ComponentsAttackComplexity$inboundSchema
+      .optional(),
+    attack_requirements: AttackRequirements$inboundSchema.optional(),
+    attack_vector: CVSSv4ComponentsAttackVector$inboundSchema.optional(),
+    automatable: Automatable$inboundSchema.optional(),
+    availability: CVSSv4ComponentsAvailability$inboundSchema.optional(),
+    confidentiality: CVSSv4ComponentsConfidentiality$inboundSchema.optional(),
+    integrity: CVSSv4ComponentsIntegrity$inboundSchema.optional(),
+    privileges_required: CVSSv4ComponentsPrivilegesRequired$inboundSchema
+      .optional(),
+    provider_urgency: ProviderUrgency$inboundSchema.optional(),
+    recovery: Recovery$inboundSchema.optional(),
+    safety: Safety$inboundSchema.optional(),
+    user_interaction: CVSSv4ComponentsUserInteraction$inboundSchema.optional(),
+    value_density: ValueDensity$inboundSchema.optional(),
+    vulnerability_response_effort: VulnerabilityResponseEffort$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "attack_complexity": "attackComplexity",
+      "attack_requirements": "attackRequirements",
+      "attack_vector": "attackVector",
+      "privileges_required": "privilegesRequired",
+      "provider_urgency": "providerUrgency",
+      "user_interaction": "userInteraction",
+      "value_density": "valueDensity",
+      "vulnerability_response_effort": "vulnerabilityResponseEffort",
+    });
+  })
+);
 
 export function cvsSv4ComponentsFromJSON(
   jsonString: string,

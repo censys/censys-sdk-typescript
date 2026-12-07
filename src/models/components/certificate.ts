@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -125,64 +125,66 @@ export const ParseStatus$inboundSchema: z.ZodType<
   ParseStatus,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ParseStatus);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ParseStatus));
 
 /** @internal */
 export const ValidationLevel$inboundSchema: z.ZodType<
   ValidationLevel,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(ValidationLevel);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ValidationLevel));
 
 /** @internal */
 export const Certificate$inboundSchema: z.ZodType<
   Certificate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  added_at: z.string().optional(),
-  ct: Ct$inboundSchema.optional(),
-  ever_seen_in_scan: z.boolean().optional(),
-  fingerprint_md5: z.string().optional(),
-  fingerprint_sha1: z.string().optional(),
-  fingerprint_sha256: z.string().optional(),
-  modified_at: z.string().optional(),
-  names: z.nullable(z.array(z.string())).optional(),
-  parent_spki_fingerprint_sha256: z.string().optional(),
-  parent_spki_subject_fingerprint_sha256: z.string().optional(),
-  parse_status: ParseStatus$inboundSchema.optional(),
-  parsed: CertificateParsed$inboundSchema.optional(),
-  precert: z.boolean().optional(),
-  revocation: CertificateRevocation$inboundSchema.optional(),
-  revoked: z.boolean().optional(),
-  spki_fingerprint_sha256: z.string().optional(),
-  spki_subject_fingerprint_sha256: z.string().optional(),
-  tbs_fingerprint_sha256: z.string().optional(),
-  tbs_no_ct_fingerprint_sha256: z.string().optional(),
-  validated_at: z.string().optional(),
-  validation: Validation$inboundSchema.optional(),
-  validation_level: ValidationLevel$inboundSchema.optional(),
-  zlint: ZLint$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "added_at": "addedAt",
-    "ever_seen_in_scan": "everSeenInScan",
-    "fingerprint_md5": "fingerprintMd5",
-    "fingerprint_sha1": "fingerprintSha1",
-    "fingerprint_sha256": "fingerprintSha256",
-    "modified_at": "modifiedAt",
-    "parent_spki_fingerprint_sha256": "parentSpkiFingerprintSha256",
-    "parent_spki_subject_fingerprint_sha256":
-      "parentSpkiSubjectFingerprintSha256",
-    "parse_status": "parseStatus",
-    "spki_fingerprint_sha256": "spkiFingerprintSha256",
-    "spki_subject_fingerprint_sha256": "spkiSubjectFingerprintSha256",
-    "tbs_fingerprint_sha256": "tbsFingerprintSha256",
-    "tbs_no_ct_fingerprint_sha256": "tbsNoCtFingerprintSha256",
-    "validated_at": "validatedAt",
-    "validation_level": "validationLevel",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    added_at: z.string().optional(),
+    ct: Ct$inboundSchema.optional(),
+    ever_seen_in_scan: z.boolean().optional(),
+    fingerprint_md5: z.string().optional(),
+    fingerprint_sha1: z.string().optional(),
+    fingerprint_sha256: z.string().optional(),
+    modified_at: z.string().optional(),
+    names: z.nullable(z.array(z.string())).optional(),
+    parent_spki_fingerprint_sha256: z.string().optional(),
+    parent_spki_subject_fingerprint_sha256: z.string().optional(),
+    parse_status: ParseStatus$inboundSchema.optional(),
+    parsed: CertificateParsed$inboundSchema.optional(),
+    precert: z.boolean().optional(),
+    revocation: CertificateRevocation$inboundSchema.optional(),
+    revoked: z.boolean().optional(),
+    spki_fingerprint_sha256: z.string().optional(),
+    spki_subject_fingerprint_sha256: z.string().optional(),
+    tbs_fingerprint_sha256: z.string().optional(),
+    tbs_no_ct_fingerprint_sha256: z.string().optional(),
+    validated_at: z.string().optional(),
+    validation: Validation$inboundSchema.optional(),
+    validation_level: ValidationLevel$inboundSchema.optional(),
+    zlint: ZLint$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "added_at": "addedAt",
+      "ever_seen_in_scan": "everSeenInScan",
+      "fingerprint_md5": "fingerprintMd5",
+      "fingerprint_sha1": "fingerprintSha1",
+      "fingerprint_sha256": "fingerprintSha256",
+      "modified_at": "modifiedAt",
+      "parent_spki_fingerprint_sha256": "parentSpkiFingerprintSha256",
+      "parent_spki_subject_fingerprint_sha256":
+        "parentSpkiSubjectFingerprintSha256",
+      "parse_status": "parseStatus",
+      "spki_fingerprint_sha256": "spkiFingerprintSha256",
+      "spki_subject_fingerprint_sha256": "spkiSubjectFingerprintSha256",
+      "tbs_fingerprint_sha256": "tbsFingerprintSha256",
+      "tbs_no_ct_fingerprint_sha256": "tbsNoCtFingerprintSha256",
+      "validated_at": "validatedAt",
+      "validation_level": "validationLevel",
+    });
+  })
+);
 
 export function certificateFromJSON(
   jsonString: string,

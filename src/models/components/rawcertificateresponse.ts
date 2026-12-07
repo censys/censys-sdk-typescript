@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const RawCertificateResponse$inboundSchema: z.ZodType<
   RawCertificateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  certificate_id: z.string(),
-  pem: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "certificate_id": "certificateId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    certificate_id: z.string(),
+    pem: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "certificate_id": "certificateId",
+    });
+  })
+);
 
 export function rawCertificateResponseFromJSON(
   jsonString: string,

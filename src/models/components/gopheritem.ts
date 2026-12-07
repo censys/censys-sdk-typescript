@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,18 +21,20 @@ export const GopherItem$inboundSchema: z.ZodType<
   GopherItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  display_string: z.string().optional(),
-  hostname: z.string().optional(),
-  item_type: z.string().optional(),
-  port: z.number().int().optional(),
-  selector: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "display_string": "displayString",
-    "item_type": "itemType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    display_string: z.string().optional(),
+    hostname: z.string().optional(),
+    item_type: z.string().optional(),
+    port: z.number().int().optional(),
+    selector: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "display_string": "displayString",
+      "item_type": "itemType",
+    });
+  })
+);
 
 export function gopherItemFromJSON(
   jsonString: string,

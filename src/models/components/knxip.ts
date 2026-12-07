@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,22 +24,24 @@ export type Knxip = {
 };
 
 /** @internal */
-export const Knxip$inboundSchema: z.ZodType<Knxip, z.ZodTypeDef, unknown> = z
-  .object({
-    device_info: KnxipDeviceInfo$inboundSchema.optional(),
-    protocol_version: z.string().optional(),
-    response_type: z.string().optional(),
-    supported_service_families: z.nullable(
-      z.array(KnxipServiceFamily$inboundSchema),
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "device_info": "deviceInfo",
-      "protocol_version": "protocolVersion",
-      "response_type": "responseType",
-      "supported_service_families": "supportedServiceFamilies",
-    });
-  });
+export const Knxip$inboundSchema: z.ZodType<Knxip, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      device_info: KnxipDeviceInfo$inboundSchema.optional(),
+      protocol_version: z.string().optional(),
+      response_type: z.string().optional(),
+      supported_service_families: z.nullable(
+        z.array(KnxipServiceFamily$inboundSchema),
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "device_info": "deviceInfo",
+        "protocol_version": "protocolVersion",
+        "response_type": "responseType",
+        "supported_service_families": "supportedServiceFamilies",
+      });
+    })
+  );
 
 export function knxipFromJSON(
   jsonString: string,

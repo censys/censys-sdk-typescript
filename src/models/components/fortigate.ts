@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,20 +22,22 @@ export const Fortigate$inboundSchema: z.ZodType<
   Fortigate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  api_version: z.string().optional(),
-  build: z.number().int().optional(),
-  serial: z.string().optional(),
-  status_code: z.number().int().optional(),
-  status_msg: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "api_version": "apiVersion",
-    "status_code": "statusCode",
-    "status_msg": "statusMsg",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    api_version: z.string().optional(),
+    build: z.number().int().optional(),
+    serial: z.string().optional(),
+    status_code: z.number().int().optional(),
+    status_msg: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "api_version": "apiVersion",
+      "status_code": "statusCode",
+      "status_msg": "statusMsg",
+    });
+  })
+);
 
 export function fortigateFromJSON(
   jsonString: string,

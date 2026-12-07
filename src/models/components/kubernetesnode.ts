@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -54,28 +54,30 @@ export const KubernetesNode$inboundSchema: z.ZodType<
   KubernetesNode,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  addresses: z.nullable(z.array(KubernetesNodeNodeAddress$inboundSchema))
-    .optional(),
-  architecture: z.string().optional(),
-  container_runtime_version: z.string().optional(),
-  images: z.nullable(z.array(z.string())).optional(),
-  kernel_version: z.string().optional(),
-  kube_proxy_version: z.string().optional(),
-  kubelet_version: z.string().optional(),
-  name: z.string().optional(),
-  operating_system: z.string().optional(),
-  os_image: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "container_runtime_version": "containerRuntimeVersion",
-    "kernel_version": "kernelVersion",
-    "kube_proxy_version": "kubeProxyVersion",
-    "kubelet_version": "kubeletVersion",
-    "operating_system": "operatingSystem",
-    "os_image": "osImage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    addresses: z.nullable(z.array(KubernetesNodeNodeAddress$inboundSchema))
+      .optional(),
+    architecture: z.string().optional(),
+    container_runtime_version: z.string().optional(),
+    images: z.nullable(z.array(z.string())).optional(),
+    kernel_version: z.string().optional(),
+    kube_proxy_version: z.string().optional(),
+    kubelet_version: z.string().optional(),
+    name: z.string().optional(),
+    operating_system: z.string().optional(),
+    os_image: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "container_runtime_version": "containerRuntimeVersion",
+      "kernel_version": "kernelVersion",
+      "kube_proxy_version": "kubeProxyVersion",
+      "kubelet_version": "kubeletVersion",
+      "operating_system": "operatingSystem",
+      "os_image": "osImage",
+    });
+  })
+);
 
 export function kubernetesNodeFromJSON(
   jsonString: string,

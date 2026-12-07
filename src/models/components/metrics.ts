@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Cvss, Cvss$inboundSchema } from "./cvss.js";
@@ -20,18 +20,20 @@ export type Metrics = {
 
 /** @internal */
 export const Metrics$inboundSchema: z.ZodType<Metrics, z.ZodTypeDef, unknown> =
-  z.object({
-    cvss_v30: Cvss$inboundSchema.optional(),
-    cvss_v31: Cvss$inboundSchema.optional(),
-    cvss_v40: CVSSv4$inboundSchema.optional(),
-    epss: Epss$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "cvss_v30": "cvssV30",
-      "cvss_v31": "cvssV31",
-      "cvss_v40": "cvssV40",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      cvss_v30: Cvss$inboundSchema.optional(),
+      cvss_v31: Cvss$inboundSchema.optional(),
+      cvss_v40: CVSSv4$inboundSchema.optional(),
+      epss: Epss$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "cvss_v30": "cvssV30",
+        "cvss_v31": "cvssV31",
+        "cvss_v40": "cvssV40",
+      });
+    })
+  );
 
 export function metricsFromJSON(
   jsonString: string,

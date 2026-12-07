@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -64,37 +64,39 @@ export type Oracle = {
 };
 
 /** @internal */
-export const Oracle$inboundSchema: z.ZodType<Oracle, z.ZodTypeDef, unknown> = z
-  .object({
-    accept_version: z.number().int().optional(),
-    connect_flags0: z.record(z.boolean()).optional(),
-    connect_flags1: z.record(z.boolean()).optional(),
-    did_resend: z.boolean().optional(),
-    global_service_options: z.record(z.boolean()).optional(),
-    nsn_service_versions: z.record(z.string()).optional(),
-    nsn_version: z.string().optional(),
-    refuse_error: z.nullable(z.array(OracleDescriptor$inboundSchema))
-      .optional(),
-    refuse_error_raw: z.string().optional(),
-    refuse_reason_app: z.string().optional(),
-    refuse_reason_sys: z.string().optional(),
-    refuse_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "accept_version": "acceptVersion",
-      "connect_flags0": "connectFlags0",
-      "connect_flags1": "connectFlags1",
-      "did_resend": "didResend",
-      "global_service_options": "globalServiceOptions",
-      "nsn_service_versions": "nsnServiceVersions",
-      "nsn_version": "nsnVersion",
-      "refuse_error": "refuseError",
-      "refuse_error_raw": "refuseErrorRaw",
-      "refuse_reason_app": "refuseReasonApp",
-      "refuse_reason_sys": "refuseReasonSys",
-      "refuse_version": "refuseVersion",
-    });
-  });
+export const Oracle$inboundSchema: z.ZodType<Oracle, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accept_version: z.number().int().optional(),
+      connect_flags0: z.record(z.boolean()).optional(),
+      connect_flags1: z.record(z.boolean()).optional(),
+      did_resend: z.boolean().optional(),
+      global_service_options: z.record(z.boolean()).optional(),
+      nsn_service_versions: z.record(z.string()).optional(),
+      nsn_version: z.string().optional(),
+      refuse_error: z.nullable(z.array(OracleDescriptor$inboundSchema))
+        .optional(),
+      refuse_error_raw: z.string().optional(),
+      refuse_reason_app: z.string().optional(),
+      refuse_reason_sys: z.string().optional(),
+      refuse_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "accept_version": "acceptVersion",
+        "connect_flags0": "connectFlags0",
+        "connect_flags1": "connectFlags1",
+        "did_resend": "didResend",
+        "global_service_options": "globalServiceOptions",
+        "nsn_service_versions": "nsnServiceVersions",
+        "nsn_version": "nsnVersion",
+        "refuse_error": "refuseError",
+        "refuse_error_raw": "refuseErrorRaw",
+        "refuse_reason_app": "refuseReasonApp",
+        "refuse_reason_sys": "refuseReasonSys",
+        "refuse_version": "refuseVersion",
+      });
+    })
+  );
 
 export function oracleFromJSON(
   jsonString: string,

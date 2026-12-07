@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Certificate, Certificate$inboundSchema } from "./certificate.js";
@@ -18,10 +18,12 @@ export const CertificateAsset$inboundSchema: z.ZodType<
   CertificateAsset,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extensions: z.record(z.any()),
-  resource: Certificate$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extensions: z.record(z.any()),
+    resource: Certificate$inboundSchema,
+  })
+);
 
 export function certificateAssetFromJSON(
   jsonString: string,

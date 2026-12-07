@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,15 +28,17 @@ export const PrometheusResponsePrometheusVersion$inboundSchema: z.ZodType<
   PrometheusResponsePrometheusVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  go_version: z.string().optional(),
-  revision: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "go_version": "goVersion",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    go_version: z.string().optional(),
+    revision: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "go_version": "goVersion",
+    });
+  })
+);
 
 export function prometheusResponsePrometheusVersionFromJSON(
   jsonString: string,

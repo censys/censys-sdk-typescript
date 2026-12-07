@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -48,27 +48,29 @@ export const IpmiCapabilities$inboundSchema: z.ZodType<
   IpmiCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auth_status: IpmiCapabilitiesAuthStatus$inboundSchema.optional(),
-  channel_number: z.number().int().optional(),
-  completion_code: IpmiCapabilitiesCompletionCode$inboundSchema.optional(),
-  extended_capabilities: IpmiCapabilitiesExtendedCapabilities$inboundSchema
-    .optional(),
-  oem_data: z.number().int().optional(),
-  oem_id: z.string().optional(),
-  supported_auth_types: IpmiCapabilitiesSupportedAuthTypes$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auth_status": "authStatus",
-    "channel_number": "channelNumber",
-    "completion_code": "completionCode",
-    "extended_capabilities": "extendedCapabilities",
-    "oem_data": "oemData",
-    "oem_id": "oemId",
-    "supported_auth_types": "supportedAuthTypes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auth_status: IpmiCapabilitiesAuthStatus$inboundSchema.optional(),
+    channel_number: z.number().int().optional(),
+    completion_code: IpmiCapabilitiesCompletionCode$inboundSchema.optional(),
+    extended_capabilities: IpmiCapabilitiesExtendedCapabilities$inboundSchema
+      .optional(),
+    oem_data: z.number().int().optional(),
+    oem_id: z.string().optional(),
+    supported_auth_types: IpmiCapabilitiesSupportedAuthTypes$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auth_status": "authStatus",
+      "channel_number": "channelNumber",
+      "completion_code": "completionCode",
+      "extended_capabilities": "extendedCapabilities",
+      "oem_data": "oemData",
+      "oem_id": "oemId",
+      "supported_auth_types": "supportedAuthTypes",
+    });
+  })
+);
 
 export function ipmiCapabilitiesFromJSON(
   jsonString: string,

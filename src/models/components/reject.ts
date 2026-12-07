@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -32,14 +32,16 @@ export const RejectType$inboundSchema: z.ZodType<
   RejectType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(RejectType);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(RejectType));
 
 /** @internal */
-export const Reject$inboundSchema: z.ZodType<Reject, z.ZodTypeDef, unknown> = z
-  .object({
-    reason: z.string().optional(),
-    type: RejectType$inboundSchema.optional(),
-  });
+export const Reject$inboundSchema: z.ZodType<Reject, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      reason: z.string().optional(),
+      type: RejectType$inboundSchema.optional(),
+    })
+  );
 
 export function rejectFromJSON(
   jsonString: string,

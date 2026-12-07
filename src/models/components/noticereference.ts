@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const NoticeReference$inboundSchema: z.ZodType<
   NoticeReference,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  notice_numbers: z.nullable(z.array(z.number().int())).optional(),
-  organization: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "notice_numbers": "noticeNumbers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    notice_numbers: z.nullable(z.array(z.number().int())).optional(),
+    organization: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "notice_numbers": "noticeNumbers",
+    });
+  })
+);
 
 export function noticeReferenceFromJSON(
   jsonString: string,

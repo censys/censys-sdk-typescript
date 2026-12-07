@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,15 +26,17 @@ export const SapRouter$inboundSchema: z.ZodType<
   SapRouter,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  router_info: SapRouterRouterInfo$inboundSchema.optional(),
-  router_version_info: SapRouterRouterVersionInfo$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "router_info": "routerInfo",
-    "router_version_info": "routerVersionInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    router_info: SapRouterRouterInfo$inboundSchema.optional(),
+    router_version_info: SapRouterRouterVersionInfo$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "router_info": "routerInfo",
+      "router_version_info": "routerVersionInfo",
+    });
+  })
+);
 
 export function sapRouterFromJSON(
   jsonString: string,

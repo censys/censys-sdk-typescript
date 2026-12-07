@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,20 @@ export const V3CollectionsSearchAggregateRequest$outboundSchema: z.ZodType<
   V3CollectionsSearchAggregateRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsSearchAggregateRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  collectionUid: z.string(),
-  searchAggregateInputBody: components.SearchAggregateInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    collectionUid: "collection_uid",
-    searchAggregateInputBody: "SearchAggregateInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    collectionUid: z.string(),
+    searchAggregateInputBody:
+      components.SearchAggregateInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      collectionUid: "collection_uid",
+      searchAggregateInputBody: "SearchAggregateInputBody",
+    });
+  })
+);
 
 export function v3CollectionsSearchAggregateRequestToJSON(
   v3CollectionsSearchAggregateRequest: V3CollectionsSearchAggregateRequest,
@@ -69,15 +72,17 @@ export const V3CollectionsSearchAggregateResponse$inboundSchema: z.ZodType<
   V3CollectionsSearchAggregateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeSearchAggregateResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeSearchAggregateResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsSearchAggregateResponseFromJSON(
   jsonString: string,

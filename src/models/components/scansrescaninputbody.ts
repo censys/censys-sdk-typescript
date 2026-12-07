@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export type TargetWebOrigin = {
@@ -75,10 +76,12 @@ export const TargetWebOrigin$outboundSchema: z.ZodType<
   TargetWebOrigin$Outbound,
   z.ZodTypeDef,
   TargetWebOrigin
-> = z.object({
-  hostname: z.string(),
-  port: z.number().int(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hostname: z.string(),
+    port: z.number().int(),
+  })
+);
 
 export function targetWebOriginToJSON(
   targetWebOrigin: TargetWebOrigin,
@@ -92,14 +95,16 @@ export type Two$Outbound = {
 };
 
 /** @internal */
-export const Two$outboundSchema: z.ZodType<Two$Outbound, z.ZodTypeDef, Two> = z
-  .object({
-    webOrigin: z.lazy(() => TargetWebOrigin$outboundSchema),
-  }).transform((v) => {
-    return remap$(v, {
-      webOrigin: "web_origin",
-    });
-  });
+export const Two$outboundSchema: z.ZodType<Two$Outbound, z.ZodTypeDef, Two> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      webOrigin: z.lazy(() => TargetWebOrigin$outboundSchema),
+    }).transform((v) => {
+      return remap$(v, {
+        webOrigin: "web_origin",
+      });
+    })
+  );
 
 export function twoToJSON(two: Two): string {
   return JSON.stringify(Two$outboundSchema.parse(two));
@@ -108,7 +113,7 @@ export function twoToJSON(two: Two): string {
 /** @internal */
 export const TargetTransportProtocol$outboundSchema: z.ZodNativeEnum<
   typeof TargetTransportProtocol
-> = z.nativeEnum(TargetTransportProtocol);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TargetTransportProtocol));
 
 /** @internal */
 export type TargetServiceId$Outbound = {
@@ -123,16 +128,18 @@ export const TargetServiceId$outboundSchema: z.ZodType<
   TargetServiceId$Outbound,
   z.ZodTypeDef,
   TargetServiceId
-> = z.object({
-  ip: z.string(),
-  port: z.number().int(),
-  protocol: z.string(),
-  transportProtocol: TargetTransportProtocol$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    transportProtocol: "transport_protocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ip: z.string(),
+    port: z.number().int(),
+    protocol: z.string(),
+    transportProtocol: TargetTransportProtocol$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      transportProtocol: "transport_protocol",
+    });
+  })
+);
 
 export function targetServiceIdToJSON(
   targetServiceId: TargetServiceId,
@@ -146,14 +153,16 @@ export type One$Outbound = {
 };
 
 /** @internal */
-export const One$outboundSchema: z.ZodType<One$Outbound, z.ZodTypeDef, One> = z
-  .object({
-    serviceId: z.lazy(() => TargetServiceId$outboundSchema),
-  }).transform((v) => {
-    return remap$(v, {
-      serviceId: "service_id",
-    });
-  });
+export const One$outboundSchema: z.ZodType<One$Outbound, z.ZodTypeDef, One> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      serviceId: z.lazy(() => TargetServiceId$outboundSchema),
+    }).transform((v) => {
+      return remap$(v, {
+        serviceId: "service_id",
+      });
+    })
+  );
 
 export function oneToJSON(one: One): string {
   return JSON.stringify(One$outboundSchema.parse(one));
@@ -167,10 +176,9 @@ export const ScansRescanInputBodyTarget$outboundSchema: z.ZodType<
   ScansRescanInputBodyTarget$Outbound,
   z.ZodTypeDef,
   ScansRescanInputBodyTarget
-> = z.union([
-  z.lazy(() => One$outboundSchema),
-  z.lazy(() => Two$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.lazy(() => One$outboundSchema), z.lazy(() => Two$outboundSchema)])
+);
 
 export function scansRescanInputBodyTargetToJSON(
   scansRescanInputBodyTarget: ScansRescanInputBodyTarget,
@@ -190,12 +198,14 @@ export const ScansRescanInputBody$outboundSchema: z.ZodType<
   ScansRescanInputBody$Outbound,
   z.ZodTypeDef,
   ScansRescanInputBody
-> = z.object({
-  target: z.union([
-    z.lazy(() => One$outboundSchema),
-    z.lazy(() => Two$outboundSchema),
-  ]),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    target: z.union([
+      z.lazy(() => One$outboundSchema),
+      z.lazy(() => Two$outboundSchema),
+    ]),
+  })
+);
 
 export function scansRescanInputBodyToJSON(
   scansRescanInputBody: ScansRescanInputBody,

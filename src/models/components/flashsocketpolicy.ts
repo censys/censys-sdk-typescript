@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,18 +23,20 @@ export const FlashSocketPolicy$inboundSchema: z.ZodType<
   FlashSocketPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  allow_access_from: z.nullable(
-    z.array(FlashSocketPolicyAllowAccessFrom$inboundSchema),
-  ).optional(),
-  policy: z.string().optional(),
-  site_control: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "allow_access_from": "allowAccessFrom",
-    "site_control": "siteControl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allow_access_from: z.nullable(
+      z.array(FlashSocketPolicyAllowAccessFrom$inboundSchema),
+    ).optional(),
+    policy: z.string().optional(),
+    site_control: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "allow_access_from": "allowAccessFrom",
+      "site_control": "siteControl",
+    });
+  })
+);
 
 export function flashSocketPolicyFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,21 +22,23 @@ export const RedlionCrimson$inboundSchema: z.ZodType<
   RedlionCrimson,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  configs_exposed: z.boolean().optional(),
-  control_engine_status: z.string().optional(),
-  current_software_level: z.string().optional(),
-  execution_status: z.string().optional(),
-  manufacturer: z.string().optional(),
-  model: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "configs_exposed": "configsExposed",
-    "control_engine_status": "controlEngineStatus",
-    "current_software_level": "currentSoftwareLevel",
-    "execution_status": "executionStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    configs_exposed: z.boolean().optional(),
+    control_engine_status: z.string().optional(),
+    current_software_level: z.string().optional(),
+    execution_status: z.string().optional(),
+    manufacturer: z.string().optional(),
+    model: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "configs_exposed": "configsExposed",
+      "control_engine_status": "controlEngineStatus",
+      "current_software_level": "currentSoftwareLevel",
+      "execution_status": "executionStatus",
+    });
+  })
+);
 
 export function redlionCrimsonFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,22 +17,24 @@ export type Ftp = {
 };
 
 /** @internal */
-export const Ftp$inboundSchema: z.ZodType<Ftp, z.ZodTypeDef, unknown> = z
-  .object({
-    auth_ssl_response: z.string().optional(),
-    auth_tls_response: z.string().optional(),
-    implicit_tls: z.boolean().optional(),
-    status_code: z.number().int().optional(),
-    status_meaning: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "auth_ssl_response": "authSslResponse",
-      "auth_tls_response": "authTlsResponse",
-      "implicit_tls": "implicitTls",
-      "status_code": "statusCode",
-      "status_meaning": "statusMeaning",
-    });
-  });
+export const Ftp$inboundSchema: z.ZodType<Ftp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth_ssl_response: z.string().optional(),
+      auth_tls_response: z.string().optional(),
+      implicit_tls: z.boolean().optional(),
+      status_code: z.number().int().optional(),
+      status_meaning: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "auth_ssl_response": "authSslResponse",
+        "auth_tls_response": "authTlsResponse",
+        "implicit_tls": "implicitTls",
+        "status_code": "statusCode",
+        "status_meaning": "statusMeaning",
+      });
+    })
+  );
 
 export function ftpFromJSON(
   jsonString: string,

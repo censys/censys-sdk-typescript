@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -40,28 +40,32 @@ export const HttpRedirectChainLinkTransportProtocol$inboundSchema: z.ZodType<
   HttpRedirectChainLinkTransportProtocol,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(HttpRedirectChainLinkTransportProtocol);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(HttpRedirectChainLinkTransportProtocol)
+);
 
 /** @internal */
 export const HttpRedirectChainLink$inboundSchema: z.ZodType<
   HttpRedirectChainLink,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hostname: z.string().optional(),
-  http_status: HttpRedirectChainLinkHttpStatus$inboundSchema.optional(),
-  path: z.string().optional(),
-  port: z.number().int().optional(),
-  reason: z.string().optional(),
-  scheme: z.string().optional(),
-  transport_protocol: HttpRedirectChainLinkTransportProtocol$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "http_status": "httpStatus",
-    "transport_protocol": "transportProtocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hostname: z.string().optional(),
+    http_status: HttpRedirectChainLinkHttpStatus$inboundSchema.optional(),
+    path: z.string().optional(),
+    port: z.number().int().optional(),
+    reason: z.string().optional(),
+    scheme: z.string().optional(),
+    transport_protocol: HttpRedirectChainLinkTransportProtocol$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "http_status": "httpStatus",
+      "transport_protocol": "transportProtocol",
+    });
+  })
+);
 
 export function httpRedirectChainLinkFromJSON(
   jsonString: string,

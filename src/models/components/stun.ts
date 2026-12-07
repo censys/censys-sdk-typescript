@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,22 +26,24 @@ export type Stun = {
 };
 
 /** @internal */
-export const Stun$inboundSchema: z.ZodType<Stun, z.ZodTypeDef, unknown> = z
-  .object({
-    binding_error_response: StunBindingErrorResponse$inboundSchema.optional(),
-    binding_success_response: StunBindingSuccessResponse$inboundSchema
-      .optional(),
-    response_type: z.number().int().optional(),
-    response_type_name: z.string().optional(),
-    turn: StunTurn$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "binding_error_response": "bindingErrorResponse",
-      "binding_success_response": "bindingSuccessResponse",
-      "response_type": "responseType",
-      "response_type_name": "responseTypeName",
-    });
-  });
+export const Stun$inboundSchema: z.ZodType<Stun, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      binding_error_response: StunBindingErrorResponse$inboundSchema.optional(),
+      binding_success_response: StunBindingSuccessResponse$inboundSchema
+        .optional(),
+      response_type: z.number().int().optional(),
+      response_type_name: z.string().optional(),
+      turn: StunTurn$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "binding_error_response": "bindingErrorResponse",
+        "binding_success_response": "bindingSuccessResponse",
+        "response_type": "responseType",
+        "response_type_name": "responseTypeName",
+      });
+    })
+  );
 
 export function stunFromJSON(
   jsonString: string,

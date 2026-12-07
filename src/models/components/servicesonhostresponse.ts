@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,14 +28,16 @@ export const ServicesOnHostResponse$inboundSchema: z.ZodType<
   ServicesOnHostResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  next_page_token: z.string(),
-  ranges: z.nullable(z.array(ServiceOnHostRange$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "next_page_token": "nextPageToken",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    next_page_token: z.string(),
+    ranges: z.nullable(z.array(ServiceOnHostRange$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "next_page_token": "nextPageToken",
+    });
+  })
+);
 
 export function servicesOnHostResponseFromJSON(
   jsonString: string,

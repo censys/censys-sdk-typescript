@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -29,28 +29,31 @@ export const SapRouterRouterInfo$inboundSchema: z.ZodType<
   SapRouterRouterInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  connected_client_info: z.nullable(z.array(SapRouterClientInfo$inboundSchema))
-    .optional(),
-  num_clients: z.number().int().optional(),
-  parent_pid: z.number().int().optional(),
-  parent_port: z.number().int().optional(),
-  pid: z.number().int().optional(),
-  port: z.number().int().optional(),
-  routtab_relative_directory: z.string().optional(),
-  sap_router_absolute_directory: z.string().optional(),
-  started_on: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "connected_client_info": "connectedClientInfo",
-    "num_clients": "numClients",
-    "parent_pid": "parentPid",
-    "parent_port": "parentPort",
-    "routtab_relative_directory": "routtabRelativeDirectory",
-    "sap_router_absolute_directory": "sapRouterAbsoluteDirectory",
-    "started_on": "startedOn",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    connected_client_info: z.nullable(
+      z.array(SapRouterClientInfo$inboundSchema),
+    ).optional(),
+    num_clients: z.number().int().optional(),
+    parent_pid: z.number().int().optional(),
+    parent_port: z.number().int().optional(),
+    pid: z.number().int().optional(),
+    port: z.number().int().optional(),
+    routtab_relative_directory: z.string().optional(),
+    sap_router_absolute_directory: z.string().optional(),
+    started_on: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "connected_client_info": "connectedClientInfo",
+      "num_clients": "numClients",
+      "parent_pid": "parentPid",
+      "parent_port": "parentPort",
+      "routtab_relative_directory": "routtabRelativeDirectory",
+      "sap_router_absolute_directory": "sapRouterAbsoluteDirectory",
+      "started_on": "startedOn",
+    });
+  })
+);
 
 export function sapRouterRouterInfoFromJSON(
   jsonString: string,
