@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -60,32 +60,34 @@ export const CertificateParsed$inboundSchema: z.ZodType<
   CertificateParsed,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  extensions: CertificateExtensions$inboundSchema.optional(),
-  issuer: DistinguishedName$inboundSchema.optional(),
-  issuer_dn: z.string().optional(),
-  ja4x: z.string().optional(),
-  redacted: z.boolean().optional(),
-  serial_number: z.string().optional(),
-  serial_number_hex: z.string().optional(),
-  signature: Signature$inboundSchema.optional(),
-  subject: DistinguishedName$inboundSchema.optional(),
-  subject_dn: z.string().optional(),
-  subject_key_info: SubjectKeyInfo$inboundSchema.optional(),
-  unknown_extensions: z.nullable(z.array(Extension$inboundSchema)).optional(),
-  validity_period: ValidityPeriod$inboundSchema.optional(),
-  version: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "issuer_dn": "issuerDn",
-    "serial_number": "serialNumber",
-    "serial_number_hex": "serialNumberHex",
-    "subject_dn": "subjectDn",
-    "subject_key_info": "subjectKeyInfo",
-    "unknown_extensions": "unknownExtensions",
-    "validity_period": "validityPeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    extensions: CertificateExtensions$inboundSchema.optional(),
+    issuer: DistinguishedName$inboundSchema.optional(),
+    issuer_dn: z.string().optional(),
+    ja4x: z.string().optional(),
+    redacted: z.boolean().optional(),
+    serial_number: z.string().optional(),
+    serial_number_hex: z.string().optional(),
+    signature: Signature$inboundSchema.optional(),
+    subject: DistinguishedName$inboundSchema.optional(),
+    subject_dn: z.string().optional(),
+    subject_key_info: SubjectKeyInfo$inboundSchema.optional(),
+    unknown_extensions: z.nullable(z.array(Extension$inboundSchema)).optional(),
+    validity_period: ValidityPeriod$inboundSchema.optional(),
+    version: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "issuer_dn": "issuerDn",
+      "serial_number": "serialNumber",
+      "serial_number_hex": "serialNumberHex",
+      "subject_dn": "subjectDn",
+      "subject_key_info": "subjectKeyInfo",
+      "unknown_extensions": "unknownExtensions",
+      "validity_period": "validityPeriod",
+    });
+  })
+);
 
 export function certificateParsedFromJSON(
   jsonString: string,

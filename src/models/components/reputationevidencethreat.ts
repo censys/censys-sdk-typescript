@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const ReputationEvidenceThreat$inboundSchema: z.ZodType<
   ReputationEvidenceThreat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  last_observed_time: z.string().optional(),
-  threat_id: z.string().optional(),
-  threat_types: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_observed_time": "lastObservedTime",
-    "threat_id": "threatId",
-    "threat_types": "threatTypes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    last_observed_time: z.string().optional(),
+    threat_id: z.string().optional(),
+    threat_types: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_observed_time": "lastObservedTime",
+      "threat_id": "threatId",
+      "threat_types": "threatTypes",
+    });
+  })
+);
 
 export function reputationEvidenceThreatFromJSON(
   jsonString: string,

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type UpdateCommentInputBody = {
   /**
@@ -21,9 +22,11 @@ export const UpdateCommentInputBody$outboundSchema: z.ZodType<
   UpdateCommentInputBody$Outbound,
   z.ZodTypeDef,
   UpdateCommentInputBody
-> = z.object({
-  body: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    body: z.string(),
+  })
+);
 
 export function updateCommentInputBodyToJSON(
   updateCommentInputBody: UpdateCommentInputBody,

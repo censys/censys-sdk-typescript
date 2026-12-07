@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -23,15 +23,17 @@ export type Portmap = {
 
 /** @internal */
 export const Portmap$inboundSchema: z.ZodType<Portmap, z.ZodTypeDef, unknown> =
-  z.object({
-    v2_entries: z.nullable(z.array(PortmapV2Entry$inboundSchema)).optional(),
-    v3_entries: z.nullable(z.array(PortmapV3Entry$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "v2_entries": "v2Entries",
-      "v3_entries": "v3Entries",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      v2_entries: z.nullable(z.array(PortmapV2Entry$inboundSchema)).optional(),
+      v3_entries: z.nullable(z.array(PortmapV3Entry$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "v2_entries": "v2Entries",
+        "v3_entries": "v3Entries",
+      });
+    })
+  );
 
 export function portmapFromJSON(
   jsonString: string,

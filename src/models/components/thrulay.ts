@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,17 +16,19 @@ export type Thrulay = {
 
 /** @internal */
 export const Thrulay$inboundSchema: z.ZodType<Thrulay, z.ZodTypeDef, unknown> =
-  z.object({
-    negotiated_window_bytes: z.number().int().optional(),
-    negotiation_reject_reason: z.string().optional(),
-    protocol_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "negotiated_window_bytes": "negotiatedWindowBytes",
-      "negotiation_reject_reason": "negotiationRejectReason",
-      "protocol_version": "protocolVersion",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      negotiated_window_bytes: z.number().int().optional(),
+      negotiation_reject_reason: z.string().optional(),
+      protocol_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "negotiated_window_bytes": "negotiatedWindowBytes",
+        "negotiation_reject_reason": "negotiationRejectReason",
+        "protocol_version": "protocolVersion",
+      });
+    })
+  );
 
 export function thrulayFromJSON(
   jsonString: string,

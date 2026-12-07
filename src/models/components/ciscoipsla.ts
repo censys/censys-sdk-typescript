@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,14 +26,16 @@ export const CiscoIpsla$inboundSchema: z.ZodType<
   CiscoIpsla,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  handshake: CiscoIpslaHandshake$inboundSchema.optional(),
-  measure_response: CiscoIpslaMeasureResponse$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "measure_response": "measureResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    handshake: CiscoIpslaHandshake$inboundSchema.optional(),
+    measure_response: CiscoIpslaMeasureResponse$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "measure_response": "measureResponse",
+    });
+  })
+);
 
 export function ciscoIpslaFromJSON(
   jsonString: string,

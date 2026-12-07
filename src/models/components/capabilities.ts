@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -66,23 +66,25 @@ export const Capabilities$inboundSchema: z.ZodType<
   Capabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  analytics: AnalyticsCapabilities$inboundSchema.optional(),
-  device: DeviceCapabilities$inboundSchema.optional(),
-  device_io: DeviceIOCapabilities$inboundSchema.optional(),
-  events: EventsCapabilities$inboundSchema.optional(),
-  image: ImageCapabilities$inboundSchema.optional(),
-  media: MediaCapabilities$inboundSchema.optional(),
-  pan_tilt_zoom: PanTiltZoomCapabilities$inboundSchema.optional(),
-  recording: RecordingCapabilities$inboundSchema.optional(),
-  replay: ReplayCapabilities$inboundSchema.optional(),
-  search: SearchCapabilities$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "device_io": "deviceIo",
-    "pan_tilt_zoom": "panTiltZoom",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    analytics: AnalyticsCapabilities$inboundSchema.optional(),
+    device: DeviceCapabilities$inboundSchema.optional(),
+    device_io: DeviceIOCapabilities$inboundSchema.optional(),
+    events: EventsCapabilities$inboundSchema.optional(),
+    image: ImageCapabilities$inboundSchema.optional(),
+    media: MediaCapabilities$inboundSchema.optional(),
+    pan_tilt_zoom: PanTiltZoomCapabilities$inboundSchema.optional(),
+    recording: RecordingCapabilities$inboundSchema.optional(),
+    replay: ReplayCapabilities$inboundSchema.optional(),
+    search: SearchCapabilities$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "device_io": "deviceIo",
+      "pan_tilt_zoom": "panTiltZoom",
+    });
+  })
+);
 
 export function capabilitiesFromJSON(
   jsonString: string,

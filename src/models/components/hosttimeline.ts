@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,14 +22,18 @@ export const HostTimeline$inboundSchema: z.ZodType<
   HostTimeline,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  events: z.nullable(z.array(HostTimelineEventAsset$inboundSchema)),
-  scanned_to: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "scanned_to": "scannedTo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    events: z.nullable(z.array(HostTimelineEventAsset$inboundSchema)),
+    scanned_to: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "scanned_to": "scannedTo",
+    });
+  })
+);
 
 export function hostTimelineFromJSON(
   jsonString: string,

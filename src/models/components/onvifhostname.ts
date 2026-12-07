@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const OnvifHostname$inboundSchema: z.ZodType<
   OnvifHostname,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  from_dhcp: z.boolean().optional(),
-  name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "from_dhcp": "fromDhcp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    from_dhcp: z.boolean().optional(),
+    name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "from_dhcp": "fromDhcp",
+    });
+  })
+);
 
 export function onvifHostnameFromJSON(
   jsonString: string,

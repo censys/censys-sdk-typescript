@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -41,32 +41,34 @@ export type Attribute = {
 
 /** @internal */
 export const Source$inboundSchema: z.ZodType<Source, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Source);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Source));
 
 /** @internal */
 export const Attribute$inboundSchema: z.ZodType<
   Attribute,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  components: z.nullable(z.array(Cpe$inboundSchema)).optional(),
-  confidence: z.number().optional(),
-  cpe: z.string().optional(),
-  edition: z.string().optional(),
-  evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
-  life_cycle: CPELifeCycle$inboundSchema.optional(),
-  part: z.string().optional(),
-  product: z.string().optional(),
-  source: Source$inboundSchema.optional(),
-  type: z.nullable(z.array(z.string())).optional(),
-  update: z.string().optional(),
-  vendor: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "life_cycle": "lifeCycle",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    components: z.nullable(z.array(Cpe$inboundSchema)).optional(),
+    confidence: z.number().optional(),
+    cpe: z.string().optional(),
+    edition: z.string().optional(),
+    evidence: z.nullable(z.array(Evidence$inboundSchema)).optional(),
+    life_cycle: CPELifeCycle$inboundSchema.optional(),
+    part: z.string().optional(),
+    product: z.string().optional(),
+    source: Source$inboundSchema.optional(),
+    type: z.nullable(z.array(z.string())).optional(),
+    update: z.string().optional(),
+    vendor: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "life_cycle": "lifeCycle",
+    });
+  })
+);
 
 export function attributeFromJSON(
   jsonString: string,

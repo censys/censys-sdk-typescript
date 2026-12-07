@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -37,44 +37,46 @@ export const Openflow$inboundSchema: z.ZodType<
   Openflow,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auxiliary_id: z.number().int().optional(),
-  bare_hello: z.boolean().optional(),
-  capabilities: z.nullable(z.array(z.string())).optional(),
-  datapath_id: z.number().int().optional(),
-  datapath_mac: z.string().optional(),
-  dp_desc: z.string().optional(),
-  hello_elements: z.nullable(z.array(OpenflowHelloElement$inboundSchema))
-    .optional(),
-  hw_desc: z.string().optional(),
-  mfr_desc: z.string().optional(),
-  n_buffers: z.number().int().optional(),
-  n_tables: z.number().int().optional(),
-  peer_role: z.string().optional(),
-  protocol_version: z.string().optional(),
-  protocol_version_raw: z.string().optional(),
-  serial_num: z.string().optional(),
-  sw_desc: z.string().optional(),
-  xid: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auxiliary_id": "auxiliaryId",
-    "bare_hello": "bareHello",
-    "datapath_id": "datapathId",
-    "datapath_mac": "datapathMac",
-    "dp_desc": "dpDesc",
-    "hello_elements": "helloElements",
-    "hw_desc": "hwDesc",
-    "mfr_desc": "mfrDesc",
-    "n_buffers": "nBuffers",
-    "n_tables": "nTables",
-    "peer_role": "peerRole",
-    "protocol_version": "protocolVersion",
-    "protocol_version_raw": "protocolVersionRaw",
-    "serial_num": "serialNum",
-    "sw_desc": "swDesc",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auxiliary_id: z.number().int().optional(),
+    bare_hello: z.boolean().optional(),
+    capabilities: z.nullable(z.array(z.string())).optional(),
+    datapath_id: z.number().int().optional(),
+    datapath_mac: z.string().optional(),
+    dp_desc: z.string().optional(),
+    hello_elements: z.nullable(z.array(OpenflowHelloElement$inboundSchema))
+      .optional(),
+    hw_desc: z.string().optional(),
+    mfr_desc: z.string().optional(),
+    n_buffers: z.number().int().optional(),
+    n_tables: z.number().int().optional(),
+    peer_role: z.string().optional(),
+    protocol_version: z.string().optional(),
+    protocol_version_raw: z.string().optional(),
+    serial_num: z.string().optional(),
+    sw_desc: z.string().optional(),
+    xid: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auxiliary_id": "auxiliaryId",
+      "bare_hello": "bareHello",
+      "datapath_id": "datapathId",
+      "datapath_mac": "datapathMac",
+      "dp_desc": "dpDesc",
+      "hello_elements": "helloElements",
+      "hw_desc": "hwDesc",
+      "mfr_desc": "mfrDesc",
+      "n_buffers": "nBuffers",
+      "n_tables": "nTables",
+      "peer_role": "peerRole",
+      "protocol_version": "protocolVersion",
+      "protocol_version_raw": "protocolVersionRaw",
+      "serial_num": "serialNum",
+      "sw_desc": "swDesc",
+    });
+  })
+);
 
 export function openflowFromJSON(
   jsonString: string,

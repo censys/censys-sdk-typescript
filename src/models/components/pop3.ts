@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,14 +16,16 @@ export type Pop3 = {
 };
 
 /** @internal */
-export const Pop3$inboundSchema: z.ZodType<Pop3, z.ZodTypeDef, unknown> = z
-  .object({
-    start_tls: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "start_tls": "startTls",
-    });
-  });
+export const Pop3$inboundSchema: z.ZodType<Pop3, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      start_tls: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "start_tls": "startTls",
+      });
+    })
+  );
 
 export function pop3FromJSON(
   jsonString: string,

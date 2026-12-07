@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,23 +22,25 @@ export const PerforceP4DProtocol$inboundSchema: z.ZodType<
   PerforceP4DProtocol,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auto_tune: z.string().optional(),
-  security_level_name: z.string().optional(),
-  server_id: z.string().optional(),
-  server_protocol: z.string().optional(),
-  server_sub_protocol: z.string().optional(),
-  tz_offset: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auto_tune": "autoTune",
-    "security_level_name": "securityLevelName",
-    "server_id": "serverId",
-    "server_protocol": "serverProtocol",
-    "server_sub_protocol": "serverSubProtocol",
-    "tz_offset": "tzOffset",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auto_tune: z.string().optional(),
+    security_level_name: z.string().optional(),
+    server_id: z.string().optional(),
+    server_protocol: z.string().optional(),
+    server_sub_protocol: z.string().optional(),
+    tz_offset: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auto_tune": "autoTune",
+      "security_level_name": "securityLevelName",
+      "server_id": "serverId",
+      "server_protocol": "serverProtocol",
+      "server_sub_protocol": "serverSubProtocol",
+      "tz_offset": "tzOffset",
+    });
+  })
+);
 
 export function perforceP4DProtocolFromJSON(
   jsonString: string,

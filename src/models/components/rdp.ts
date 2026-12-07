@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -36,25 +36,27 @@ export type Rdp = {
 };
 
 /** @internal */
-export const Rdp$inboundSchema: z.ZodType<Rdp, z.ZodTypeDef, unknown> = z
-  .object({
-    certificate_info: RdpCertificateInfo$inboundSchema.optional(),
-    connect_response: RdpConnectResponse$inboundSchema.optional(),
-    protocol_flags: RdpProtocolFlags$inboundSchema.optional(),
-    selected_security_protocol: RdpSecurityProtocol$inboundSchema.optional(),
-    version: RdpVersion$inboundSchema.optional(),
-    x224_cc_pdu_dstref: z.number().int().optional(),
-    x224_cc_pdu_srcref: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "certificate_info": "certificateInfo",
-      "connect_response": "connectResponse",
-      "protocol_flags": "protocolFlags",
-      "selected_security_protocol": "selectedSecurityProtocol",
-      "x224_cc_pdu_dstref": "x224CcPduDstref",
-      "x224_cc_pdu_srcref": "x224CcPduSrcref",
-    });
-  });
+export const Rdp$inboundSchema: z.ZodType<Rdp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      certificate_info: RdpCertificateInfo$inboundSchema.optional(),
+      connect_response: RdpConnectResponse$inboundSchema.optional(),
+      protocol_flags: RdpProtocolFlags$inboundSchema.optional(),
+      selected_security_protocol: RdpSecurityProtocol$inboundSchema.optional(),
+      version: RdpVersion$inboundSchema.optional(),
+      x224_cc_pdu_dstref: z.number().int().optional(),
+      x224_cc_pdu_srcref: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "certificate_info": "certificateInfo",
+        "connect_response": "connectResponse",
+        "protocol_flags": "protocolFlags",
+        "selected_security_protocol": "selectedSecurityProtocol",
+        "x224_cc_pdu_dstref": "x224CcPduDstref",
+        "x224_cc_pdu_srcref": "x224CcPduSrcref",
+      });
+    })
+  );
 
 export function rdpFromJSON(
   jsonString: string,

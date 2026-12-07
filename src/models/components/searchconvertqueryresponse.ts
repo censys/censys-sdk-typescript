@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -60,28 +60,34 @@ export const SearchConvertQueryResponseTargets$inboundSchema: z.ZodType<
   SearchConvertQueryResponseTargets,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(SearchConvertQueryResponseTargets);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(SearchConvertQueryResponseTargets)
+);
 
 /** @internal */
 export const SearchConvertQueryResponse$inboundSchema: z.ZodType<
   SearchConvertQueryResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  alternative_queries: z.nullable(z.array(AlternativeQuery$inboundSchema))
-    .optional(),
-  comments: z.nullable(z.array(z.string())).optional(),
-  converted_query: z.string().optional(),
-  errors: z.nullable(z.array(ConvertQueryError$inboundSchema)),
-  original_query: z.string(),
-  targets: z.nullable(z.array(SearchConvertQueryResponseTargets$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "alternative_queries": "alternativeQueries",
-    "converted_query": "convertedQuery",
-    "original_query": "originalQuery",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alternative_queries: z.nullable(z.array(AlternativeQuery$inboundSchema))
+      .optional(),
+    comments: z.nullable(z.array(z.string())).optional(),
+    converted_query: z.string().optional(),
+    errors: z.nullable(z.array(ConvertQueryError$inboundSchema)),
+    original_query: z.string(),
+    targets: z.nullable(
+      z.array(SearchConvertQueryResponseTargets$inboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "alternative_queries": "alternativeQueries",
+      "converted_query": "convertedQuery",
+      "original_query": "originalQuery",
+    });
+  })
+);
 
 export function searchConvertQueryResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,25 +44,27 @@ export const SnmpSystemServices$inboundSchema: z.ZodType<
   SnmpSystemServices,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  layer_1: z.boolean().optional(),
-  layer_2: z.boolean().optional(),
-  layer_3: z.boolean().optional(),
-  layer_4: z.boolean().optional(),
-  layer_5: z.boolean().optional(),
-  layer_6: z.boolean().optional(),
-  layer_7: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "layer_1": "layer1",
-    "layer_2": "layer2",
-    "layer_3": "layer3",
-    "layer_4": "layer4",
-    "layer_5": "layer5",
-    "layer_6": "layer6",
-    "layer_7": "layer7",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    layer_1: z.boolean().optional(),
+    layer_2: z.boolean().optional(),
+    layer_3: z.boolean().optional(),
+    layer_4: z.boolean().optional(),
+    layer_5: z.boolean().optional(),
+    layer_6: z.boolean().optional(),
+    layer_7: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "layer_1": "layer1",
+      "layer_2": "layer2",
+      "layer_3": "layer3",
+      "layer_4": "layer4",
+      "layer_5": "layer5",
+      "layer_6": "layer6",
+      "layer_7": "layer7",
+    });
+  })
+);
 
 export function snmpSystemServicesFromJSON(
   jsonString: string,

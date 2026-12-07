@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type AssetHostListInputBody = {
   /**
@@ -27,15 +28,17 @@ export const AssetHostListInputBody$outboundSchema: z.ZodType<
   AssetHostListInputBody$Outbound,
   z.ZodTypeDef,
   AssetHostListInputBody
-> = z.object({
-  atTime: z.date().transform(v => v.toISOString()).optional(),
-  hostIds: z.nullable(z.array(z.string())),
-}).transform((v) => {
-  return remap$(v, {
-    atTime: "at_time",
-    hostIds: "host_ids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    atTime: z.date().transform(v => v.toISOString()).optional(),
+    hostIds: z.nullable(z.array(z.string())),
+  }).transform((v) => {
+    return remap$(v, {
+      atTime: "at_time",
+      hostIds: "host_ids",
+    });
+  })
+);
 
 export function assetHostListInputBodyToJSON(
   assetHostListInputBody: AssetHostListInputBody,

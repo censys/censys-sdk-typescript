@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -160,76 +160,82 @@ export const AttackComplexity$inboundSchema: z.ZodType<
   AttackComplexity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AttackComplexity);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(AttackComplexity)
+);
 
 /** @internal */
 export const AttackVector$inboundSchema: z.ZodType<
   AttackVector,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(AttackVector);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AttackVector));
 
 /** @internal */
 export const Availability$inboundSchema: z.ZodType<
   Availability,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Availability);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Availability));
 
 /** @internal */
 export const Confidentiality$inboundSchema: z.ZodType<
   Confidentiality,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Confidentiality);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Confidentiality));
 
 /** @internal */
 export const Integrity$inboundSchema: z.ZodType<
   Integrity,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(Integrity);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Integrity));
 
 /** @internal */
 export const PrivilegesRequired$inboundSchema: z.ZodType<
   PrivilegesRequired,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(PrivilegesRequired);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PrivilegesRequired)
+);
 
 /** @internal */
 export const Scope$inboundSchema: z.ZodType<Scope, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Scope);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Scope));
 
 /** @internal */
 export const UserInteraction$inboundSchema: z.ZodType<
   UserInteraction,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(UserInteraction);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(UserInteraction));
 
 /** @internal */
 export const CVSSComponents$inboundSchema: z.ZodType<
   CVSSComponents,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attack_complexity: AttackComplexity$inboundSchema.optional(),
-  attack_vector: AttackVector$inboundSchema.optional(),
-  availability: Availability$inboundSchema.optional(),
-  confidentiality: Confidentiality$inboundSchema.optional(),
-  integrity: Integrity$inboundSchema.optional(),
-  privileges_required: PrivilegesRequired$inboundSchema.optional(),
-  scope: Scope$inboundSchema.optional(),
-  user_interaction: UserInteraction$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "attack_complexity": "attackComplexity",
-    "attack_vector": "attackVector",
-    "privileges_required": "privilegesRequired",
-    "user_interaction": "userInteraction",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attack_complexity: AttackComplexity$inboundSchema.optional(),
+    attack_vector: AttackVector$inboundSchema.optional(),
+    availability: Availability$inboundSchema.optional(),
+    confidentiality: Confidentiality$inboundSchema.optional(),
+    integrity: Integrity$inboundSchema.optional(),
+    privileges_required: PrivilegesRequired$inboundSchema.optional(),
+    scope: Scope$inboundSchema.optional(),
+    user_interaction: UserInteraction$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "attack_complexity": "attackComplexity",
+      "attack_vector": "attackVector",
+      "privileges_required": "privilegesRequired",
+      "user_interaction": "userInteraction",
+    });
+  })
+);
 
 export function cvssComponentsFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,24 +25,26 @@ export const ElasticSearchResultsNodeInfoNodesNodeDataModules$inboundSchema:
     ElasticSearchResultsNodeInfoNodesNodeDataModules,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    class_name: z.string().optional(),
-    desc: z.string().optional(),
-    elastic_version: z.string().optional(),
-    ext_plugins: z.nullable(z.array(z.string())).optional(),
-    has_native_ctrl: z.boolean().optional(),
-    java_version: z.string().optional(),
-    name: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "class_name": "className",
-      "elastic_version": "elasticVersion",
-      "ext_plugins": "extPlugins",
-      "has_native_ctrl": "hasNativeCtrl",
-      "java_version": "javaVersion",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      class_name: z.string().optional(),
+      desc: z.string().optional(),
+      elastic_version: z.string().optional(),
+      ext_plugins: z.nullable(z.array(z.string())).optional(),
+      has_native_ctrl: z.boolean().optional(),
+      java_version: z.string().optional(),
+      name: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "class_name": "className",
+        "elastic_version": "elasticVersion",
+        "ext_plugins": "extPlugins",
+        "has_native_ctrl": "hasNativeCtrl",
+        "java_version": "javaVersion",
+      });
+    })
+  );
 
 export function elasticSearchResultsNodeInfoNodesNodeDataModulesFromJSON(
   jsonString: string,

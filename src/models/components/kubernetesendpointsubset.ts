@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -25,13 +25,15 @@ export const KubernetesEndpointSubset$inboundSchema: z.ZodType<
   KubernetesEndpointSubset,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  addresses: z.nullable(
-    z.array(KubernetesEndpointSubsetEndpointAddress$inboundSchema),
-  ).optional(),
-  ports: z.nullable(z.array(KubernetesEndpointSubsetPort$inboundSchema))
-    .optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    addresses: z.nullable(
+      z.array(KubernetesEndpointSubsetEndpointAddress$inboundSchema),
+    ).optional(),
+    ports: z.nullable(z.array(KubernetesEndpointSubsetPort$inboundSchema))
+      .optional(),
+  })
+);
 
 export function kubernetesEndpointSubsetFromJSON(
   jsonString: string,

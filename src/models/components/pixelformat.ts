@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -59,33 +59,35 @@ export const PixelFormat$inboundSchema: z.ZodType<
   PixelFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  big_endian: z.boolean().optional(),
-  bits_per_pixel: z.number().int().optional(),
-  blue_max: z.number().int().optional(),
-  blue_shift: z.number().int().optional(),
-  depth: z.number().int().optional(),
-  green_max: z.number().int().optional(),
-  green_shift: z.number().int().optional(),
-  padding1: z.number().int().optional(),
-  padding2: z.number().int().optional(),
-  padding3: z.number().int().optional(),
-  red_max: z.number().int().optional(),
-  red_shift: z.number().int().optional(),
-  true_color: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "big_endian": "bigEndian",
-    "bits_per_pixel": "bitsPerPixel",
-    "blue_max": "blueMax",
-    "blue_shift": "blueShift",
-    "green_max": "greenMax",
-    "green_shift": "greenShift",
-    "red_max": "redMax",
-    "red_shift": "redShift",
-    "true_color": "trueColor",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    big_endian: z.boolean().optional(),
+    bits_per_pixel: z.number().int().optional(),
+    blue_max: z.number().int().optional(),
+    blue_shift: z.number().int().optional(),
+    depth: z.number().int().optional(),
+    green_max: z.number().int().optional(),
+    green_shift: z.number().int().optional(),
+    padding1: z.number().int().optional(),
+    padding2: z.number().int().optional(),
+    padding3: z.number().int().optional(),
+    red_max: z.number().int().optional(),
+    red_shift: z.number().int().optional(),
+    true_color: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "big_endian": "bigEndian",
+      "bits_per_pixel": "bitsPerPixel",
+      "blue_max": "blueMax",
+      "blue_shift": "blueShift",
+      "green_max": "greenMax",
+      "green_shift": "greenShift",
+      "red_max": "redMax",
+      "red_shift": "redShift",
+      "true_color": "trueColor",
+    });
+  })
+);
 
 export function pixelFormatFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,31 +28,33 @@ export const IcapOptionsResponse$inboundSchema: z.ZodType<
   IcapOptionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  allow_204: z.boolean().optional(),
-  icap_version: z.string().optional(),
-  istag: z.string().optional(),
-  max_connections: z.number().int().optional(),
-  methods: z.nullable(z.array(z.string())).optional(),
-  options_ttl: z.number().int().optional(),
-  preview: z.number().int().optional(),
-  server_header: z.string().optional(),
-  service: z.string().optional(),
-  service_id: z.string().optional(),
-  status_code: z.number().int().optional(),
-  status_text: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "allow_204": "allow204",
-    "icap_version": "icapVersion",
-    "max_connections": "maxConnections",
-    "options_ttl": "optionsTtl",
-    "server_header": "serverHeader",
-    "service_id": "serviceId",
-    "status_code": "statusCode",
-    "status_text": "statusText",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    allow_204: z.boolean().optional(),
+    icap_version: z.string().optional(),
+    istag: z.string().optional(),
+    max_connections: z.number().int().optional(),
+    methods: z.nullable(z.array(z.string())).optional(),
+    options_ttl: z.number().int().optional(),
+    preview: z.number().int().optional(),
+    server_header: z.string().optional(),
+    service: z.string().optional(),
+    service_id: z.string().optional(),
+    status_code: z.number().int().optional(),
+    status_text: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "allow_204": "allow204",
+      "icap_version": "icapVersion",
+      "max_connections": "maxConnections",
+      "options_ttl": "optionsTtl",
+      "server_header": "serverHeader",
+      "service_id": "serviceId",
+      "status_code": "statusCode",
+      "status_text": "statusText",
+    });
+  })
+);
 
 export function icapOptionsResponseFromJSON(
   jsonString: string,

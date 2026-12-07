@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { MemberCounts, MemberCounts$inboundSchema } from "./membercounts.js";
@@ -43,20 +43,23 @@ export const OrganizationDetails$inboundSchema: z.ZodType<
   OrganizationDetails,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  member_counts: MemberCounts$inboundSchema.optional(),
-  modules: z.array(OrganizationModule$inboundSchema).optional(),
-  name: z.string(),
-  preferences: OrganizationPreferences$inboundSchema.optional(),
-  uid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "created_at": "createdAt",
-    "member_counts": "memberCounts",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    member_counts: MemberCounts$inboundSchema.optional(),
+    modules: z.array(OrganizationModule$inboundSchema).optional(),
+    name: z.string(),
+    preferences: OrganizationPreferences$inboundSchema.optional(),
+    uid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "created_at": "createdAt",
+      "member_counts": "memberCounts",
+    });
+  })
+);
 
 export function organizationDetailsFromJSON(
   jsonString: string,

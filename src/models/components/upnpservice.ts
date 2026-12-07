@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,21 +21,23 @@ export const UpnpService$inboundSchema: z.ZodType<
   UpnpService,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  control_url: z.string().optional(),
-  event_sub_url: z.string().optional(),
-  scpd_url: z.string().optional(),
-  service_id: z.string().optional(),
-  service_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "control_url": "controlUrl",
-    "event_sub_url": "eventSubUrl",
-    "scpd_url": "scpdUrl",
-    "service_id": "serviceId",
-    "service_type": "serviceType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    control_url: z.string().optional(),
+    event_sub_url: z.string().optional(),
+    scpd_url: z.string().optional(),
+    service_id: z.string().optional(),
+    service_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "control_url": "controlUrl",
+      "event_sub_url": "eventSubUrl",
+      "scpd_url": "scpdUrl",
+      "service_id": "serviceId",
+      "service_type": "serviceType",
+    });
+  })
+);
 
 export function upnpServiceFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -29,25 +29,27 @@ export const ClickHouseNative$inboundSchema: z.ZodType<
   ClickHouseNative,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  display_name: z.string().optional(),
-  error: ClickHouseNativeError$inboundSchema.optional(),
-  revision: z.number().int().optional(),
-  server_name: z.string().optional(),
-  timezone: z.string().optional(),
-  version: z.string().optional(),
-  version_major: z.number().int().optional(),
-  version_minor: z.number().int().optional(),
-  version_patch: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "display_name": "displayName",
-    "server_name": "serverName",
-    "version_major": "versionMajor",
-    "version_minor": "versionMinor",
-    "version_patch": "versionPatch",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    display_name: z.string().optional(),
+    error: ClickHouseNativeError$inboundSchema.optional(),
+    revision: z.number().int().optional(),
+    server_name: z.string().optional(),
+    timezone: z.string().optional(),
+    version: z.string().optional(),
+    version_major: z.number().int().optional(),
+    version_minor: z.number().int().optional(),
+    version_patch: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "display_name": "displayName",
+      "server_name": "serverName",
+      "version_major": "versionMajor",
+      "version_minor": "versionMinor",
+      "version_patch": "versionPatch",
+    });
+  })
+);
 
 export function clickHouseNativeFromJSON(
   jsonString: string,

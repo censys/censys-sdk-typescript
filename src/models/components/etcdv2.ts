@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Auth, Auth$inboundSchema } from "./auth.js";
@@ -17,16 +17,18 @@ export type EtcdV2 = {
 };
 
 /** @internal */
-export const EtcdV2$inboundSchema: z.ZodType<EtcdV2, z.ZodTypeDef, unknown> = z
-  .object({
-    auth: Auth$inboundSchema.optional(),
-    members: z.nullable(z.array(Members$inboundSchema)).optional(),
-    total_keys: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "total_keys": "totalKeys",
-    });
-  });
+export const EtcdV2$inboundSchema: z.ZodType<EtcdV2, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth: Auth$inboundSchema.optional(),
+      members: z.nullable(z.array(Members$inboundSchema)).optional(),
+      total_keys: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "total_keys": "totalKeys",
+      });
+    })
+  );
 
 export function etcdV2FromJSON(
   jsonString: string,

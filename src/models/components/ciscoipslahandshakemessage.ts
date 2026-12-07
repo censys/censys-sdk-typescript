@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,12 +19,14 @@ export const CiscoIpslaHandshakeMessage$inboundSchema: z.ZodType<
   CiscoIpslaHandshakeMessage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ip: z.string().optional(),
-  length: z.number().int().optional(),
-  port: z.number().int().optional(),
-  type: z.number().int().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ip: z.string().optional(),
+    length: z.number().int().optional(),
+    port: z.number().int().optional(),
+    type: z.number().int().optional(),
+  })
+);
 
 export function ciscoIpslaHandshakeMessageFromJSON(
   jsonString: string,

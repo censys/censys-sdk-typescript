@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,17 +25,19 @@ export const Postgres$inboundSchema: z.ZodType<
   Postgres,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  protocol_error: z.record(z.string()).optional(),
-  startup_error: z.record(z.string()).optional(),
-  supported_versions: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "protocol_error": "protocolError",
-    "startup_error": "startupError",
-    "supported_versions": "supportedVersions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    protocol_error: z.record(z.string()).optional(),
+    startup_error: z.record(z.string()).optional(),
+    supported_versions: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "protocol_error": "protocolError",
+      "startup_error": "startupError",
+      "supported_versions": "supportedVersions",
+    });
+  })
+);
 
 export function postgresFromJSON(
   jsonString: string,

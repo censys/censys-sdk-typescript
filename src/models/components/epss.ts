@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -13,11 +13,13 @@ export type Epss = {
 };
 
 /** @internal */
-export const Epss$inboundSchema: z.ZodType<Epss, z.ZodTypeDef, unknown> = z
-  .object({
-    percentile: z.number().optional(),
-    score: z.number().optional(),
-  });
+export const Epss$inboundSchema: z.ZodType<Epss, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      percentile: z.number().optional(),
+      score: z.number().optional(),
+    })
+  );
 
 export function epssFromJSON(
   jsonString: string,

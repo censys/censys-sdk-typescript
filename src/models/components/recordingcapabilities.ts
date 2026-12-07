@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,25 +24,27 @@ export const RecordingCapabilities$inboundSchema: z.ZodType<
   RecordingCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  dynamic_recordings: z.boolean().optional(),
-  dynamic_tracks: z.boolean().optional(),
-  encoding: z.string().optional(),
-  max_rate: z.number().int().optional(),
-  max_recordings: z.number().int().optional(),
-  max_recordings_job: z.number().int().optional(),
-  max_total_rate: z.number().int().optional(),
-  options: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "dynamic_recordings": "dynamicRecordings",
-    "dynamic_tracks": "dynamicTracks",
-    "max_rate": "maxRate",
-    "max_recordings": "maxRecordings",
-    "max_recordings_job": "maxRecordingsJob",
-    "max_total_rate": "maxTotalRate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dynamic_recordings: z.boolean().optional(),
+    dynamic_tracks: z.boolean().optional(),
+    encoding: z.string().optional(),
+    max_rate: z.number().int().optional(),
+    max_recordings: z.number().int().optional(),
+    max_recordings_job: z.number().int().optional(),
+    max_total_rate: z.number().int().optional(),
+    options: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "dynamic_recordings": "dynamicRecordings",
+      "dynamic_tracks": "dynamicTracks",
+      "max_rate": "maxRate",
+      "max_recordings": "maxRecordings",
+      "max_recordings_job": "maxRecordingsJob",
+      "max_total_rate": "maxTotalRate",
+    });
+  })
+);
 
 export function recordingCapabilitiesFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,10 +21,12 @@ export const QcStatements$inboundSchema: z.ZodType<
   QcStatements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ids: z.nullable(z.array(z.string())).optional(),
-  parsed: QcStatementsParsedStatements$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ids: z.nullable(z.array(z.string())).optional(),
+    parsed: QcStatementsParsedStatements$inboundSchema.optional(),
+  })
+);
 
 export function qcStatementsFromJSON(
   jsonString: string,

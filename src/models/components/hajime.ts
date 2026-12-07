@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -13,14 +13,16 @@ export type Hajime = {
 };
 
 /** @internal */
-export const Hajime$inboundSchema: z.ZodType<Hajime, z.ZodTypeDef, unknown> = z
-  .object({
-    public_key: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "public_key": "publicKey",
-    });
-  });
+export const Hajime$inboundSchema: z.ZodType<Hajime, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      public_key: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "public_key": "publicKey",
+      });
+    })
+  );
 
 export function hajimeFromJSON(
   jsonString: string,

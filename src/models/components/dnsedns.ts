@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -16,12 +16,14 @@ export type DnsEDns = {
 
 /** @internal */
 export const DnsEDns$inboundSchema: z.ZodType<DnsEDns, z.ZodTypeDef, unknown> =
-  z.object({
-    do: z.boolean().optional(),
-    options: z.nullable(z.array(z.string())).optional(),
-    udp: z.number().int().optional(),
-    version: z.number().int().optional(),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      do: z.boolean().optional(),
+      options: z.nullable(z.array(z.string())).optional(),
+      udp: z.number().int().optional(),
+      version: z.number().int().optional(),
+    })
+  );
 
 export function dnsEDnsFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -36,18 +36,20 @@ export const IpmiCommandPayloadPackedNetFnNetFn$inboundSchema: z.ZodType<
   IpmiCommandPayloadPackedNetFnNetFn,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  is_request: z.boolean().optional(),
-  is_response: z.boolean().optional(),
-  name: z.string().optional(),
-  raw: z.number().int().optional(),
-  value: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "is_request": "isRequest",
-    "is_response": "isResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    is_request: z.boolean().optional(),
+    is_response: z.boolean().optional(),
+    name: z.string().optional(),
+    raw: z.number().int().optional(),
+    value: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "is_request": "isRequest",
+      "is_response": "isResponse",
+    });
+  })
+);
 
 export function ipmiCommandPayloadPackedNetFnNetFnFromJSON(
   jsonString: string,

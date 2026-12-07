@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,20 +40,24 @@ export const ServiceOnHostRange$inboundSchema: z.ZodType<
   ServiceOnHostRange,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  end_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ip: z.string(),
-  port: z.string(),
-  protocol: z.string(),
-  start_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  transport_protocol: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "end_time": "endTime",
-    "start_time": "startTime",
-    "transport_protocol": "transportProtocol",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    end_time: z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ip: z.string(),
+    port: z.string(),
+    protocol: z.string(),
+    start_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    transport_protocol: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "end_time": "endTime",
+      "start_time": "startTime",
+      "transport_protocol": "transportProtocol",
+    });
+  })
+);
 
 export function serviceOnHostRangeFromJSON(
   jsonString: string,

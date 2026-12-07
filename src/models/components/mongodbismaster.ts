@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,27 +24,29 @@ export const MongodbIsMaster$inboundSchema: z.ZodType<
   MongodbIsMaster,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  is_master: z.boolean().optional(),
-  logical_session_timeout_minutes: z.number().int().optional(),
-  max_bson_object_size: z.number().int().optional(),
-  max_message_size_bytes: z.number().int().optional(),
-  max_wire_version: z.number().int().optional(),
-  max_write_batch_size: z.number().int().optional(),
-  min_wire_version: z.number().int().optional(),
-  read_only: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "is_master": "isMaster",
-    "logical_session_timeout_minutes": "logicalSessionTimeoutMinutes",
-    "max_bson_object_size": "maxBsonObjectSize",
-    "max_message_size_bytes": "maxMessageSizeBytes",
-    "max_wire_version": "maxWireVersion",
-    "max_write_batch_size": "maxWriteBatchSize",
-    "min_wire_version": "minWireVersion",
-    "read_only": "readOnly",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    is_master: z.boolean().optional(),
+    logical_session_timeout_minutes: z.number().int().optional(),
+    max_bson_object_size: z.number().int().optional(),
+    max_message_size_bytes: z.number().int().optional(),
+    max_wire_version: z.number().int().optional(),
+    max_write_batch_size: z.number().int().optional(),
+    min_wire_version: z.number().int().optional(),
+    read_only: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "is_master": "isMaster",
+      "logical_session_timeout_minutes": "logicalSessionTimeoutMinutes",
+      "max_bson_object_size": "maxBsonObjectSize",
+      "max_message_size_bytes": "maxMessageSizeBytes",
+      "max_wire_version": "maxWireVersion",
+      "max_write_batch_size": "maxWriteBatchSize",
+      "min_wire_version": "minWireVersion",
+      "read_only": "readOnly",
+    });
+  })
+);
 
 export function mongodbIsMasterFromJSON(
   jsonString: string,

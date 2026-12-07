@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -22,20 +22,22 @@ export const StunTurnAllocateErrorResponse$inboundSchema: z.ZodType<
   StunTurnAllocateErrorResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_code: z.number().int().optional(),
-  error_reason: z.string().optional(),
-  has_fingerprint: z.boolean().optional(),
-  nonce: z.string().optional(),
-  realm: z.string().optional(),
-  software: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_code": "errorCode",
-    "error_reason": "errorReason",
-    "has_fingerprint": "hasFingerprint",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_code: z.number().int().optional(),
+    error_reason: z.string().optional(),
+    has_fingerprint: z.boolean().optional(),
+    nonce: z.string().optional(),
+    realm: z.string().optional(),
+    software: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_code": "errorCode",
+      "error_reason": "errorReason",
+      "has_fingerprint": "hasFingerprint",
+    });
+  })
+);
 
 export function stunTurnAllocateErrorResponseFromJSON(
   jsonString: string,

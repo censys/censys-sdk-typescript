@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Peer, Peer$inboundSchema } from "./peer.js";
@@ -24,24 +24,26 @@ export const RipplePeerResults$inboundSchema: z.ZodType<
   RipplePeerResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build_version: z.string().optional(),
-  peer_crawler_response_version: z.number().int().optional(),
-  peers: z.nullable(z.array(Peer$inboundSchema)).optional(),
-  pubkey_node: z.string().optional(),
-  publisher_list: z.nullable(z.array(z.string())).optional(),
-  server_state: z.string().optional(),
-  validator_sites: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "build_version": "buildVersion",
-    "peer_crawler_response_version": "peerCrawlerResponseVersion",
-    "pubkey_node": "pubkeyNode",
-    "publisher_list": "publisherList",
-    "server_state": "serverState",
-    "validator_sites": "validatorSites",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build_version: z.string().optional(),
+    peer_crawler_response_version: z.number().int().optional(),
+    peers: z.nullable(z.array(Peer$inboundSchema)).optional(),
+    pubkey_node: z.string().optional(),
+    publisher_list: z.nullable(z.array(z.string())).optional(),
+    server_state: z.string().optional(),
+    validator_sites: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "build_version": "buildVersion",
+      "peer_crawler_response_version": "peerCrawlerResponseVersion",
+      "pubkey_node": "pubkeyNode",
+      "publisher_list": "publisherList",
+      "server_state": "serverState",
+      "validator_sites": "validatorSites",
+    });
+  })
+);
 
 export function ripplePeerResultsFromJSON(
   jsonString: string,

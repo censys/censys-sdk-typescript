@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,15 +19,17 @@ export const Influxdb$inboundSchema: z.ZodType<
   Influxdb,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  build: z.string().optional(),
-  setup_allowed: z.boolean().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "setup_allowed": "setupAllowed",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    build: z.string().optional(),
+    setup_allowed: z.boolean().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "setup_allowed": "setupAllowed",
+    });
+  })
+);
 
 export function influxdbFromJSON(
   jsonString: string,

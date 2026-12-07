@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -56,8 +56,8 @@ export type V3AccountmanagementOrgCreditsUsageResponse = {
 };
 
 /** @internal */
-export const Granularity$outboundSchema: z.ZodNativeEnum<typeof Granularity> = z
-  .nativeEnum(Granularity);
+export const Granularity$outboundSchema: z.ZodNativeEnum<typeof Granularity> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Granularity));
 
 /** @internal */
 export type V3AccountmanagementOrgCreditsUsageRequest$Outbound = {
@@ -75,21 +75,23 @@ export const V3AccountmanagementOrgCreditsUsageRequest$outboundSchema:
     V3AccountmanagementOrgCreditsUsageRequest$Outbound,
     z.ZodTypeDef,
     V3AccountmanagementOrgCreditsUsageRequest
-  > = z.object({
-    organizationId: z.string(),
-    date: z.string().optional(),
-    startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-    endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-    granularity: Granularity$outboundSchema.default("daily"),
-    includeConsumerBreakdown: z.boolean().default(false),
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      startDate: "start_date",
-      endDate: "end_date",
-      includeConsumerBreakdown: "include_consumer_breakdown",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string(),
+      date: z.string().optional(),
+      startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+      endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+      granularity: Granularity$outboundSchema.default("daily"),
+      includeConsumerBreakdown: z.boolean().default(false),
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        startDate: "start_date",
+        endDate: "end_date",
+        includeConsumerBreakdown: "include_consumer_breakdown",
+      });
+    })
+  );
 
 export function v3AccountmanagementOrgCreditsUsageRequestToJSON(
   v3AccountmanagementOrgCreditsUsageRequest:
@@ -105,15 +107,17 @@ export function v3AccountmanagementOrgCreditsUsageRequestToJSON(
 /** @internal */
 export const V3AccountmanagementOrgCreditsUsageResponse$inboundSchema:
   z.ZodType<V3AccountmanagementOrgCreditsUsageResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      Headers: z.record(z.array(z.string())).default({}),
-      Result: components.ResponseEnvelopeCreditUsageReport$inboundSchema,
-    }).transform((v) => {
-      return remap$(v, {
-        "Headers": "headers",
-        "Result": "result",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        Headers: z.record(z.array(z.string())).default({}),
+        Result: components.ResponseEnvelopeCreditUsageReport$inboundSchema,
+      }).transform((v) => {
+        return remap$(v, {
+          "Headers": "headers",
+          "Result": "result",
+        });
+      })
+    );
 
 export function v3AccountmanagementOrgCreditsUsageResponseFromJSON(
   jsonString: string,

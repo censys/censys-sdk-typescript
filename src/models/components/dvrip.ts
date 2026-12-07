@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,34 +28,36 @@ export type DvrIp = {
 };
 
 /** @internal */
-export const DvrIp$inboundSchema: z.ZodType<DvrIp, z.ZodTypeDef, unknown> = z
-  .object({
-    access_url: z.string().optional(),
-    function_capability: z.string().optional(),
-    function_list: z.string().optional(),
-    hard_drive: z.string().optional(),
-    language_support: z.string().optional(),
-    network_status: z.string().optional(),
-    oem_info: z.string().optional(),
-    partition_capability: DvrIpPartitionCapability$inboundSchema.optional(),
-    serial: z.string().optional(),
-    split_screen_capability: z.string().optional(),
-    version: z.string().optional(),
-    wireless_alarm_capability: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "access_url": "accessUrl",
-      "function_capability": "functionCapability",
-      "function_list": "functionList",
-      "hard_drive": "hardDrive",
-      "language_support": "languageSupport",
-      "network_status": "networkStatus",
-      "oem_info": "oemInfo",
-      "partition_capability": "partitionCapability",
-      "split_screen_capability": "splitScreenCapability",
-      "wireless_alarm_capability": "wirelessAlarmCapability",
-    });
-  });
+export const DvrIp$inboundSchema: z.ZodType<DvrIp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      access_url: z.string().optional(),
+      function_capability: z.string().optional(),
+      function_list: z.string().optional(),
+      hard_drive: z.string().optional(),
+      language_support: z.string().optional(),
+      network_status: z.string().optional(),
+      oem_info: z.string().optional(),
+      partition_capability: DvrIpPartitionCapability$inboundSchema.optional(),
+      serial: z.string().optional(),
+      split_screen_capability: z.string().optional(),
+      version: z.string().optional(),
+      wireless_alarm_capability: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "access_url": "accessUrl",
+        "function_capability": "functionCapability",
+        "function_list": "functionList",
+        "hard_drive": "hardDrive",
+        "language_support": "languageSupport",
+        "network_status": "networkStatus",
+        "oem_info": "oemInfo",
+        "partition_capability": "partitionCapability",
+        "split_screen_capability": "splitScreenCapability",
+        "wireless_alarm_capability": "wirelessAlarmCapability",
+      });
+    })
+  );
 
 export function dvrIpFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -19,16 +19,19 @@ export type Ntrip = {
 };
 
 /** @internal */
-export const Ntrip$inboundSchema: z.ZodType<Ntrip, z.ZodTypeDef, unknown> = z
-  .object({
-    data_streams: z.nullable(z.array(NtripDataStream$inboundSchema)).optional(),
-    server: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "data_streams": "dataStreams",
-    });
-  });
+export const Ntrip$inboundSchema: z.ZodType<Ntrip, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      data_streams: z.nullable(z.array(NtripDataStream$inboundSchema))
+        .optional(),
+      server: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "data_streams": "dataStreams",
+      });
+    })
+  );
 
 export function ntripFromJSON(
   jsonString: string,

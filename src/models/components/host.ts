@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Attribute, Attribute$inboundSchema } from "./attribute.js";
@@ -46,30 +46,32 @@ export type Host = {
 };
 
 /** @internal */
-export const Host$inboundSchema: z.ZodType<Host, z.ZodTypeDef, unknown> = z
-  .object({
-    autonomous_system: Routing$inboundSchema.optional(),
-    dns: HostDns$inboundSchema.optional(),
-    greynoise: Greynoise$inboundSchema.optional(),
-    hardware: Attribute$inboundSchema.optional(),
-    ip: z.string().optional(),
-    labels: z.nullable(z.array(Label$inboundSchema)).optional(),
-    location: Location$inboundSchema.optional(),
-    network: z.nullable(z.array(NetworkClassification$inboundSchema))
-      .optional(),
-    operating_system: Attribute$inboundSchema.optional(),
-    privacy: z.nullable(z.array(Privacy$inboundSchema)).optional(),
-    reputation: Reputation$inboundSchema.optional(),
-    service_count: z.number().int().optional(),
-    services: z.nullable(z.array(Service$inboundSchema)).optional(),
-    whois: Whois$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "autonomous_system": "autonomousSystem",
-      "operating_system": "operatingSystem",
-      "service_count": "serviceCount",
-    });
-  });
+export const Host$inboundSchema: z.ZodType<Host, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      autonomous_system: Routing$inboundSchema.optional(),
+      dns: HostDns$inboundSchema.optional(),
+      greynoise: Greynoise$inboundSchema.optional(),
+      hardware: Attribute$inboundSchema.optional(),
+      ip: z.string().optional(),
+      labels: z.nullable(z.array(Label$inboundSchema)).optional(),
+      location: Location$inboundSchema.optional(),
+      network: z.nullable(z.array(NetworkClassification$inboundSchema))
+        .optional(),
+      operating_system: Attribute$inboundSchema.optional(),
+      privacy: z.nullable(z.array(Privacy$inboundSchema)).optional(),
+      reputation: Reputation$inboundSchema.optional(),
+      service_count: z.number().int().optional(),
+      services: z.nullable(z.array(Service$inboundSchema)).optional(),
+      whois: Whois$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "autonomous_system": "autonomousSystem",
+        "operating_system": "operatingSystem",
+        "service_count": "serviceCount",
+      });
+    })
+  );
 
 export function hostFromJSON(
   jsonString: string,

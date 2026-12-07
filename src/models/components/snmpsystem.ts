@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -45,20 +45,22 @@ export const SnmpSystem$inboundSchema: z.ZodType<
   SnmpSystem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contact: z.string().optional(),
-  desc: z.string().optional(),
-  init_time: z.number().int().optional(),
-  location: z.string().optional(),
-  name: z.string().optional(),
-  object_id: z.string().optional(),
-  services: SnmpSystemServices$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "init_time": "initTime",
-    "object_id": "objectId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contact: z.string().optional(),
+    desc: z.string().optional(),
+    init_time: z.number().int().optional(),
+    location: z.string().optional(),
+    name: z.string().optional(),
+    object_id: z.string().optional(),
+    services: SnmpSystemServices$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "init_time": "initTime",
+      "object_id": "objectId",
+    });
+  })
+);
 
 export function snmpSystemFromJSON(
   jsonString: string,

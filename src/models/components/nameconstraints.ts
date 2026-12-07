@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -82,47 +82,50 @@ export const NameConstraints$inboundSchema: z.ZodType<
   NameConstraints,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  critical: z.boolean().optional(),
-  excluded_directory_names: z.nullable(z.array(DistinguishedName$inboundSchema))
-    .optional(),
-  excluded_edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema))
-    .optional(),
-  excluded_email_addresses: z.nullable(z.array(z.string())).optional(),
-  excluded_ip_addresses: z.nullable(z.array(GeneralSubtreeIp$inboundSchema))
-    .optional(),
-  excluded_names: z.nullable(z.array(z.string())).optional(),
-  excluded_registered_ids: z.nullable(z.array(z.string())).optional(),
-  excluded_uris: z.nullable(z.array(z.string())).optional(),
-  permitted_directory_names: z.nullable(
-    z.array(DistinguishedName$inboundSchema),
-  ).optional(),
-  permitted_edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema))
-    .optional(),
-  permitted_email_addresses: z.nullable(z.array(z.string())).optional(),
-  permitted_ip_addresses: z.nullable(z.array(GeneralSubtreeIp$inboundSchema))
-    .optional(),
-  permitted_names: z.nullable(z.array(z.string())).optional(),
-  permitted_registered_ids: z.nullable(z.array(z.string())).optional(),
-  permitted_uris: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "excluded_directory_names": "excludedDirectoryNames",
-    "excluded_edi_party_names": "excludedEdiPartyNames",
-    "excluded_email_addresses": "excludedEmailAddresses",
-    "excluded_ip_addresses": "excludedIpAddresses",
-    "excluded_names": "excludedNames",
-    "excluded_registered_ids": "excludedRegisteredIds",
-    "excluded_uris": "excludedUris",
-    "permitted_directory_names": "permittedDirectoryNames",
-    "permitted_edi_party_names": "permittedEdiPartyNames",
-    "permitted_email_addresses": "permittedEmailAddresses",
-    "permitted_ip_addresses": "permittedIpAddresses",
-    "permitted_names": "permittedNames",
-    "permitted_registered_ids": "permittedRegisteredIds",
-    "permitted_uris": "permittedUris",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    critical: z.boolean().optional(),
+    excluded_directory_names: z.nullable(
+      z.array(DistinguishedName$inboundSchema),
+    ).optional(),
+    excluded_edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema))
+      .optional(),
+    excluded_email_addresses: z.nullable(z.array(z.string())).optional(),
+    excluded_ip_addresses: z.nullable(z.array(GeneralSubtreeIp$inboundSchema))
+      .optional(),
+    excluded_names: z.nullable(z.array(z.string())).optional(),
+    excluded_registered_ids: z.nullable(z.array(z.string())).optional(),
+    excluded_uris: z.nullable(z.array(z.string())).optional(),
+    permitted_directory_names: z.nullable(
+      z.array(DistinguishedName$inboundSchema),
+    ).optional(),
+    permitted_edi_party_names: z.nullable(z.array(EdiPartyName$inboundSchema))
+      .optional(),
+    permitted_email_addresses: z.nullable(z.array(z.string())).optional(),
+    permitted_ip_addresses: z.nullable(z.array(GeneralSubtreeIp$inboundSchema))
+      .optional(),
+    permitted_names: z.nullable(z.array(z.string())).optional(),
+    permitted_registered_ids: z.nullable(z.array(z.string())).optional(),
+    permitted_uris: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "excluded_directory_names": "excludedDirectoryNames",
+      "excluded_edi_party_names": "excludedEdiPartyNames",
+      "excluded_email_addresses": "excludedEmailAddresses",
+      "excluded_ip_addresses": "excludedIpAddresses",
+      "excluded_names": "excludedNames",
+      "excluded_registered_ids": "excludedRegisteredIds",
+      "excluded_uris": "excludedUris",
+      "permitted_directory_names": "permittedDirectoryNames",
+      "permitted_edi_party_names": "permittedEdiPartyNames",
+      "permitted_email_addresses": "permittedEmailAddresses",
+      "permitted_ip_addresses": "permittedIpAddresses",
+      "permitted_names": "permittedNames",
+      "permitted_registered_ids": "permittedRegisteredIds",
+      "permitted_uris": "permittedUris",
+    });
+  })
+);
 
 export function nameConstraintsFromJSON(
   jsonString: string,

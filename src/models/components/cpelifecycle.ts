@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -19,17 +19,19 @@ export const CPELifeCycle$inboundSchema: z.ZodType<
   CPELifeCycle,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  end_of_life: z.boolean().optional(),
-  end_of_life_date: z.string().optional(),
-  release_date: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "end_of_life": "endOfLife",
-    "end_of_life_date": "endOfLifeDate",
-    "release_date": "releaseDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    end_of_life: z.boolean().optional(),
+    end_of_life_date: z.string().optional(),
+    release_date: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "end_of_life": "endOfLife",
+      "end_of_life_date": "endOfLifeDate",
+      "release_date": "releaseDate",
+    });
+  })
+);
 
 export function cpeLifeCycleFromJSON(
   jsonString: string,

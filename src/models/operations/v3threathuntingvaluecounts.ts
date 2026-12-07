@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -37,16 +37,18 @@ export const V3ThreathuntingValueCountsRequest$outboundSchema: z.ZodType<
   V3ThreathuntingValueCountsRequest$Outbound,
   z.ZodTypeDef,
   V3ThreathuntingValueCountsRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  searchValueCountsInputBody:
-    components.SearchValueCountsInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    searchValueCountsInputBody: "SearchValueCountsInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    searchValueCountsInputBody:
+      components.SearchValueCountsInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      searchValueCountsInputBody: "SearchValueCountsInputBody",
+    });
+  })
+);
 
 export function v3ThreathuntingValueCountsRequestToJSON(
   v3ThreathuntingValueCountsRequest: V3ThreathuntingValueCountsRequest,
@@ -63,15 +65,17 @@ export const V3ThreathuntingValueCountsResponse$inboundSchema: z.ZodType<
   V3ThreathuntingValueCountsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeValueCountsResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeValueCountsResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3ThreathuntingValueCountsResponseFromJSON(
   jsonString: string,

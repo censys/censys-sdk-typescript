@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,17 +18,19 @@ export type ElfFile = {
 
 /** @internal */
 export const ElfFile$inboundSchema: z.ZodType<ElfFile, z.ZodTypeDef, unknown> =
-  z.object({
-    class: z.string().optional(),
-    data: z.string().optional(),
-    machine: z.string().optional(),
-    os_abi: z.string().optional(),
-    type: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "os_abi": "osAbi",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      class: z.string().optional(),
+      data: z.string().optional(),
+      machine: z.string().optional(),
+      os_abi: z.string().optional(),
+      type: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "os_abi": "osAbi",
+      });
+    })
+  );
 
 export function elfFileFromJSON(
   jsonString: string,

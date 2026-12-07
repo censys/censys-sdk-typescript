@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,13 +21,15 @@ export const MoneroP2P$inboundSchema: z.ZodType<
   MoneroP2P,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ping_response: MoneroP2PPingResponse$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ping_response": "pingResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ping_response: MoneroP2PPingResponse$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ping_response": "pingResponse",
+    });
+  })
+);
 
 export function moneroP2PFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,15 +28,17 @@ export const NetworkLog$inboundSchema: z.ZodType<
   NetworkLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  har_handle: z.string().optional(),
-  resources: z.nullable(z.array(NetworkLogResourceInfo$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "har_handle": "harHandle",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    har_handle: z.string().optional(),
+    resources: z.nullable(z.array(NetworkLogResourceInfo$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "har_handle": "harHandle",
+    });
+  })
+);
 
 export function networkLogFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -22,18 +22,20 @@ export type Ser2Net = {
 
 /** @internal */
 export const Ser2Net$inboundSchema: z.ZodType<Ser2Net, z.ZodTypeDef, unknown> =
-  z.object({
-    device: z.string().optional(),
-    os: z.string().optional(),
-    serial_parameters: Ser2NetSerialParameters$inboundSchema.optional(),
-    software: z.string().optional(),
-    software_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "serial_parameters": "serialParameters",
-      "software_version": "softwareVersion",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      device: z.string().optional(),
+      os: z.string().optional(),
+      serial_parameters: Ser2NetSerialParameters$inboundSchema.optional(),
+      software: z.string().optional(),
+      software_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "serial_parameters": "serialParameters",
+        "software_version": "softwareVersion",
+      });
+    })
+  );
 
 export function ser2NetFromJSON(
   jsonString: string,

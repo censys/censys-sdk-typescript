@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type BulkDeleteTagAssignmentsInputBody = {
   /**
@@ -27,15 +28,17 @@ export const BulkDeleteTagAssignmentsInputBody$outboundSchema: z.ZodType<
   BulkDeleteTagAssignmentsInputBody$Outbound,
   z.ZodTypeDef,
   BulkDeleteTagAssignmentsInputBody
-> = z.object({
-  createdAfter: z.date().transform(v => v.toISOString()).optional(),
-  createdBefore: z.date().transform(v => v.toISOString()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    createdAfter: "created_after",
-    createdBefore: "created_before",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    createdAfter: z.date().transform(v => v.toISOString()).optional(),
+    createdBefore: z.date().transform(v => v.toISOString()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      createdAfter: "created_after",
+      createdBefore: "created_before",
+    });
+  })
+);
 
 export function bulkDeleteTagAssignmentsInputBodyToJSON(
   bulkDeleteTagAssignmentsInputBody: BulkDeleteTagAssignmentsInputBody,

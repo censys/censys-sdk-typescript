@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -68,52 +68,58 @@ export const CollectionPrivacy$inboundSchema: z.ZodType<
   CollectionPrivacy,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CollectionPrivacy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CollectionPrivacy)
+);
 
 /** @internal */
 export const CollectionStatus$inboundSchema: z.ZodType<
   CollectionStatus,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(CollectionStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CollectionStatus)
+);
 
 /** @internal */
 export const StatusReason$inboundSchema: z.ZodType<
   StatusReason,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(StatusReason);
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(StatusReason));
 
 /** @internal */
 export const Collection$inboundSchema: z.ZodType<
   Collection,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  added_assets_24_hours: z.number().int(),
-  create_time: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  created_by: z.string().optional(),
-  description: z.string(),
-  id: z.string(),
-  name: z.string(),
-  privacy: CollectionPrivacy$inboundSchema,
-  query: z.string(),
-  removed_assets_24_hours: z.number().int(),
-  status: CollectionStatus$inboundSchema,
-  status_reason: z.nullable(StatusReason$inboundSchema),
-  total_assets: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "added_assets_24_hours": "addedAssets24Hours",
-    "create_time": "createTime",
-    "created_by": "createdBy",
-    "removed_assets_24_hours": "removedAssets24Hours",
-    "status_reason": "statusReason",
-    "total_assets": "totalAssets",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    added_assets_24_hours: z.number().int(),
+    create_time: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    created_by: z.string().optional(),
+    description: z.string(),
+    id: z.string(),
+    name: z.string(),
+    privacy: CollectionPrivacy$inboundSchema,
+    query: z.string(),
+    removed_assets_24_hours: z.number().int(),
+    status: CollectionStatus$inboundSchema,
+    status_reason: z.nullable(StatusReason$inboundSchema),
+    total_assets: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "added_assets_24_hours": "addedAssets24Hours",
+      "create_time": "createTime",
+      "created_by": "createdBy",
+      "removed_assets_24_hours": "removedAssets24Hours",
+      "status_reason": "statusReason",
+      "total_assets": "totalAssets",
+    });
+  })
+);
 
 export function collectionFromJSON(
   jsonString: string,

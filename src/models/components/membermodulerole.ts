@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,17 +32,19 @@ export const MemberModuleRole$inboundSchema: z.ZodType<
   MemberModuleRole,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  module: z.string(),
-  module_display_name: z.string(),
-  role: z.string(),
-  role_display_name: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "module_display_name": "moduleDisplayName",
-    "role_display_name": "roleDisplayName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    module: z.string(),
+    module_display_name: z.string(),
+    role: z.string(),
+    role_display_name: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "module_display_name": "moduleDisplayName",
+      "role_display_name": "roleDisplayName",
+    });
+  })
+);
 
 export function memberModuleRoleFromJSON(
   jsonString: string,

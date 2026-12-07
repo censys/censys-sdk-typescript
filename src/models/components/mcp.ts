@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { McpPrompt, McpPrompt$inboundSchema } from "./mcpprompt.js";
@@ -21,21 +21,23 @@ export type Mcp = {
 };
 
 /** @internal */
-export const Mcp$inboundSchema: z.ZodType<Mcp, z.ZodTypeDef, unknown> = z
-  .object({
-    prompts: z.nullable(z.array(McpPrompt$inboundSchema)).optional(),
-    protocol_version: z.string().optional(),
-    resources: z.nullable(z.array(McpResource$inboundSchema)).optional(),
-    server_name: z.string().optional(),
-    server_version: z.string().optional(),
-    tools: z.nullable(z.array(McpTool$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "protocol_version": "protocolVersion",
-      "server_name": "serverName",
-      "server_version": "serverVersion",
-    });
-  });
+export const Mcp$inboundSchema: z.ZodType<Mcp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      prompts: z.nullable(z.array(McpPrompt$inboundSchema)).optional(),
+      protocol_version: z.string().optional(),
+      resources: z.nullable(z.array(McpResource$inboundSchema)).optional(),
+      server_name: z.string().optional(),
+      server_version: z.string().optional(),
+      tools: z.nullable(z.array(McpTool$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "protocol_version": "protocolVersion",
+        "server_name": "serverName",
+        "server_version": "serverVersion",
+      });
+    })
+  );
 
 export function mcpFromJSON(
   jsonString: string,

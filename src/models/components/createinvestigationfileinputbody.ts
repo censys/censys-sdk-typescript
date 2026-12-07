@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -39,8 +40,8 @@ export type CreateInvestigationFileInputBody = {
 };
 
 /** @internal */
-export const ContentType$outboundSchema: z.ZodNativeEnum<typeof ContentType> = z
-  .nativeEnum(ContentType);
+export const ContentType$outboundSchema: z.ZodNativeEnum<typeof ContentType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContentType));
 
 /** @internal */
 export type CreateInvestigationFileInputBody$Outbound = {
@@ -54,16 +55,18 @@ export const CreateInvestigationFileInputBody$outboundSchema: z.ZodType<
   CreateInvestigationFileInputBody$Outbound,
   z.ZodTypeDef,
   CreateInvestigationFileInputBody
-> = z.object({
-  contentType: ContentType$outboundSchema,
-  filename: z.string().optional(),
-  sizeBytes: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    contentType: "content_type",
-    sizeBytes: "size_bytes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contentType: ContentType$outboundSchema,
+    filename: z.string().optional(),
+    sizeBytes: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      contentType: "content_type",
+      sizeBytes: "size_bytes",
+    });
+  })
+);
 
 export function createInvestigationFileInputBodyToJSON(
   createInvestigationFileInputBody: CreateInvestigationFileInputBody,

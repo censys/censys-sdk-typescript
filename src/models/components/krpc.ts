@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -13,14 +13,16 @@ export type Krpc = {
 };
 
 /** @internal */
-export const Krpc$inboundSchema: z.ZodType<Krpc, z.ZodTypeDef, unknown> = z
-  .object({
-    ping_response_id: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "ping_response_id": "pingResponseId",
-    });
-  });
+export const Krpc$inboundSchema: z.ZodType<Krpc, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ping_response_id: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "ping_response_id": "pingResponseId",
+      });
+    })
+  );
 
 export function krpcFromJSON(
   jsonString: string,

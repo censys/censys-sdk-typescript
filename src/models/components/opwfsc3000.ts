@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const OpwFsc3000$inboundSchema: z.ZodType<
   OpwFsc3000,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  site_id: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "site_id": "siteId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    site_id: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "site_id": "siteId",
+    });
+  })
+);
 
 export function opwFsc3000FromJSON(
   jsonString: string,

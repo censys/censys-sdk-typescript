@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,10 +21,12 @@ export const Ventrilo$inboundSchema: z.ZodType<
   Ventrilo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  attributes: z.nullable(z.array(z.string())).optional(),
-  messages: z.nullable(z.array(VentriloMessage$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    attributes: z.nullable(z.array(z.string())).optional(),
+    messages: z.nullable(z.array(VentriloMessage$inboundSchema)).optional(),
+  })
+);
 
 export function ventriloFromJSON(
   jsonString: string,

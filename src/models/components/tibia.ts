@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,23 +20,25 @@ export type Tibia = {
 };
 
 /** @internal */
-export const Tibia$inboundSchema: z.ZodType<Tibia, z.ZodTypeDef, unknown> = z
-  .object({
-    client_version: z.string().optional(),
-    location: z.string().optional(),
-    login_ip: z.string().optional(),
-    login_port: z.string().optional(),
-    name: z.string().optional(),
-    server: z.string().optional(),
-    url: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "client_version": "clientVersion",
-      "login_ip": "loginIp",
-      "login_port": "loginPort",
-    });
-  });
+export const Tibia$inboundSchema: z.ZodType<Tibia, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      client_version: z.string().optional(),
+      location: z.string().optional(),
+      login_ip: z.string().optional(),
+      login_port: z.string().optional(),
+      name: z.string().optional(),
+      server: z.string().optional(),
+      url: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "client_version": "clientVersion",
+        "login_ip": "loginIp",
+        "login_port": "loginPort",
+      });
+    })
+  );
 
 export function tibiaFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { DesktopInfo, DesktopInfo$inboundSchema } from "./desktopinfo.js";
@@ -29,23 +29,25 @@ export type Vnc = {
 };
 
 /** @internal */
-export const Vnc$inboundSchema: z.ZodType<Vnc, z.ZodTypeDef, unknown> = z
-  .object({
-    connection_failed_reason: z.string().optional(),
-    desktop_name: z.string().optional(),
-    pixel_encoding: VncKeyValue$inboundSchema.optional(),
-    screen_info: DesktopInfo$inboundSchema.optional(),
-    security_types: z.nullable(z.array(VncKeyValue$inboundSchema)).optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "connection_failed_reason": "connectionFailedReason",
-      "desktop_name": "desktopName",
-      "pixel_encoding": "pixelEncoding",
-      "screen_info": "screenInfo",
-      "security_types": "securityTypes",
-    });
-  });
+export const Vnc$inboundSchema: z.ZodType<Vnc, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      connection_failed_reason: z.string().optional(),
+      desktop_name: z.string().optional(),
+      pixel_encoding: VncKeyValue$inboundSchema.optional(),
+      screen_info: DesktopInfo$inboundSchema.optional(),
+      security_types: z.nullable(z.array(VncKeyValue$inboundSchema)).optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "connection_failed_reason": "connectionFailedReason",
+        "desktop_name": "desktopName",
+        "pixel_encoding": "pixelEncoding",
+        "screen_info": "screenInfo",
+        "security_types": "securityTypes",
+      });
+    })
+  );
 
 export function vncFromJSON(
   jsonString: string,

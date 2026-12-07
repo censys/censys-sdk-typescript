@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -38,18 +38,20 @@ export const V3AccountmanagementUpdateOrgMemberRequest$outboundSchema:
     V3AccountmanagementUpdateOrgMemberRequest$Outbound,
     z.ZodTypeDef,
     V3AccountmanagementUpdateOrgMemberRequest
-  > = z.object({
-    organizationId: z.string(),
-    userId: z.string(),
-    updateMemberRoleInputBody:
-      components.UpdateMemberRoleInputBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      userId: "user_id",
-      updateMemberRoleInputBody: "UpdateMemberRoleInputBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string(),
+      userId: z.string(),
+      updateMemberRoleInputBody:
+        components.UpdateMemberRoleInputBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        userId: "user_id",
+        updateMemberRoleInputBody: "UpdateMemberRoleInputBody",
+      });
+    })
+  );
 
 export function v3AccountmanagementUpdateOrgMemberRequestToJSON(
   v3AccountmanagementUpdateOrgMemberRequest:
@@ -65,13 +67,15 @@ export function v3AccountmanagementUpdateOrgMemberRequestToJSON(
 /** @internal */
 export const V3AccountmanagementUpdateOrgMemberResponse$inboundSchema:
   z.ZodType<V3AccountmanagementUpdateOrgMemberResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      Headers: z.record(z.array(z.string())).default({}),
-    }).transform((v) => {
-      return remap$(v, {
-        "Headers": "headers",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        Headers: z.record(z.array(z.string())).default({}),
+      }).transform((v) => {
+        return remap$(v, {
+          "Headers": "headers",
+        });
+      })
+    );
 
 export function v3AccountmanagementUpdateOrgMemberResponseFromJSON(
   jsonString: string,

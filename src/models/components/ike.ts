@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { IkeV1, IkeV1$inboundSchema } from "./ikev1.js";
@@ -15,11 +15,13 @@ export type Ike = {
 };
 
 /** @internal */
-export const Ike$inboundSchema: z.ZodType<Ike, z.ZodTypeDef, unknown> = z
-  .object({
-    v1: IkeV1$inboundSchema.optional(),
-    v2: IkeV2$inboundSchema.optional(),
-  });
+export const Ike$inboundSchema: z.ZodType<Ike, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      v1: IkeV1$inboundSchema.optional(),
+      v2: IkeV2$inboundSchema.optional(),
+    })
+  );
 
 export function ikeFromJSON(
   jsonString: string,

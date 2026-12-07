@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -49,29 +49,31 @@ export type Smb = {
 };
 
 /** @internal */
-export const Smb$inboundSchema: z.ZodType<Smb, z.ZodTypeDef, unknown> = z
-  .object({
-    group_name: z.string().optional(),
-    has_ntlm: z.boolean().optional(),
-    native_os: z.string().optional(),
-    negotiation_log: SmbNegotiationLog$inboundSchema.optional(),
-    ntlm: z.string().optional(),
-    session_setup_log: SmbSessionSetupLog$inboundSchema.optional(),
-    smb_capabilities: SmbSmbCapabilities$inboundSchema.optional(),
-    smb_version: SmbSmbVersions$inboundSchema.optional(),
-    smbv1_support: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "group_name": "groupName",
-      "has_ntlm": "hasNtlm",
-      "native_os": "nativeOs",
-      "negotiation_log": "negotiationLog",
-      "session_setup_log": "sessionSetupLog",
-      "smb_capabilities": "smbCapabilities",
-      "smb_version": "smbVersion",
-      "smbv1_support": "smbv1Support",
-    });
-  });
+export const Smb$inboundSchema: z.ZodType<Smb, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      group_name: z.string().optional(),
+      has_ntlm: z.boolean().optional(),
+      native_os: z.string().optional(),
+      negotiation_log: SmbNegotiationLog$inboundSchema.optional(),
+      ntlm: z.string().optional(),
+      session_setup_log: SmbSessionSetupLog$inboundSchema.optional(),
+      smb_capabilities: SmbSmbCapabilities$inboundSchema.optional(),
+      smb_version: SmbSmbVersions$inboundSchema.optional(),
+      smbv1_support: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "group_name": "groupName",
+        "has_ntlm": "hasNtlm",
+        "native_os": "nativeOs",
+        "negotiation_log": "negotiationLog",
+        "session_setup_log": "sessionSetupLog",
+        "smb_capabilities": "smbCapabilities",
+        "smb_version": "smbVersion",
+        "smbv1_support": "smbv1Support",
+      });
+    })
+  );
 
 export function smbFromJSON(
   jsonString: string,

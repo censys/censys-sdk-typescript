@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -31,18 +31,20 @@ export type TlsVersionData = {
 
 /** @internal */
 export const Version$inboundSchema: z.ZodType<Version, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Version);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Version));
 
 /** @internal */
 export const TlsVersionData$inboundSchema: z.ZodType<
   TlsVersionData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ja3s: z.string().optional(),
-  ja4s: z.string().optional(),
-  version: Version$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ja3s: z.string().optional(),
+    ja4s: z.string().optional(),
+    version: Version$inboundSchema.optional(),
+  })
+);
 
 export function tlsVersionDataFromJSON(
   jsonString: string,

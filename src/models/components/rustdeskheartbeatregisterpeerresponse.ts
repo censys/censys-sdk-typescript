@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,13 +17,15 @@ export const RustdeskHeartbeatRegisterPeerResponse$inboundSchema: z.ZodType<
   RustdeskHeartbeatRegisterPeerResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  request_public_key: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "request_public_key": "requestPublicKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    request_public_key: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "request_public_key": "requestPublicKey",
+    });
+  })
+);
 
 export function rustdeskHeartbeatRegisterPeerResponseFromJSON(
   jsonString: string,

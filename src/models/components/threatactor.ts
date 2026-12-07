@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,20 +21,22 @@ export const ThreatActor$inboundSchema: z.ZodType<
   ThreatActor,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  all_names: z.nullable(z.array(z.string())).optional(),
-  id: z.string().optional(),
-  malpedia_group_id: z.string().optional(),
-  mitre_group_id: z.string().optional(),
-  primary_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "all_names": "allNames",
-    "malpedia_group_id": "malpediaGroupId",
-    "mitre_group_id": "mitreGroupId",
-    "primary_name": "primaryName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    all_names: z.nullable(z.array(z.string())).optional(),
+    id: z.string().optional(),
+    malpedia_group_id: z.string().optional(),
+    mitre_group_id: z.string().optional(),
+    primary_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "all_names": "allNames",
+      "malpedia_group_id": "malpediaGroupId",
+      "mitre_group_id": "mitreGroupId",
+      "primary_name": "primaryName",
+    });
+  })
+);
 
 export function threatActorFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,11 +21,13 @@ export const HikvisionPlatform$inboundSchema: z.ZodType<
   HikvisionPlatform,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  libraries: z.nullable(z.array(HikvisionPlatformLibrary$inboundSchema))
-    .optional(),
-  name: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    libraries: z.nullable(z.array(HikvisionPlatformLibrary$inboundSchema))
+      .optional(),
+    name: z.string().optional(),
+  })
+);
 
 export function hikvisionPlatformFromJSON(
   jsonString: string,

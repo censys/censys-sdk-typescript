@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -33,19 +33,21 @@ export const IpmiSessionHeader$inboundSchema: z.ZodType<
   IpmiSessionHeader,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  auth_code: z.string().optional(),
-  auth_type: IpmiSessionHeaderAuthType$inboundSchema.optional(),
-  session_id: z.number().int().optional(),
-  session_sequence_number: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "auth_code": "authCode",
-    "auth_type": "authType",
-    "session_id": "sessionId",
-    "session_sequence_number": "sessionSequenceNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    auth_code: z.string().optional(),
+    auth_type: IpmiSessionHeaderAuthType$inboundSchema.optional(),
+    session_id: z.number().int().optional(),
+    session_sequence_number: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "auth_code": "authCode",
+      "auth_type": "authType",
+      "session_id": "sessionId",
+      "session_sequence_number": "sessionSequenceNumber",
+    });
+  })
+);
 
 export function ipmiSessionHeaderFromJSON(
   jsonString: string,

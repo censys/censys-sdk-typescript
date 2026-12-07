@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const CheckpointTopology$inboundSchema: z.ZodType<
   CheckpointTopology,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  common_name: z.string().optional(),
-  organization: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "common_name": "commonName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    common_name: z.string().optional(),
+    organization: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "common_name": "commonName",
+    });
+  })
+);
 
 export function checkpointTopologyFromJSON(
   jsonString: string,

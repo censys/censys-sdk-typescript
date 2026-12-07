@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { CryptSetup, CryptSetup$inboundSchema } from "./cryptsetup.js";
@@ -29,25 +29,27 @@ export type Murmur = {
 };
 
 /** @internal */
-export const Murmur$inboundSchema: z.ZodType<Murmur, z.ZodTypeDef, unknown> = z
-  .object({
-    crypt_setup: CryptSetup$inboundSchema.optional(),
-    murmur_messages: z.nullable(z.array(MurmurMessage$inboundSchema))
-      .optional(),
-    reject: Reject$inboundSchema.optional(),
-    server_config: ServerConfig$inboundSchema.optional(),
-    server_sync: ServerSync$inboundSchema.optional(),
-    text_messages: z.nullable(z.array(TextMessage$inboundSchema)).optional(),
-    version: MurmurMurmurVersion$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "crypt_setup": "cryptSetup",
-      "murmur_messages": "murmurMessages",
-      "server_config": "serverConfig",
-      "server_sync": "serverSync",
-      "text_messages": "textMessages",
-    });
-  });
+export const Murmur$inboundSchema: z.ZodType<Murmur, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      crypt_setup: CryptSetup$inboundSchema.optional(),
+      murmur_messages: z.nullable(z.array(MurmurMessage$inboundSchema))
+        .optional(),
+      reject: Reject$inboundSchema.optional(),
+      server_config: ServerConfig$inboundSchema.optional(),
+      server_sync: ServerSync$inboundSchema.optional(),
+      text_messages: z.nullable(z.array(TextMessage$inboundSchema)).optional(),
+      version: MurmurMurmurVersion$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "crypt_setup": "cryptSetup",
+        "murmur_messages": "murmurMessages",
+        "server_config": "serverConfig",
+        "server_sync": "serverSync",
+        "text_messages": "textMessages",
+      });
+    })
+  );
 
 export function murmurFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,18 +15,20 @@ export type IkeV2 = {
 };
 
 /** @internal */
-export const IkeV2$inboundSchema: z.ZodType<IkeV2, z.ZodTypeDef, unknown> = z
-  .object({
-    accepted_proposal: z.boolean().optional(),
-    notify_message_types: z.nullable(z.array(z.number().int())).optional(),
-    vendor_ids: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "accepted_proposal": "acceptedProposal",
-      "notify_message_types": "notifyMessageTypes",
-      "vendor_ids": "vendorIds",
-    });
-  });
+export const IkeV2$inboundSchema: z.ZodType<IkeV2, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      accepted_proposal: z.boolean().optional(),
+      notify_message_types: z.nullable(z.array(z.number().int())).optional(),
+      vendor_ids: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "accepted_proposal": "acceptedProposal",
+        "notify_message_types": "notifyMessageTypes",
+        "vendor_ids": "vendorIds",
+      });
+    })
+  );
 
 export function ikeV2FromJSON(
   jsonString: string,

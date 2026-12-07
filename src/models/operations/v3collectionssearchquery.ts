@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -42,17 +42,19 @@ export const V3CollectionsSearchQueryRequest$outboundSchema: z.ZodType<
   V3CollectionsSearchQueryRequest$Outbound,
   z.ZodTypeDef,
   V3CollectionsSearchQueryRequest
-> = z.object({
-  organizationId: z.string().optional(),
-  collectionUid: z.string(),
-  searchQueryInputBody: components.SearchQueryInputBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    organizationId: "organization_id",
-    collectionUid: "collection_uid",
-    searchQueryInputBody: "SearchQueryInputBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    organizationId: z.string().optional(),
+    collectionUid: z.string(),
+    searchQueryInputBody: components.SearchQueryInputBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      organizationId: "organization_id",
+      collectionUid: "collection_uid",
+      searchQueryInputBody: "SearchQueryInputBody",
+    });
+  })
+);
 
 export function v3CollectionsSearchQueryRequestToJSON(
   v3CollectionsSearchQueryRequest: V3CollectionsSearchQueryRequest,
@@ -69,15 +71,17 @@ export const V3CollectionsSearchQueryResponse$inboundSchema: z.ZodType<
   V3CollectionsSearchQueryResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  Headers: z.record(z.array(z.string())).default({}),
-  Result: components.ResponseEnvelopeSearchQueryResponse$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "Headers": "headers",
-    "Result": "result",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ResponseEnvelopeSearchQueryResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
 
 export function v3CollectionsSearchQueryResponseFromJSON(
   jsonString: string,

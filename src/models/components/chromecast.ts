@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -31,24 +31,26 @@ export const Chromecast$inboundSchema: z.ZodType<
   Chromecast,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  applications: z.nullable(z.array(ChromecastApplication$inboundSchema))
-    .optional(),
-  icon_url: z.string().optional(),
-  is_active_input: z.boolean().optional(),
-  protocol_version: z.number().int().optional(),
-  status_text: z.string().optional(),
-  universal_app_id: z.string().optional(),
-  volume: ChromecastVolume$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "icon_url": "iconUrl",
-    "is_active_input": "isActiveInput",
-    "protocol_version": "protocolVersion",
-    "status_text": "statusText",
-    "universal_app_id": "universalAppId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    applications: z.nullable(z.array(ChromecastApplication$inboundSchema))
+      .optional(),
+    icon_url: z.string().optional(),
+    is_active_input: z.boolean().optional(),
+    protocol_version: z.number().int().optional(),
+    status_text: z.string().optional(),
+    universal_app_id: z.string().optional(),
+    volume: ChromecastVolume$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "icon_url": "iconUrl",
+      "is_active_input": "isActiveInput",
+      "protocol_version": "protocolVersion",
+      "status_text": "statusText",
+      "universal_app_id": "universalAppId",
+    });
+  })
+);
 
 export function chromecastFromJSON(
   jsonString: string,

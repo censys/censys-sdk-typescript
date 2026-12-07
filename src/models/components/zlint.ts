@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,24 +40,26 @@ export type ZLint = {
 };
 
 /** @internal */
-export const ZLint$inboundSchema: z.ZodType<ZLint, z.ZodTypeDef, unknown> = z
-  .object({
-    errors_present: z.boolean().optional(),
-    failed_lints: z.nullable(z.array(z.string())).optional(),
-    fatals_present: z.boolean().optional(),
-    notices_present: z.boolean().optional(),
-    timestamp: z.string().optional(),
-    version: z.number().int().optional(),
-    warnings_present: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "errors_present": "errorsPresent",
-      "failed_lints": "failedLints",
-      "fatals_present": "fatalsPresent",
-      "notices_present": "noticesPresent",
-      "warnings_present": "warningsPresent",
-    });
-  });
+export const ZLint$inboundSchema: z.ZodType<ZLint, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      errors_present: z.boolean().optional(),
+      failed_lints: z.nullable(z.array(z.string())).optional(),
+      fatals_present: z.boolean().optional(),
+      notices_present: z.boolean().optional(),
+      timestamp: z.string().optional(),
+      version: z.number().int().optional(),
+      warnings_present: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "errors_present": "errorsPresent",
+        "failed_lints": "failedLints",
+        "fatals_present": "fatalsPresent",
+        "notices_present": "noticesPresent",
+        "warnings_present": "warningsPresent",
+      });
+    })
+  );
 
 export function zLintFromJSON(
   jsonString: string,

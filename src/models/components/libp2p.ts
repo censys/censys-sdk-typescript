@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -14,16 +14,18 @@ export type Libp2P = {
 };
 
 /** @internal */
-export const Libp2P$inboundSchema: z.ZodType<Libp2P, z.ZodTypeDef, unknown> = z
-  .object({
-    advertised_protocols: z.nullable(z.array(z.string())).optional(),
-    multistream_version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "advertised_protocols": "advertisedProtocols",
-      "multistream_version": "multistreamVersion",
-    });
-  });
+export const Libp2P$inboundSchema: z.ZodType<Libp2P, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      advertised_protocols: z.nullable(z.array(z.string())).optional(),
+      multistream_version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "advertised_protocols": "advertisedProtocols",
+        "multistream_version": "multistreamVersion",
+      });
+    })
+  );
 
 export function libp2PFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,19 +21,21 @@ export const VentriloHeader$inboundSchema: z.ZodType<
   VentriloHeader,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cmd: z.number().int().optional(),
-  data_key: z.number().int().optional(),
-  header_key: z.number().int().optional(),
-  id: z.number().int().optional(),
-  total_length: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "data_key": "dataKey",
-    "header_key": "headerKey",
-    "total_length": "totalLength",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cmd: z.number().int().optional(),
+    data_key: z.number().int().optional(),
+    header_key: z.number().int().optional(),
+    id: z.number().int().optional(),
+    total_length: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "data_key": "dataKey",
+      "header_key": "headerKey",
+      "total_length": "totalLength",
+    });
+  })
+);
 
 export function ventriloHeaderFromJSON(
   jsonString: string,

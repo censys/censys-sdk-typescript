@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -52,23 +52,25 @@ export const ThreatListItem$inboundSchema: z.ZodType<
   ThreatListItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  added_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  count: z.number().int(),
-  description: z.string().optional(),
-  host_count: z.number().int(),
-  id: z.string(),
-  name: z.string().optional(),
-  references: z.nullable(z.array(ThreatReference$inboundSchema)).optional(),
-  web_count: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "added_at": "addedAt",
-    "host_count": "hostCount",
-    "web_count": "webCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    added_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
+      .optional(),
+    count: z.number().int(),
+    description: z.string().optional(),
+    host_count: z.number().int(),
+    id: z.string(),
+    name: z.string().optional(),
+    references: z.nullable(z.array(ThreatReference$inboundSchema)).optional(),
+    web_count: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "added_at": "addedAt",
+      "host_count": "hostCount",
+      "web_count": "webCount",
+    });
+  })
+);
 
 export function threatListItemFromJSON(
   jsonString: string,

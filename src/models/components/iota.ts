@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { NodeInfoV0, NodeInfoV0$inboundSchema } from "./nodeinfov0.js";
@@ -18,18 +18,20 @@ export type Iota = {
 };
 
 /** @internal */
-export const Iota$inboundSchema: z.ZodType<Iota, z.ZodTypeDef, unknown> = z
-  .object({
-    v0_info: NodeInfoV0$inboundSchema.optional(),
-    v1_info: NodeInfoV1$inboundSchema.optional(),
-    v2_info: NodeInfoV2$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "v0_info": "v0Info",
-      "v1_info": "v1Info",
-      "v2_info": "v2Info",
-    });
-  });
+export const Iota$inboundSchema: z.ZodType<Iota, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      v0_info: NodeInfoV0$inboundSchema.optional(),
+      v1_info: NodeInfoV1$inboundSchema.optional(),
+      v2_info: NodeInfoV2$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "v0_info": "v0Info",
+        "v1_info": "v1Info",
+        "v2_info": "v2Info",
+      });
+    })
+  );
 
 export function iotaFromJSON(
   jsonString: string,

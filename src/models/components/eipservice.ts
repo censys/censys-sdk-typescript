@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,18 +20,20 @@ export const EipService$inboundSchema: z.ZodType<
   EipService,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  capabilities: z.number().int().optional(),
-  service_name: z.string().optional(),
-  supports_tcp: z.boolean().optional(),
-  supports_udp: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "service_name": "serviceName",
-    "supports_tcp": "supportsTcp",
-    "supports_udp": "supportsUdp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    capabilities: z.number().int().optional(),
+    service_name: z.string().optional(),
+    supports_tcp: z.boolean().optional(),
+    supports_udp: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "service_name": "serviceName",
+      "supports_tcp": "supportsTcp",
+      "supports_udp": "supportsUdp",
+    });
+  })
+);
 
 export function eipServiceFromJSON(
   jsonString: string,

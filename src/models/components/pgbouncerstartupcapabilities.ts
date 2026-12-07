@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,11 +18,13 @@ export const PgbouncerStartupCapabilities$inboundSchema: z.ZodType<
   PgbouncerStartupCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  v2: z.boolean().optional(),
-  v3: z.boolean().optional(),
-  v4: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    v2: z.boolean().optional(),
+    v3: z.boolean().optional(),
+    v4: z.boolean().optional(),
+  })
+);
 
 export function pgbouncerStartupCapabilitiesFromJSON(
   jsonString: string,

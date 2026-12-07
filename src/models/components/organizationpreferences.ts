@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,17 +28,19 @@ export const OrganizationPreferences$inboundSchema: z.ZodType<
   OrganizationPreferences,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  ai_opt_in: z.boolean().optional(),
-  ai_training: z.boolean().optional(),
-  mfa_required: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "ai_opt_in": "aiOptIn",
-    "ai_training": "aiTraining",
-    "mfa_required": "mfaRequired",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ai_opt_in: z.boolean().optional(),
+    ai_training: z.boolean().optional(),
+    mfa_required: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ai_opt_in": "aiOptIn",
+      "ai_training": "aiTraining",
+      "mfa_required": "mfaRequired",
+    });
+  })
+);
 
 export function organizationPreferencesFromJSON(
   jsonString: string,

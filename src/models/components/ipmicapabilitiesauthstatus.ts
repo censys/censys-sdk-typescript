@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,23 +40,25 @@ export const IpmiCapabilitiesAuthStatus$inboundSchema: z.ZodType<
   IpmiCapabilitiesAuthStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  anonymous_login_enabled: z.boolean().optional(),
-  auth_each_message: z.boolean().optional(),
-  has_anonymous_users: z.boolean().optional(),
-  has_named_users: z.boolean().optional(),
-  two_key_login_required: z.boolean().optional(),
-  user_auth_disabled: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "anonymous_login_enabled": "anonymousLoginEnabled",
-    "auth_each_message": "authEachMessage",
-    "has_anonymous_users": "hasAnonymousUsers",
-    "has_named_users": "hasNamedUsers",
-    "two_key_login_required": "twoKeyLoginRequired",
-    "user_auth_disabled": "userAuthDisabled",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    anonymous_login_enabled: z.boolean().optional(),
+    auth_each_message: z.boolean().optional(),
+    has_anonymous_users: z.boolean().optional(),
+    has_named_users: z.boolean().optional(),
+    two_key_login_required: z.boolean().optional(),
+    user_auth_disabled: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "anonymous_login_enabled": "anonymousLoginEnabled",
+      "auth_each_message": "authEachMessage",
+      "has_anonymous_users": "hasAnonymousUsers",
+      "has_named_users": "hasNamedUsers",
+      "two_key_login_required": "twoKeyLoginRequired",
+      "user_auth_disabled": "userAuthDisabled",
+    });
+  })
+);
 
 export function ipmiCapabilitiesAuthStatusFromJSON(
   jsonString: string,

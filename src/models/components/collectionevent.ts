@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,15 +26,17 @@ export const CollectionEvent$inboundSchema: z.ZodType<
   CollectionEvent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  asset_change: EventAssetChange$inboundSchema.optional(),
-  status_change: EventStatusChange$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "asset_change": "assetChange",
-    "status_change": "statusChange",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    asset_change: EventAssetChange$inboundSchema.optional(),
+    status_change: EventStatusChange$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "asset_change": "assetChange",
+      "status_change": "statusChange",
+    });
+  })
+);
 
 export function collectionEventFromJSON(
   jsonString: string,

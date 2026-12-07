@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,18 +17,20 @@ export type Peer = {
 };
 
 /** @internal */
-export const Peer$inboundSchema: z.ZodType<Peer, z.ZodTypeDef, unknown> = z
-  .object({
-    ip: z.string().optional(),
-    port: z.number().int().optional(),
-    public_key: z.string().optional(),
-    type: z.string().optional(),
-    version: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "public_key": "publicKey",
-    });
-  });
+export const Peer$inboundSchema: z.ZodType<Peer, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ip: z.string().optional(),
+      port: z.number().int().optional(),
+      public_key: z.string().optional(),
+      type: z.string().optional(),
+      version: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "public_key": "publicKey",
+      });
+    })
+  );
 
 export function peerFromJSON(
   jsonString: string,

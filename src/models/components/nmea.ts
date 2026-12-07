@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -16,10 +16,12 @@ export type Nmea = {
 };
 
 /** @internal */
-export const Nmea$inboundSchema: z.ZodType<Nmea, z.ZodTypeDef, unknown> = z
-  .object({
-    messages: z.nullable(z.array(NmeaNmeaMessage$inboundSchema)).optional(),
-  });
+export const Nmea$inboundSchema: z.ZodType<Nmea, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      messages: z.nullable(z.array(NmeaNmeaMessage$inboundSchema)).optional(),
+    })
+  );
 
 export function nmeaFromJSON(
   jsonString: string,

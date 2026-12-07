@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,22 +23,24 @@ export const RdpEmbeddedRSACert$inboundSchema: z.ZodType<
   RdpEmbeddedRSACert,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key_length: z.number().int().optional(),
-  magic: z.number().int().optional(),
-  max_bytes_datalen: z.number().int().optional(),
-  modulus: z.string().optional(),
-  modulus_bitlen: z.number().int().optional(),
-  public_exponent: z.number().int().optional(),
-  signature: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "key_length": "keyLength",
-    "max_bytes_datalen": "maxBytesDatalen",
-    "modulus_bitlen": "modulusBitlen",
-    "public_exponent": "publicExponent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key_length: z.number().int().optional(),
+    magic: z.number().int().optional(),
+    max_bytes_datalen: z.number().int().optional(),
+    modulus: z.string().optional(),
+    modulus_bitlen: z.number().int().optional(),
+    public_exponent: z.number().int().optional(),
+    signature: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "key_length": "keyLength",
+      "max_bytes_datalen": "maxBytesDatalen",
+      "modulus_bitlen": "modulusBitlen",
+      "public_exponent": "publicExponent",
+    });
+  })
+);
 
 export function rdpEmbeddedRSACertFromJSON(
   jsonString: string,

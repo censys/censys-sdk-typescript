@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,15 +24,17 @@ export const BasicConstraints$inboundSchema: z.ZodType<
   BasicConstraints,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  is_ca: z.boolean().optional(),
-  max_path_len: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "is_ca": "isCa",
-    "max_path_len": "maxPathLen",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    is_ca: z.boolean().optional(),
+    max_path_len: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "is_ca": "isCa",
+      "max_path_len": "maxPathLen",
+    });
+  })
+);
 
 export function basicConstraintsFromJSON(
   jsonString: string,

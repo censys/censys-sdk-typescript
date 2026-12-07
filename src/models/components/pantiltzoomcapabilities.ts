@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,19 +21,21 @@ export const PanTiltZoomCapabilities$inboundSchema: z.ZodType<
   PanTiltZoomCapabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  eflip: z.boolean().optional(),
-  get_compatible_configurations: z.boolean().optional(),
-  move_status: z.boolean().optional(),
-  reverse: z.boolean().optional(),
-  status_position: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "get_compatible_configurations": "getCompatibleConfigurations",
-    "move_status": "moveStatus",
-    "status_position": "statusPosition",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eflip: z.boolean().optional(),
+    get_compatible_configurations: z.boolean().optional(),
+    move_status: z.boolean().optional(),
+    reverse: z.boolean().optional(),
+    status_position: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "get_compatible_configurations": "getCompatibleConfigurations",
+      "move_status": "moveStatus",
+      "status_position": "statusPosition",
+    });
+  })
+);
 
 export function panTiltZoomCapabilitiesFromJSON(
   jsonString: string,

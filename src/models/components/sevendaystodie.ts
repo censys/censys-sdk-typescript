@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,23 +23,25 @@ export const SevenDaysToDie$inboundSchema: z.ZodType<
   SevenDaysToDie,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  game_name: z.string().optional(),
-  game_type: z.string().optional(),
-  region: z.string().optional(),
-  server_url: z.string().optional(),
-  server_version: z.string().optional(),
-  steam_id: z.string().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "game_name": "gameName",
-    "game_type": "gameType",
-    "server_url": "serverUrl",
-    "server_version": "serverVersion",
-    "steam_id": "steamId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    game_name: z.string().optional(),
+    game_type: z.string().optional(),
+    region: z.string().optional(),
+    server_url: z.string().optional(),
+    server_version: z.string().optional(),
+    steam_id: z.string().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "game_name": "gameName",
+      "game_type": "gameType",
+      "server_url": "serverUrl",
+      "server_version": "serverVersion",
+      "steam_id": "steamId",
+    });
+  })
+);
 
 export function sevenDaysToDieFromJSON(
   jsonString: string,

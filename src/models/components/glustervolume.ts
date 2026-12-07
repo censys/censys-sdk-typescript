@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { GlusterBrick, GlusterBrick$inboundSchema } from "./glusterbrick.js";
@@ -34,36 +34,38 @@ export const GlusterVolume$inboundSchema: z.ZodType<
   GlusterVolume,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  arbiter_count: z.number().int().optional(),
-  brick_count: z.number().int().optional(),
-  bricks: z.nullable(z.array(GlusterBrick$inboundSchema)).optional(),
-  disperse_count: z.number().int().optional(),
-  dist_count: z.number().int().optional(),
-  name: z.string().optional(),
-  options: z.nullable(z.array(GlusterOption$inboundSchema)).optional(),
-  rebalance: z.number().int().optional(),
-  redundancy_count: z.number().int().optional(),
-  replica_count: z.number().int().optional(),
-  snap_count: z.number().int().optional(),
-  status: z.string().optional(),
-  thin_arbiter_count: z.number().int().optional(),
-  transport: z.string().optional(),
-  type: z.string().optional(),
-  volume_id: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "arbiter_count": "arbiterCount",
-    "brick_count": "brickCount",
-    "disperse_count": "disperseCount",
-    "dist_count": "distCount",
-    "redundancy_count": "redundancyCount",
-    "replica_count": "replicaCount",
-    "snap_count": "snapCount",
-    "thin_arbiter_count": "thinArbiterCount",
-    "volume_id": "volumeId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    arbiter_count: z.number().int().optional(),
+    brick_count: z.number().int().optional(),
+    bricks: z.nullable(z.array(GlusterBrick$inboundSchema)).optional(),
+    disperse_count: z.number().int().optional(),
+    dist_count: z.number().int().optional(),
+    name: z.string().optional(),
+    options: z.nullable(z.array(GlusterOption$inboundSchema)).optional(),
+    rebalance: z.number().int().optional(),
+    redundancy_count: z.number().int().optional(),
+    replica_count: z.number().int().optional(),
+    snap_count: z.number().int().optional(),
+    status: z.string().optional(),
+    thin_arbiter_count: z.number().int().optional(),
+    transport: z.string().optional(),
+    type: z.string().optional(),
+    volume_id: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "arbiter_count": "arbiterCount",
+      "brick_count": "brickCount",
+      "disperse_count": "disperseCount",
+      "dist_count": "distCount",
+      "redundancy_count": "redundancyCount",
+      "replica_count": "replicaCount",
+      "snap_count": "snapCount",
+      "thin_arbiter_count": "thinArbiterCount",
+      "volume_id": "volumeId",
+    });
+  })
+);
 
 export function glusterVolumeFromJSON(
   jsonString: string,

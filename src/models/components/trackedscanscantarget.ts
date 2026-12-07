@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ServiceId, ServiceId$inboundSchema } from "./serviceid.js";
@@ -30,19 +30,21 @@ export const TrackedScanScanTarget$inboundSchema: z.ZodType<
   TrackedScanScanTarget,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  host_port: TrackedScanScanTargetHostPort$inboundSchema.optional(),
-  hostname_port: TrackedScanScanTargetHostnamePort$inboundSchema.optional(),
-  service_id: ServiceId$inboundSchema.optional(),
-  web_origin: WebOrigin$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "host_port": "hostPort",
-    "hostname_port": "hostnamePort",
-    "service_id": "serviceId",
-    "web_origin": "webOrigin",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    host_port: TrackedScanScanTargetHostPort$inboundSchema.optional(),
+    hostname_port: TrackedScanScanTargetHostnamePort$inboundSchema.optional(),
+    service_id: ServiceId$inboundSchema.optional(),
+    web_origin: WebOrigin$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "host_port": "hostPort",
+      "hostname_port": "hostnamePort",
+      "service_id": "serviceId",
+      "web_origin": "webOrigin",
+    });
+  })
+);
 
 export function trackedScanScanTargetFromJSON(
   jsonString: string,

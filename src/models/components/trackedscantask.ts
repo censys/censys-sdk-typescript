@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -32,22 +32,26 @@ export const TrackedScanTaskStatus$inboundSchema: z.ZodType<
   TrackedScanTaskStatus,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(TrackedScanTaskStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TrackedScanTaskStatus)
+);
 
 /** @internal */
 export const TrackedScanTask$inboundSchema: z.ZodType<
   TrackedScanTask,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  status: TrackedScanTaskStatus$inboundSchema.optional(),
-  update_time: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "update_time": "updateTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    status: TrackedScanTaskStatus$inboundSchema.optional(),
+    update_time: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "update_time": "updateTime",
+    });
+  })
+);
 
 export function trackedScanTaskFromJSON(
   jsonString: string,

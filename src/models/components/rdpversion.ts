@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,11 +21,13 @@ export const RdpVersion$inboundSchema: z.ZodType<
   RdpVersion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  major: z.number().int().optional(),
-  minor: z.number().int().optional(),
-  raw: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    major: z.number().int().optional(),
+    minor: z.number().int().optional(),
+    raw: z.string().optional(),
+  })
+);
 
 export function rdpVersionFromJSON(
   jsonString: string,

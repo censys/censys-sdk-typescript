@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -34,21 +34,23 @@ export const HttpFavicon$inboundSchema: z.ZodType<
   HttpFavicon,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hash_md5: z.string().optional(),
-  hash_phash: z.string().optional(),
-  hash_sha256: z.string().optional(),
-  hash_shodan: z.number().int().optional(),
-  name: z.string().optional(),
-  size: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hash_md5": "hashMd5",
-    "hash_phash": "hashPhash",
-    "hash_sha256": "hashSha256",
-    "hash_shodan": "hashShodan",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hash_md5: z.string().optional(),
+    hash_phash: z.string().optional(),
+    hash_sha256: z.string().optional(),
+    hash_shodan: z.number().int().optional(),
+    name: z.string().optional(),
+    size: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hash_md5": "hashMd5",
+      "hash_phash": "hashPhash",
+      "hash_sha256": "hashSha256",
+      "hash_shodan": "hashShodan",
+    });
+  })
+);
 
 export function httpFaviconFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const ForwardDnsResolved$inboundSchema: z.ZodType<
   ForwardDnsResolved,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  resolve_time: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "resolve_time": "resolveTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    resolve_time: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "resolve_time": "resolveTime",
+    });
+  })
+);
 
 export function forwardDnsResolvedFromJSON(
   jsonString: string,

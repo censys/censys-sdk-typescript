@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { L2TpSccrp, L2TpSccrp$inboundSchema } from "./l2tpsccrp.js";
@@ -23,29 +23,31 @@ export type L2Tp = {
 };
 
 /** @internal */
-export const L2Tp$inboundSchema: z.ZodType<L2Tp, z.ZodTypeDef, unknown> = z
-  .object({
-    hello_received: z.boolean().optional(),
-    ordered_messages_raw: z.nullable(z.array(z.string())).optional(),
-    sccn_received: z.boolean().optional(),
-    sccrp: L2TpSccrp$inboundSchema.optional(),
-    sccrp_received: z.boolean().optional(),
-    sccrq_received: z.boolean().optional(),
-    stop_sccn: L2TpStopCcn$inboundSchema.optional(),
-    stop_sccn_received: z.boolean().optional(),
-    zlb_received: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "hello_received": "helloReceived",
-      "ordered_messages_raw": "orderedMessagesRaw",
-      "sccn_received": "sccnReceived",
-      "sccrp_received": "sccrpReceived",
-      "sccrq_received": "sccrqReceived",
-      "stop_sccn": "stopSccn",
-      "stop_sccn_received": "stopSccnReceived",
-      "zlb_received": "zlbReceived",
-    });
-  });
+export const L2Tp$inboundSchema: z.ZodType<L2Tp, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      hello_received: z.boolean().optional(),
+      ordered_messages_raw: z.nullable(z.array(z.string())).optional(),
+      sccn_received: z.boolean().optional(),
+      sccrp: L2TpSccrp$inboundSchema.optional(),
+      sccrp_received: z.boolean().optional(),
+      sccrq_received: z.boolean().optional(),
+      stop_sccn: L2TpStopCcn$inboundSchema.optional(),
+      stop_sccn_received: z.boolean().optional(),
+      zlb_received: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "hello_received": "helloReceived",
+        "ordered_messages_raw": "orderedMessagesRaw",
+        "sccn_received": "sccnReceived",
+        "sccrp_received": "sccrpReceived",
+        "sccrq_received": "sccrqReceived",
+        "stop_sccn": "stopSccn",
+        "stop_sccn_received": "stopSccnReceived",
+        "zlb_received": "zlbReceived",
+      });
+    })
+  );
 
 export function l2TpFromJSON(
   jsonString: string,

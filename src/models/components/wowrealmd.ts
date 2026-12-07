@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,15 +18,17 @@ export const WowRealmd$inboundSchema: z.ZodType<
   WowRealmd,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  response_type: z.string().optional(),
-  result_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "response_type": "responseType",
-    "result_name": "resultName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    response_type: z.string().optional(),
+    result_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "response_type": "responseType",
+      "result_name": "resultName",
+    });
+  })
+);
 
 export function wowRealmdFromJSON(
   jsonString: string,

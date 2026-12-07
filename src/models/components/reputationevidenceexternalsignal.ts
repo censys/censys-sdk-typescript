@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -26,18 +26,20 @@ export type ReputationEvidenceExternalSignal = {
 
 /** @internal */
 export const Tlp$inboundSchema: z.ZodType<Tlp, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Tlp);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Tlp));
 
 /** @internal */
 export const ReputationEvidenceExternalSignal$inboundSchema: z.ZodType<
   ReputationEvidenceExternalSignal,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  description: z.string().optional(),
-  source: z.string().optional(),
-  tlp: Tlp$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    description: z.string().optional(),
+    source: z.string().optional(),
+    tlp: Tlp$inboundSchema.optional(),
+  })
+);
 
 export function reputationEvidenceExternalSignalFromJSON(
   jsonString: string,

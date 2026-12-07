@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -44,19 +44,21 @@ export const V3AccountmanagementSetMemberModuleRoleRequest$outboundSchema:
     V3AccountmanagementSetMemberModuleRoleRequest$Outbound,
     z.ZodTypeDef,
     V3AccountmanagementSetMemberModuleRoleRequest
-  > = z.object({
-    organizationId: z.string(),
-    userId: z.string(),
-    module: z.string(),
-    setMemberModuleRoleInputBody:
-      components.SetMemberModuleRoleInputBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      organizationId: "organization_id",
-      userId: "user_id",
-      setMemberModuleRoleInputBody: "SetMemberModuleRoleInputBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      organizationId: z.string(),
+      userId: z.string(),
+      module: z.string(),
+      setMemberModuleRoleInputBody:
+        components.SetMemberModuleRoleInputBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        organizationId: "organization_id",
+        userId: "user_id",
+        setMemberModuleRoleInputBody: "SetMemberModuleRoleInputBody",
+      });
+    })
+  );
 
 export function v3AccountmanagementSetMemberModuleRoleRequestToJSON(
   v3AccountmanagementSetMemberModuleRoleRequest:
@@ -75,13 +77,15 @@ export const V3AccountmanagementSetMemberModuleRoleResponse$inboundSchema:
     V3AccountmanagementSetMemberModuleRoleResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Headers: z.record(z.array(z.string())).default({}),
+    }).transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+      });
+    })
+  );
 
 export function v3AccountmanagementSetMemberModuleRoleResponseFromJSON(
   jsonString: string,

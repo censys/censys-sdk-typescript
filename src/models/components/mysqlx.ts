@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,23 +18,25 @@ export type Mysqlx = {
 };
 
 /** @internal */
-export const Mysqlx$inboundSchema: z.ZodType<Mysqlx, z.ZodTypeDef, unknown> = z
-  .object({
-    auth_mechanisms: z.nullable(z.array(z.string())).optional(),
-    capabilities: z.nullable(z.array(z.string())).optional(),
-    compression_algorithms: z.nullable(z.array(z.string())).optional(),
-    doc_format: z.string().optional(),
-    node_type: z.string().optional(),
-    tls_supported: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "auth_mechanisms": "authMechanisms",
-      "compression_algorithms": "compressionAlgorithms",
-      "doc_format": "docFormat",
-      "node_type": "nodeType",
-      "tls_supported": "tlsSupported",
-    });
-  });
+export const Mysqlx$inboundSchema: z.ZodType<Mysqlx, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      auth_mechanisms: z.nullable(z.array(z.string())).optional(),
+      capabilities: z.nullable(z.array(z.string())).optional(),
+      compression_algorithms: z.nullable(z.array(z.string())).optional(),
+      doc_format: z.string().optional(),
+      node_type: z.string().optional(),
+      tls_supported: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "auth_mechanisms": "authMechanisms",
+        "compression_algorithms": "compressionAlgorithms",
+        "doc_format": "docFormat",
+        "node_type": "nodeType",
+        "tls_supported": "tlsSupported",
+      });
+    })
+  );
 
 export function mysqlxFromJSON(
   jsonString: string,

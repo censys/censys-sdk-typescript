@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -28,14 +28,16 @@ export const CenseyeResult$inboundSchema: z.ZodType<
   CenseyeResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  count: z.number(),
-  field_value_pairs: z.nullable(z.array(FieldValuePair$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "field_value_pairs": "fieldValuePairs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: z.number(),
+    field_value_pairs: z.nullable(z.array(FieldValuePair$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "field_value_pairs": "fieldValuePairs",
+    });
+  })
+);
 
 export function censeyeResultFromJSON(
   jsonString: string,

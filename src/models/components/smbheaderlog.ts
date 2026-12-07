@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,17 +21,19 @@ export const SmbHeaderLog$inboundSchema: z.ZodType<
   SmbHeaderLog,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  command: z.number().int().optional(),
-  credits: z.number().int().optional(),
-  flags: z.number().int().optional(),
-  protocol_id: z.string().optional(),
-  status: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "protocol_id": "protocolId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    command: z.number().int().optional(),
+    credits: z.number().int().optional(),
+    flags: z.number().int().optional(),
+    protocol_id: z.string().optional(),
+    status: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "protocol_id": "protocolId",
+    });
+  })
+);
 
 export function smbHeaderLogFromJSON(
   jsonString: string,

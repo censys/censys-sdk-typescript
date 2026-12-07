@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -48,25 +48,33 @@ export const DnsIpResolutionRangeRecordRecordType$inboundSchema: z.ZodType<
   DnsIpResolutionRangeRecordRecordType,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(DnsIpResolutionRangeRecordRecordType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DnsIpResolutionRangeRecordRecordType)
+);
 
 /** @internal */
 export const DnsIpResolutionRangeRecord$inboundSchema: z.ZodType<
   DnsIpResolutionRangeRecord,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  domain: z.string(),
-  first_seen: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  last_seen: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  record_type: DnsIpResolutionRangeRecordRecordType$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "first_seen": "firstSeen",
-    "last_seen": "lastSeen",
-    "record_type": "recordType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    domain: z.string(),
+    first_seen: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    last_seen: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    record_type: DnsIpResolutionRangeRecordRecordType$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "first_seen": "firstSeen",
+      "last_seen": "lastSeen",
+      "record_type": "recordType",
+    });
+  })
+);
 
 export function dnsIpResolutionRangeRecordFromJSON(
   jsonString: string,

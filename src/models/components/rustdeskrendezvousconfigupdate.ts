@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,14 +18,16 @@ export const RustdeskRendezvousConfigUpdate$inboundSchema: z.ZodType<
   RustdeskRendezvousConfigUpdate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  rendezvous_servers: z.nullable(z.array(z.string())).optional(),
-  serial: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "rendezvous_servers": "rendezvousServers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    rendezvous_servers: z.nullable(z.array(z.string())).optional(),
+    serial: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "rendezvous_servers": "rendezvousServers",
+    });
+  })
+);
 
 export function rustdeskRendezvousConfigUpdateFromJSON(
   jsonString: string,

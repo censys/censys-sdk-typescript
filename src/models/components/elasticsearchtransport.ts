@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -20,18 +20,20 @@ export const ElasticsearchTransport$inboundSchema: z.ZodType<
   ElasticsearchTransport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  handshake_ok: z.boolean().optional(),
-  protocol_version: z.number().int().optional(),
-  transport_version_id: z.number().int().optional(),
-  version: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "handshake_ok": "handshakeOk",
-    "protocol_version": "protocolVersion",
-    "transport_version_id": "transportVersionId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    handshake_ok: z.boolean().optional(),
+    protocol_version: z.number().int().optional(),
+    transport_version_id: z.number().int().optional(),
+    version: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "handshake_ok": "handshakeOk",
+      "protocol_version": "protocolVersion",
+      "transport_version_id": "transportVersionId",
+    });
+  })
+);
 
 export function elasticsearchTransportFromJSON(
   jsonString: string,

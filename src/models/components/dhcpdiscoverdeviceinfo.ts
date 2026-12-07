@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -39,45 +39,47 @@ export const DhcpdiscoverDeviceInfo$inboundSchema: z.ZodType<
   DhcpdiscoverDeviceInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  alarm_input_channels: z.number().int().optional(),
-  alarm_output_channels: z.number().int().optional(),
-  device_class: z.string().optional(),
-  device_id: z.string().optional(),
-  device_type: z.string().optional(),
-  http_port: z.number().int().optional(),
-  ipv4_address: DhcpdiscoverIpAddress$inboundSchema.optional(),
-  ipv6_address: DhcpdiscoverIpAddress$inboundSchema.optional(),
-  machine_group: z.string().optional(),
-  machine_name: z.string().optional(),
-  manufacturer: z.string().optional(),
-  port: z.number().int().optional(),
-  remote_video_input_channels: z.number().int().optional(),
-  serial_number: z.string().optional(),
-  unlogin_func_mask: z.number().int().optional(),
-  vendor: z.string().optional(),
-  version: z.string().optional(),
-  video_input_channels: z.number().int().optional(),
-  video_output_channels: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "alarm_input_channels": "alarmInputChannels",
-    "alarm_output_channels": "alarmOutputChannels",
-    "device_class": "deviceClass",
-    "device_id": "deviceId",
-    "device_type": "deviceType",
-    "http_port": "httpPort",
-    "ipv4_address": "ipv4Address",
-    "ipv6_address": "ipv6Address",
-    "machine_group": "machineGroup",
-    "machine_name": "machineName",
-    "remote_video_input_channels": "remoteVideoInputChannels",
-    "serial_number": "serialNumber",
-    "unlogin_func_mask": "unloginFuncMask",
-    "video_input_channels": "videoInputChannels",
-    "video_output_channels": "videoOutputChannels",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    alarm_input_channels: z.number().int().optional(),
+    alarm_output_channels: z.number().int().optional(),
+    device_class: z.string().optional(),
+    device_id: z.string().optional(),
+    device_type: z.string().optional(),
+    http_port: z.number().int().optional(),
+    ipv4_address: DhcpdiscoverIpAddress$inboundSchema.optional(),
+    ipv6_address: DhcpdiscoverIpAddress$inboundSchema.optional(),
+    machine_group: z.string().optional(),
+    machine_name: z.string().optional(),
+    manufacturer: z.string().optional(),
+    port: z.number().int().optional(),
+    remote_video_input_channels: z.number().int().optional(),
+    serial_number: z.string().optional(),
+    unlogin_func_mask: z.number().int().optional(),
+    vendor: z.string().optional(),
+    version: z.string().optional(),
+    video_input_channels: z.number().int().optional(),
+    video_output_channels: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "alarm_input_channels": "alarmInputChannels",
+      "alarm_output_channels": "alarmOutputChannels",
+      "device_class": "deviceClass",
+      "device_id": "deviceId",
+      "device_type": "deviceType",
+      "http_port": "httpPort",
+      "ipv4_address": "ipv4Address",
+      "ipv6_address": "ipv6Address",
+      "machine_group": "machineGroup",
+      "machine_name": "machineName",
+      "remote_video_input_channels": "remoteVideoInputChannels",
+      "serial_number": "serialNumber",
+      "unlogin_func_mask": "unloginFuncMask",
+      "video_input_channels": "videoInputChannels",
+      "video_output_channels": "videoOutputChannels",
+    });
+  })
+);
 
 export function dhcpdiscoverDeviceInfoFromJSON(
   jsonString: string,

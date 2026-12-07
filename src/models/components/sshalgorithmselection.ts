@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -24,21 +24,23 @@ export const SshAlgorithmSelection$inboundSchema: z.ZodType<
   SshAlgorithmSelection,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  client_to_server_alg_group:
-    SshAlgorithmSelectionDirectionAlgorithms$inboundSchema.optional(),
-  host_key_algorithm: z.string().optional(),
-  kex_algorithm: z.string().optional(),
-  server_to_client_alg_group:
-    SshAlgorithmSelectionDirectionAlgorithms$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "client_to_server_alg_group": "clientToServerAlgGroup",
-    "host_key_algorithm": "hostKeyAlgorithm",
-    "kex_algorithm": "kexAlgorithm",
-    "server_to_client_alg_group": "serverToClientAlgGroup",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    client_to_server_alg_group:
+      SshAlgorithmSelectionDirectionAlgorithms$inboundSchema.optional(),
+    host_key_algorithm: z.string().optional(),
+    kex_algorithm: z.string().optional(),
+    server_to_client_alg_group:
+      SshAlgorithmSelectionDirectionAlgorithms$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "client_to_server_alg_group": "clientToServerAlgGroup",
+      "host_key_algorithm": "hostKeyAlgorithm",
+      "kex_algorithm": "kexAlgorithm",
+      "server_to_client_alg_group": "serverToClientAlgGroup",
+    });
+  })
+);
 
 export function sshAlgorithmSelectionFromJSON(
   jsonString: string,

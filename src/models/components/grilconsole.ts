@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,18 +21,20 @@ export const GrilConsole$inboundSchema: z.ZodType<
   GrilConsole,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  board: z.string().optional(),
-  firmware_version: z.string().optional(),
-  model: z.string().optional(),
-  receiver_id: z.string().optional(),
-  vendor: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "firmware_version": "firmwareVersion",
-    "receiver_id": "receiverId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    board: z.string().optional(),
+    firmware_version: z.string().optional(),
+    model: z.string().optional(),
+    receiver_id: z.string().optional(),
+    vendor: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "firmware_version": "firmwareVersion",
+      "receiver_id": "receiverId",
+    });
+  })
+);
 
 export function grilConsoleFromJSON(
   jsonString: string,
