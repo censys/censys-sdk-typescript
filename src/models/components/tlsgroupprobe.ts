@@ -12,7 +12,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
  */
-export const Result = {
+export const TlsGroupProbeResult = {
   Unknown: "",
   Accepted: "accepted",
   Refused: "refused",
@@ -22,7 +22,7 @@ export const Result = {
 /**
  * accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
  */
-export type Result = OpenEnum<typeof Result>;
+export type TlsGroupProbeResult = OpenEnum<typeof TlsGroupProbeResult>;
 
 export type TlsGroupProbe = {
   /**
@@ -32,7 +32,7 @@ export type TlsGroupProbe = {
   /**
    * accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
    */
-  result?: Result | undefined;
+  result?: TlsGroupProbeResult | undefined;
   /**
    * Offered group the server chose; set only when the result is accepted.
    */
@@ -40,8 +40,13 @@ export type TlsGroupProbe = {
 };
 
 /** @internal */
-export const Result$inboundSchema: z.ZodType<Result, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Result));
+export const TlsGroupProbeResult$inboundSchema: z.ZodType<
+  TlsGroupProbeResult,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(TlsGroupProbeResult)
+);
 
 /** @internal */
 export const TlsGroupProbe$inboundSchema: z.ZodType<
@@ -51,7 +56,7 @@ export const TlsGroupProbe$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     offered: z.nullable(z.array(z.string())).optional(),
-    result: Result$inboundSchema.optional(),
+    result: TlsGroupProbeResult$inboundSchema.optional(),
     selected: z.string().optional(),
   })
 );

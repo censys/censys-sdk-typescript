@@ -268,6 +268,8 @@ export * from "./iec608705104.js";
 export * from "./iec608705104apci.js";
 export * from "./iec608705104asdu.js";
 export * from "./ike.js";
+export * from "./ikegroupprobe.js";
+export * from "./ikeselection.js";
 export * from "./ikev1.js";
 export * from "./ikev2.js";
 export * from "./imagecapabilities.js";

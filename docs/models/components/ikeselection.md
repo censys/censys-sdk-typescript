@@ -1,0 +1,20 @@
+# IkeSelection
+
+## Example Usage
+
+```typescript
+import { IkeSelection } from "@censys/platform-sdk/models/components";
+
+let value: IkeSelection = {};
+```
+
+## Fields
+
+| Field                                                                                                                     | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `authMethod`                                                                                                              | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | IKEv1 only: authentication method the responder chose, e.g. psk, rsa-sig.                                                 |
+| `encryption`                                                                                                              | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | Encryption algorithm the responder chose, e.g. aes-cbc, aes-gcm-16, 3des.                                                 |
+| `group`                                                                                                                   | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | Key exchange group the responder chose, e.g. modp2048, ecp384. In IKEv2 it may be an ML-KEM group, e.g. mlkem768.         |
+| `hash`                                                                                                                    | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | IKEv1: hash algorithm the responder chose. IKEv2: pseudorandom function (PRF) the responder chose.                        |
+| `integrity`                                                                                                               | *string*                                                                                                                  | :heavy_minus_sign:                                                                                                        | IKEv2 only: integrity algorithm the responder chose. Empty for AEAD ciphers, which carry no separate integrity transform. |
+| `keyLength`                                                                                                               | *number*                                                                                                                  | :heavy_minus_sign:                                                                                                        | Encryption key length in bits; 0 if the cipher has none.                                                                  |

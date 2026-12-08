@@ -7,10 +7,33 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { IkeGroupProbe, IkeGroupProbe$inboundSchema } from "./ikegroupprobe.js";
+import { IkeSelection, IkeSelection$inboundSchema } from "./ikeselection.js";
 
 export type IkeV2 = {
   acceptedProposal?: boolean | undefined;
+  /**
+   * Classical key exchange groups the responder accepted as the key exchange on their own, e.g. ecp384, in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts. A group accepted only as part of a hybrid key exchange appears in selection but not here.
+   */
+  dhGroups?: Array<string> | null | undefined;
+  /**
+   * Key exchange probes, one entry per group set probed, in the order the sets are defined: the groups offered, the group the responder chose, the result and how the groups were offered.
+   */
+  groupProbes?: Array<IkeGroupProbe> | null | undefined;
+  /**
+   * The responder signalled support for the IKE_INTERMEDIATE exchange.
+   */
+  intermediateExchangeSupported?: boolean | undefined;
   notifyMessageTypes?: Array<number> | null | undefined;
+  /**
+   * The responder signalled support for postquantum preshared keys (PPK).
+   */
+  ppkSupported?: boolean | undefined;
+  /**
+   * ML-KEM key exchange groups the responder accepted, e.g. mlkem768, offered either as the key exchange or in a hybrid key exchange (as an additional key exchange, RFC 9370), in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts.
+   */
+  pqcGroups?: Array<string> | null | undefined;
+  selection?: IkeSelection | undefined;
   vendorIds?: Array<string> | null | undefined;
 };
 
@@ -19,12 +42,23 @@ export const IkeV2$inboundSchema: z.ZodType<IkeV2, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       accepted_proposal: z.boolean().optional(),
+      dh_groups: z.nullable(z.array(z.string())).optional(),
+      group_probes: z.nullable(z.array(IkeGroupProbe$inboundSchema)).optional(),
+      intermediate_exchange_supported: z.boolean().optional(),
       notify_message_types: z.nullable(z.array(z.number().int())).optional(),
+      ppk_supported: z.boolean().optional(),
+      pqc_groups: z.nullable(z.array(z.string())).optional(),
+      selection: IkeSelection$inboundSchema.optional(),
       vendor_ids: z.nullable(z.array(z.string())).optional(),
     }).transform((v) => {
       return remap$(v, {
         "accepted_proposal": "acceptedProposal",
+        "dh_groups": "dhGroups",
+        "group_probes": "groupProbes",
+        "intermediate_exchange_supported": "intermediateExchangeSupported",
         "notify_message_types": "notifyMessageTypes",
+        "ppk_supported": "ppkSupported",
+        "pqc_groups": "pqcGroups",
         "vendor_ids": "vendorIds",
       });
     })
