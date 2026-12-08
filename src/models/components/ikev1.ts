@@ -7,6 +7,8 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import { IkeGroupProbe, IkeGroupProbe$inboundSchema } from "./ikegroupprobe.js";
+import { IkeSelection, IkeSelection$inboundSchema } from "./ikeselection.js";
 
 export type IkeV1 = {
   /**
@@ -14,9 +16,18 @@ export type IkeV1 = {
    */
   acceptedProposal?: boolean | undefined;
   /**
+   * Classical key exchange groups the responder accepted as the key exchange on their own, e.g. modp2048, in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts.
+   */
+  dhGroups?: Array<string> | null | undefined;
+  /**
+   * Key exchange probes, one entry per group set probed, in the order the sets are defined: the groups offered, the group the responder chose, the result and how the groups were offered.
+   */
+  groupProbes?: Array<IkeGroupProbe> | null | undefined;
+  /**
    * Which types of NOTIFY messages did the host send us?
    */
   notifyMessageTypes?: Array<number> | null | undefined;
+  selection?: IkeSelection | undefined;
   /**
    * The list of Vendor ID "extensions" the host claimed to support in its handshake
    */
@@ -28,11 +39,16 @@ export const IkeV1$inboundSchema: z.ZodType<IkeV1, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       accepted_proposal: z.boolean().optional(),
+      dh_groups: z.nullable(z.array(z.string())).optional(),
+      group_probes: z.nullable(z.array(IkeGroupProbe$inboundSchema)).optional(),
       notify_message_types: z.nullable(z.array(z.number().int())).optional(),
+      selection: IkeSelection$inboundSchema.optional(),
       vendor_ids: z.nullable(z.array(z.string())).optional(),
     }).transform((v) => {
       return remap$(v, {
         "accepted_proposal": "acceptedProposal",
+        "dh_groups": "dhGroups",
+        "group_probes": "groupProbes",
         "notify_message_types": "notifyMessageTypes",
         "vendor_ids": "vendorIds",
       });
