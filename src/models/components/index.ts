@@ -14,6 +14,7 @@ export * from "./argocd.js";
 export * from "./argocdanonymousexposure.js";
 export * from "./argocdsettings.js";
 export * from "./argocdsettingsoidcconfig.js";
+export * from "./aspnet.js";
 export * from "./assetcertificatelistinputbody.js";
 export * from "./assethostlistinputbody.js";
 export * from "./assetwebpropertylistinputbody.js";

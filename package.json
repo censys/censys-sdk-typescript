@@ -1,6 +1,6 @@
 {
   "name": "@censys/platform-sdk",
-  "version": "0.12.18",
+  "version": "0.12.19",
   "author": "Speakeasy",
   "main": "./index.js",
   "sideEffects": false,
@@ -21,7 +21,7 @@
     "eslint": "^9.26.0",
     "globals": "^15.14.0",
     "typescript": "~5.8.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.26.0"
   },
   "dependencies": {
     "zod": "^3.25.0 || ^4.6.6"
