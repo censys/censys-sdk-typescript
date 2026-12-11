@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
     test: {
       globals: true,
       environment: "node",
+      testTimeout: 30_000,
     },
     define: {
       "process.env.ORG_ID": JSON.stringify(env.ORG_ID),

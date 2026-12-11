@@ -59,6 +59,17 @@ describe("Censys SDK", () => {
     sdk = new SDK({
       organizationId: orgId,
       personalAccessToken: process.env["TOKEN"],
+      // The test suites of all SDKs share one user, so requests can collide
+      // on its concurrency limit (429). Retry with backoff.
+      retryConfig: {
+        strategy: "backoff",
+        backoff: {
+          initialInterval: 500,
+          maxInterval: 5000,
+          exponent: 1.5,
+          maxElapsedTime: 20000,
+        },
+      },
     });
   });
 
@@ -129,10 +140,12 @@ describe("Censys SDK", () => {
       it(
         "should get host timeline",
         async () => {
+          // startTime is the newest bound, endTime the oldest.
+          const startTime = new Date(Date.now() - 24 * 60 * 60 * 1000);
           const request: V3GlobaldataAssetHostTimelineRequest = {
             hostId: "125.13.31.107",
-            startTime: new Date("2025-03-20T00:00:00Z"),
-            endTime: new Date("2025-03-22T00:00:00Z"),
+            startTime,
+            endTime: new Date(startTime.getTime() - 48 * 60 * 60 * 1000),
           };
 
           const response = await sdk.globalData.getHostTimeline(request);
@@ -461,7 +474,8 @@ describe("Censys SDK", () => {
           target: {
             hostPort: {
               ip: "1.1.1.1",
-              port: 443,
+              // A random port avoids the per-target live scan limit.
+              port: Math.floor(Math.random() * 65535) + 1,
             },
           },
         },
