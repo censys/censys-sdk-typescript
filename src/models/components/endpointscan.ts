@@ -10,6 +10,7 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Argocd, Argocd$inboundSchema } from "./argocd.js";
+import { Aspnet, Aspnet$inboundSchema } from "./aspnet.js";
 import {
   ChromeDevtools,
   ChromeDevtools$inboundSchema,
@@ -73,6 +74,7 @@ export type EndpointScanTransportProtocol = OpenEnum<
 
 export type EndpointScan = {
   argocd?: Argocd | undefined;
+  aspnet?: Aspnet | undefined;
   banner?: string | undefined;
   bannerHashSha256?: string | undefined;
   chromeDevtools?: ChromeDevtools | undefined;
@@ -133,6 +135,7 @@ export const EndpointScan$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     argocd: Argocd$inboundSchema.optional(),
+    aspnet: Aspnet$inboundSchema.optional(),
     banner: z.string().optional(),
     banner_hash_sha256: z.string().optional(),
     chrome_devtools: ChromeDevtools$inboundSchema.optional(),

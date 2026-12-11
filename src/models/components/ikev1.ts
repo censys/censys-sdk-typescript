@@ -29,6 +29,14 @@ export type IkeV1 = {
   notifyMessageTypes?: Array<number> | null | undefined;
   selection?: IkeSelection | undefined;
   /**
+   * The same vendor IDs as vendor_ids, in the same order, shown as hex: most are binary (often MD5 hashes) and unreadable as UTF-8.
+   */
+  vendorIdHex?: Array<string> | null | undefined;
+  /**
+   * Readable names for vendor_ids, in the same order and each once: the vendor or extension a known vendor ID stands for, e.g. NAT-T (RFC 3947), or the vendor ID itself if it is printable ASCII. Others are left out.
+   */
+  vendorIdNames?: Array<string> | null | undefined;
+  /**
    * The list of Vendor ID "extensions" the host claimed to support in its handshake
    */
   vendorIds?: Array<string> | null | undefined;
@@ -43,6 +51,8 @@ export const IkeV1$inboundSchema: z.ZodType<IkeV1, z.ZodTypeDef, unknown> =
       group_probes: z.nullable(z.array(IkeGroupProbe$inboundSchema)).optional(),
       notify_message_types: z.nullable(z.array(z.number().int())).optional(),
       selection: IkeSelection$inboundSchema.optional(),
+      vendor_id_hex: z.nullable(z.array(z.string())).optional(),
+      vendor_id_names: z.nullable(z.array(z.string())).optional(),
       vendor_ids: z.nullable(z.array(z.string())).optional(),
     }).transform((v) => {
       return remap$(v, {
@@ -50,6 +60,8 @@ export const IkeV1$inboundSchema: z.ZodType<IkeV1, z.ZodTypeDef, unknown> =
         "dh_groups": "dhGroups",
         "group_probes": "groupProbes",
         "notify_message_types": "notifyMessageTypes",
+        "vendor_id_hex": "vendorIdHex",
+        "vendor_id_names": "vendorIdNames",
         "vendor_ids": "vendorIds",
       });
     })

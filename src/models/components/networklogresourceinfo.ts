@@ -18,6 +18,10 @@ export type NetworkLogResourceInfo = {
    */
   md5?: string | undefined;
   /**
+   * HTTP request method (e.g., GET, POST).
+   */
+  method?: string | undefined;
+  /**
    * MIME type of the resource.
    */
   mimeType?: string | undefined;
@@ -30,9 +34,25 @@ export type NetworkLogResourceInfo = {
    */
   port?: string | undefined;
   /**
+   * Protocol the response was received over (e.g., http/1.1, h2, h3).
+   */
+  protocol?: string | undefined;
+  /**
+   * Absolute URL from the Location header of a 3xx response.
+   */
+  redirectTo?: string | undefined;
+  /**
+   * What the browser loaded the resource as (e.g., document, script, stylesheet, image, xhr).
+   */
+  resourceType?: string | undefined;
+  /**
    * URL scheme (e.g., http, https).
    */
   scheme?: string | undefined;
+  /**
+   * IP address of the server that sent the response.
+   */
+  serverIp?: string | undefined;
   /**
    * SHA-1 hash of the resource content.
    */
@@ -45,6 +65,10 @@ export type NetworkLogResourceInfo = {
    * Size of the resource in bytes.
    */
   size?: number | undefined;
+  /**
+   * HTTP status code of the response.
+   */
+  statusCode?: number | undefined;
   /**
    * Full URL of the resource.
    */
@@ -60,17 +84,27 @@ export const NetworkLogResourceInfo$inboundSchema: z.ZodType<
   z.object({
     host: z.string().optional(),
     md5: z.string().optional(),
+    method: z.string().optional(),
     mime_type: z.string().optional(),
     path: z.string().optional(),
     port: z.string().optional(),
+    protocol: z.string().optional(),
+    redirect_to: z.string().optional(),
+    resource_type: z.string().optional(),
     scheme: z.string().optional(),
+    server_ip: z.string().optional(),
     sha1: z.string().optional(),
     sha256: z.string().optional(),
     size: z.number().int().optional(),
+    status_code: z.number().int().optional(),
     url: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "mime_type": "mimeType",
+      "redirect_to": "redirectTo",
+      "resource_type": "resourceType",
+      "server_ip": "serverIp",
+      "status_code": "statusCode",
     });
   })
 );

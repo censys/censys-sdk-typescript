@@ -409,3 +409,13 @@ Based on:
 - [typescript v0.12.18] .
 ### Releases
 - [NPM v0.12.18] https://www.npmjs.com/package/@censys/platform-sdk/v/0.12.18 - .
+
+## 2026-12-11 00:29:30
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.12.19] .
+### Releases
+- [NPM v0.12.19] https://www.npmjs.com/package/@censys/platform-sdk/v/0.12.19 - .

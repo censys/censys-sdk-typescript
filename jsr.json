@@ -2,7 +2,7 @@
 
 {
   "name": "@censys/platform-sdk",
-  "version": "0.12.18",
+  "version": "0.12.19",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
