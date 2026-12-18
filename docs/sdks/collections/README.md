@@ -27,7 +27,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -58,7 +60,9 @@ import { collectionsList } from "@censys/platform-sdk/funcs/collectionsList.js";
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -115,7 +119,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -145,7 +151,9 @@ import { collectionsCreate } from "@censys/platform-sdk/funcs/collectionsCreate.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -201,7 +209,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -227,7 +237,9 @@ import { collectionsDelete } from "@censys/platform-sdk/funcs/collectionsDelete.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -279,7 +291,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -305,7 +319,9 @@ import { collectionsGet } from "@censys/platform-sdk/funcs/collectionsGet.js";
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -357,7 +373,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -388,7 +406,9 @@ import { collectionsUpdate } from "@censys/platform-sdk/funcs/collectionsUpdate.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -445,7 +465,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -475,7 +497,9 @@ import { collectionsListEvents } from "@censys/platform-sdk/funcs/collectionsLis
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -531,7 +555,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -562,7 +588,9 @@ import { collectionsAggregate } from "@censys/platform-sdk/funcs/collectionsAggr
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -619,7 +647,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -652,7 +682,9 @@ import { collectionsSearch } from "@censys/platform-sdk/funcs/collectionsSearch.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {

@@ -119,21 +119,18 @@ async function $do(
     Accept: "application/vnd.censys.api.v3.certificate.v1+json",
   }));
 
-  const secConfig = await extractSecurity(client._options.personalAccessToken);
-  const securityInput = secConfig == null
-    ? {}
-    : { personalAccessToken: secConfig };
+  const securityInput = await extractSecurity(client._options.security);
   const requestSecurity = resolveGlobalSecurity(securityInput);
 
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
     operationID: "v3-globaldata-asset-certificate",
-    oAuth2Scopes: null,
+    oAuth2Scopes: ["censys.api"],
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.personalAccessToken,
+    securitySource: client._options.security,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },

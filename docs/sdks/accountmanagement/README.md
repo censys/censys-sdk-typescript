@@ -30,7 +30,9 @@ Retrieve an organization's details, including the count of users broken down by 
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -55,7 +57,9 @@ import { accountManagementGetOrganizationDetails } from "@censys/platform-sdk/fu
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -106,7 +110,9 @@ Retrieve credit balance and expiration information for an organization. <br><br>
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -131,7 +137,9 @@ import { accountManagementGetOrganizationCredits } from "@censys/platform-sdk/fu
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -183,7 +191,9 @@ import { SDK } from "@censys/platform-sdk";
 import { RFCDate } from "@censys/platform-sdk/types";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -212,7 +222,9 @@ import { RFCDate } from "@censys/platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -266,7 +278,9 @@ Invite a user to an organization. The user will receive an email to join the org
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -294,7 +308,9 @@ import { accountManagementInviteUserToOrganization } from "@censys/platform-sdk/
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -348,7 +364,9 @@ Retrieve a paginated list of an organization's users and their details, includin
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -373,7 +391,9 @@ import { accountManagementListOrganizationMembers } from "@censys/platform-sdk/f
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -424,7 +444,9 @@ Remove a user from an organization. This is equivalent to [removing a user via t
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -450,7 +472,9 @@ import { accountManagementRemoveOrganizationMember } from "@censys/platform-sdk/
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -502,7 +526,9 @@ Update the [Platform-wide roles](https://docs.censys.com/docs/role-based-access-
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -531,7 +557,9 @@ import { accountManagementUpdateOrganizationMember } from "@censys/platform-sdk/
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -587,7 +615,9 @@ import { SDK } from "@censys/platform-sdk";
 import { RFCDate } from "@censys/platform-sdk/types";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -617,7 +647,9 @@ import { RFCDate } from "@censys/platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -672,7 +704,9 @@ Remove a user's access to the specified module. Only users with the Platform Adm
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -699,7 +733,9 @@ import { accountManagementRemoveOrganizationMemberModule } from "@censys/platfor
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -752,7 +788,9 @@ Assign a [module role](https://docs.censys.com/docs/role-based-access-control#mo
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -782,7 +820,9 @@ import { accountManagementSetOrganizationMemberModuleRole } from "@censys/platfo
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -838,7 +878,9 @@ Retrieve your Free user account credit balance and refresh information. To retri
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -861,7 +903,9 @@ import { accountManagementGetUserCredits } from "@censys/platform-sdk/funcs/acco
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -910,7 +954,9 @@ import { SDK } from "@censys/platform-sdk";
 import { RFCDate } from "@censys/platform-sdk/types";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -938,7 +984,9 @@ import { RFCDate } from "@censys/platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {

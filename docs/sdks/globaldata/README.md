@@ -40,7 +40,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -70,7 +72,9 @@ import { globalDataGetCertificates } from "@censys/platform-sdk/funcs/globalData
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -126,7 +130,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -156,7 +162,9 @@ import { globalDataGetCertificatesRaw } from "@censys/platform-sdk/funcs/globalD
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -212,7 +220,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -240,7 +250,9 @@ import { globalDataGetCertificate } from "@censys/platform-sdk/funcs/globalDataG
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -294,7 +306,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -320,7 +334,9 @@ import { globalDataGetCertificateRaw } from "@censys/platform-sdk/funcs/globalDa
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -372,7 +388,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -400,7 +418,9 @@ import { globalDataGetHostEnrichment } from "@censys/platform-sdk/funcs/globalDa
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -455,7 +475,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -486,7 +508,9 @@ import { globalDataGetHosts } from "@censys/platform-sdk/funcs/globalDataGetHost
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -543,7 +567,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -572,7 +598,9 @@ import { globalDataGetHost } from "@censys/platform-sdk/funcs/globalDataGetHost.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -627,7 +655,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -659,7 +689,9 @@ import { globalDataListServicesOnHost } from "@censys/platform-sdk/funcs/globalD
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -717,7 +749,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -745,7 +779,9 @@ import { globalDataGetHostTimeline } from "@censys/platform-sdk/funcs/globalData
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -799,7 +835,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -830,7 +868,9 @@ import { globalDataGetWebProperties } from "@censys/platform-sdk/funcs/globalDat
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -887,7 +927,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -916,7 +958,9 @@ import { globalDataGetWebProperty } from "@censys/platform-sdk/funcs/globalDataG
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -971,7 +1015,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -999,7 +1045,9 @@ import { globalDataGetWebPropertyTimeline } from "@censys/platform-sdk/funcs/glo
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1053,7 +1101,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1085,7 +1135,9 @@ import { globalDataListDnsIpResolutionBounds } from "@censys/platform-sdk/funcs/
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1143,7 +1195,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1176,7 +1230,9 @@ import { globalDataListDnsIpResolutionRanges } from "@censys/platform-sdk/funcs/
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1235,7 +1291,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1267,7 +1325,9 @@ import { globalDataListDnsNameResolutionBounds } from "@censys/platform-sdk/func
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1325,7 +1385,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1357,7 +1419,9 @@ import { globalDataListDnsNameResolutionRanges } from "@censys/platform-sdk/func
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1415,7 +1479,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1448,7 +1514,9 @@ import { globalDataCreateTrackedScan } from "@censys/platform-sdk/funcs/globalDa
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1507,7 +1575,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1533,7 +1603,9 @@ import { globalDataGetTrackedScan } from "@censys/platform-sdk/funcs/globalDataG
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1585,7 +1657,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1615,7 +1689,9 @@ import { globalDataAggregate } from "@censys/platform-sdk/funcs/globalDataAggreg
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1671,7 +1747,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1703,7 +1781,9 @@ import { globalDataConvertLegacySearchQueries } from "@censys/platform-sdk/funcs
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1761,7 +1841,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1793,7 +1875,9 @@ import { globalDataSearch } from "@censys/platform-sdk/funcs/globalDataSearch.js
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {

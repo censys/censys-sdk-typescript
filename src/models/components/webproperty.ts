@@ -16,6 +16,10 @@ import {
 import { JarmScan, JarmScan$inboundSchema } from "./jarmscan.js";
 import { Label, Label$inboundSchema } from "./label.js";
 import { Risk, Risk$inboundSchema } from "./risk.js";
+import {
+  SoftwareAttribute,
+  SoftwareAttribute$inboundSchema,
+} from "./softwareattribute.js";
 import { Threat, Threat$inboundSchema } from "./threat.js";
 import { Tls, Tls$inboundSchema } from "./tls.js";
 import { Vuln, Vuln$inboundSchema } from "./vuln.js";
@@ -33,7 +37,7 @@ export type Webproperty = {
   operatingSystems?: Array<Attribute> | null | undefined;
   port?: number | undefined;
   scanTime?: string | undefined;
-  software?: Array<Attribute> | null | undefined;
+  software?: Array<SoftwareAttribute> | null | undefined;
   threats?: Array<Threat> | null | undefined;
   tls?: Tls | undefined;
   vulns?: Array<Vuln> | null | undefined;
@@ -58,7 +62,7 @@ export const Webproperty$inboundSchema: z.ZodType<
     operating_systems: z.nullable(z.array(Attribute$inboundSchema)).optional(),
     port: z.number().int().optional(),
     scan_time: z.string().optional(),
-    software: z.nullable(z.array(Attribute$inboundSchema)).optional(),
+    software: z.nullable(z.array(SoftwareAttribute$inboundSchema)).optional(),
     threats: z.nullable(z.array(Threat$inboundSchema)).optional(),
     tls: Tls$inboundSchema.optional(),
     vulns: z.nullable(z.array(Vuln$inboundSchema)).optional(),

@@ -236,6 +236,10 @@ import { Smtp, Smtp$inboundSchema } from "./smtp.js";
 import { Smux, Smux$inboundSchema } from "./smux.js";
 import { Snmp, Snmp$inboundSchema } from "./snmp.js";
 import { Socks, Socks$inboundSchema } from "./socks.js";
+import {
+  SoftwareAttribute,
+  SoftwareAttribute$inboundSchema,
+} from "./softwareattribute.js";
 import { Spice, Spice$inboundSchema } from "./spice.js";
 import {
   SpotifyConnect,
@@ -472,7 +476,7 @@ export type Service = {
   smux?: Smux | undefined;
   snmp?: Snmp | undefined;
   socks?: Socks | undefined;
-  software?: Array<Attribute> | null | undefined;
+  software?: Array<SoftwareAttribute> | null | undefined;
   spice?: Spice | undefined;
   spotifyConnect?: SpotifyConnect | undefined;
   ssdp?: Ssdp | undefined;
@@ -703,7 +707,7 @@ export const Service$inboundSchema: z.ZodType<Service, z.ZodTypeDef, unknown> =
       smux: Smux$inboundSchema.optional(),
       snmp: Snmp$inboundSchema.optional(),
       socks: Socks$inboundSchema.optional(),
-      software: z.nullable(z.array(Attribute$inboundSchema)).optional(),
+      software: z.nullable(z.array(SoftwareAttribute$inboundSchema)).optional(),
       spice: Spice$inboundSchema.optional(),
       spotify_connect: SpotifyConnect$inboundSchema.optional(),
       ssdp: Ssdp$inboundSchema.optional(),

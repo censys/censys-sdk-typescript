@@ -32,7 +32,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -64,7 +66,9 @@ import { threatHuntingCreateCenseyeJob } from "@censys/platform-sdk/funcs/threat
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -122,7 +126,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -148,7 +154,9 @@ import { threatHuntingGetCenseyeJob } from "@censys/platform-sdk/funcs/threatHun
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -200,7 +208,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -226,7 +236,9 @@ import { threatHuntingGetCenseyeJobResults } from "@censys/platform-sdk/funcs/th
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -278,7 +290,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -309,7 +323,9 @@ import { threatHuntingGetHostObservationsWithCertificate } from "@censys/platfor
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -366,7 +382,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -396,7 +414,9 @@ import { threatHuntingCreateInvestigationFileUpload } from "@censys/platform-sdk
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -452,7 +472,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -476,7 +498,9 @@ import { threatHuntingListInvestigationJobs } from "@censys/platform-sdk/funcs/t
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -526,7 +550,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -562,7 +588,9 @@ import { threatHuntingCreateInvestigationJob } from "@censys/platform-sdk/funcs/
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -624,7 +652,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -650,7 +680,9 @@ import { threatHuntingGetInvestigationJob } from "@censys/platform-sdk/funcs/thr
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -702,7 +734,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -728,7 +762,9 @@ import { threatHuntingGetInvestigationJobResults } from "@censys/platform-sdk/fu
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -780,7 +816,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -804,7 +842,9 @@ import { threatHuntingGetInvestigationUsage } from "@censys/platform-sdk/funcs/t
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -854,7 +894,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -887,7 +929,9 @@ import { threatHuntingCreateTrackedScan } from "@censys/platform-sdk/funcs/threa
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -946,7 +990,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -972,7 +1018,9 @@ import { threatHuntingListThreats } from "@censys/platform-sdk/funcs/threatHunti
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1024,7 +1072,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1064,7 +1114,9 @@ import { threatHuntingValueCounts } from "@censys/platform-sdk/funcs/threatHunti
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
