@@ -103,7 +103,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -366,7 +368,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "11111111-2222-3333-4444-555555555555",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -392,7 +396,9 @@ To change the default retry strategy for a single API call, simply provide a ret
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -433,7 +439,9 @@ const sdk = new SDK({
     },
     retryConnectionErrors: false,
   },
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -469,7 +477,9 @@ import { SDK } from "@censys/platform-sdk";
 import * as errors from "@censys/platform-sdk/models/errors";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -536,7 +546,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   serverURL: "https://api.platform.censys.io",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -610,18 +622,21 @@ const sdk = new SDK({ httpClient: httpClient });
 
 ### Per-Client Security Schemes
 
-This SDK supports the following security scheme globally:
+This SDK supports the following security schemes globally:
 
-| Name                  | Type | Scheme      |
-| --------------------- | ---- | ----------- |
-| `personalAccessToken` | http | HTTP Bearer |
+| Name                  | Type   | Scheme       |
+| --------------------- | ------ | ------------ |
+| `personalAccessToken` | http   | HTTP Bearer  |
+| `serviceAccount`      | oauth2 | OAuth2 token |
 
-To authenticate with the API the `personalAccessToken` parameter must be set when initializing the SDK client instance. For example:
+You can set the security parameters through the `security` optional parameter when initializing the SDK client instance. The selected scheme will be used by default to authenticate with the API for all operations that support it. For example:
 ```typescript
 import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {

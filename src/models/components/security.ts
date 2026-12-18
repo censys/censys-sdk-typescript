@@ -5,14 +5,21 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import {
+  SchemeServiceAccount,
+  SchemeServiceAccount$Outbound,
+  SchemeServiceAccount$outboundSchema,
+} from "./schemeserviceaccount.js";
 
 export type Security = {
-  personalAccessToken: string;
+  personalAccessToken?: string | undefined;
+  serviceAccount?: SchemeServiceAccount | undefined;
 };
 
 /** @internal */
 export type Security$Outbound = {
-  PersonalAccessToken: string;
+  PersonalAccessToken?: string | undefined;
+  ServiceAccount?: SchemeServiceAccount$Outbound | undefined;
 };
 
 /** @internal */
@@ -22,10 +29,12 @@ export const Security$outboundSchema: z.ZodType<
   Security
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    personalAccessToken: z.string(),
+    personalAccessToken: z.string().optional(),
+    serviceAccount: SchemeServiceAccount$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       personalAccessToken: "PersonalAccessToken",
+      serviceAccount: "ServiceAccount",
     });
   })
 );

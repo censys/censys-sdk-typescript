@@ -129,21 +129,18 @@ async function $do(
       || "application/json;q=1, application/problem+json;q=0",
   }));
 
-  const secConfig = await extractSecurity(client._options.personalAccessToken);
-  const securityInput = secConfig == null
-    ? {}
-    : { personalAccessToken: secConfig };
+  const securityInput = await extractSecurity(client._options.security);
   const requestSecurity = resolveGlobalSecurity(securityInput);
 
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
     operationID: "v3-accountmanagement-update-org-member",
-    oAuth2Scopes: null,
+    oAuth2Scopes: ["censys.api"],
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.personalAccessToken,
+    securitySource: client._options.security,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },

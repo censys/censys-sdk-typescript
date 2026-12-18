@@ -254,6 +254,15 @@ export function resolveGlobalSecurity(
         value: security?.personalAccessToken,
       },
     ],
+    [
+      {
+        type: "oauth2:client_credentials",
+        value: {
+          clientID: security?.serviceAccount?.clientID,
+          clientSecret: security?.serviceAccount?.clientSecret,
+        },
+      },
+    ],
   ];
 
   if (allowedFields) {

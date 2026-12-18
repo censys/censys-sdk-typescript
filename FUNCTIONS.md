@@ -26,7 +26,9 @@ import { globalDataSearch } from "@censys/platform-sdk/funcs/globalDataSearch.js
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {

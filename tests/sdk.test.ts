@@ -58,7 +58,7 @@ describe("Censys SDK", () => {
   beforeEach(() => {
     sdk = new SDK({
       organizationId: orgId,
-      personalAccessToken: process.env["TOKEN"],
+      security: { personalAccessToken: process.env["TOKEN"] },
       // The test suites of all SDKs share one user, so requests can collide
       // on its concurrency limit (429). Retry with backoff.
       retryConfig: {

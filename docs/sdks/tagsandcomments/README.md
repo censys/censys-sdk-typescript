@@ -36,7 +36,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -60,7 +62,9 @@ import { tagsAndCommentsListComments } from "@censys/platform-sdk/funcs/tagsAndC
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -110,7 +114,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -139,7 +145,9 @@ import { tagsAndCommentsCreateComment } from "@censys/platform-sdk/funcs/tagsAnd
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -194,7 +202,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -220,7 +230,9 @@ import { tagsAndCommentsDeleteComment } from "@censys/platform-sdk/funcs/tagsAnd
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -272,7 +284,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -301,7 +315,9 @@ import { tagsAndCommentsUpdateComment } from "@censys/platform-sdk/funcs/tagsAnd
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -356,7 +372,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -380,7 +398,9 @@ import { tagsAndCommentsListTags } from "@censys/platform-sdk/funcs/tagsAndComme
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -430,7 +450,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -459,7 +481,9 @@ import { tagsAndCommentsCreateTag } from "@censys/platform-sdk/funcs/tagsAndComm
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -514,7 +538,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -540,7 +566,9 @@ import { tagsAndCommentsDeleteTag } from "@censys/platform-sdk/funcs/tagsAndComm
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -592,7 +620,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -618,7 +648,9 @@ import { tagsAndCommentsGetTag } from "@censys/platform-sdk/funcs/tagsAndComment
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -670,7 +702,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -697,7 +731,9 @@ import { tagsAndCommentsUpdateTag } from "@censys/platform-sdk/funcs/tagsAndComm
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -750,7 +786,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -777,7 +815,9 @@ import { tagsAndCommentsListTagAssignments } from "@censys/platform-sdk/funcs/ta
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -830,7 +870,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -859,7 +901,9 @@ import { tagsAndCommentsCreateTagAssignment } from "@censys/platform-sdk/funcs/t
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -914,7 +958,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -943,7 +989,9 @@ import { tagsAndCommentsBulkCreateTagAssignments } from "@censys/platform-sdk/fu
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -998,7 +1046,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1025,7 +1075,9 @@ import { tagsAndCommentsBulkDeleteTagAssignments } from "@censys/platform-sdk/fu
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1078,7 +1130,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1105,7 +1159,9 @@ import { tagsAndCommentsDeleteTagAssignment } from "@censys/platform-sdk/funcs/t
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1158,7 +1214,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1184,7 +1242,9 @@ import { tagsAndCommentsListTagOperations } from "@censys/platform-sdk/funcs/tag
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1236,7 +1296,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1263,7 +1325,9 @@ import { tagsAndCommentsGetTagOperation } from "@censys/platform-sdk/funcs/tagsA
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1316,7 +1380,9 @@ import { SDK } from "@censys/platform-sdk";
 
 const sdk = new SDK({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
@@ -1343,7 +1409,9 @@ import { tagsAndCommentsCancelTagOperation } from "@censys/platform-sdk/funcs/ta
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
   organizationId: "<id>",
-  personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  security: {
+    personalAccessToken: "<YOUR_BEARER_TOKEN_HERE>",
+  },
 });
 
 async function run() {
