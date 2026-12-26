@@ -1,25 +1,25 @@
 lockVersion: 2.0.0
 id: 50d8a8aa-8772-4a95-9f7b-f8e1bd905c4e
 management:
-  docChecksum: 6e89a5777590e50434a164fd4f9349a6
-  docVersion: 1.0.171
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.13.0
-  configChecksum: 9274d5d21da5814e0c7be9b534ebd04c
+  docChecksum: 9976838a7e137f756bd4cf4549b9b486
+  docVersion: 1.0.172
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.13.1
+  configChecksum: d9184387c36ed07d6f1a2b5ff6e6b861
   repoURL: https://github.com/censys/censys-sdk-typescript.git
   installationURL: https://github.com/censys/censys-sdk-typescript
   published: true
 persistentEdits:
-  generation_id: f8533472-f928-4c83-ab06-bece86a0d950
-  pristine_commit_hash: d2fe73fa9a93b66b2d483432a464187978ba4305
-  pristine_tree_hash: 128f3fbb0bb6861c35e12855be0d5acf4ee64eb3
+  generation_id: bf3d9f0e-dda8-4822-843e-581213f9eec5
+  pristine_commit_hash: 0a2afcf812085cc40853b4d0fb3aa0842a0fb383
+  pristine_tree_hash: 7537a78c34d56d1e1e274bad750a49824b5ae480
 features:
   typescript:
     acceptHeaders: 2.81.2
     additionalDependencies: 0.1.0
     constsAndDefaults: 0.1.14
-    core: 3.31.15
+    core: 3.31.16
     defaultEnabledRetries: 0.1.0
     downloadStreams: 0.1.1
     enumUnions: 0.1.0
@@ -4540,12 +4540,12 @@ trackedFiles:
     pristine_git_object: 22f3212da7f26c4c5352b919e2393cd091e63445
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:b679b19ec39a8e4087bb4cca76e2397ed5a19f4a
-    pristine_git_object: fa3fb48cf7f45d4dfa3f0ac4fa091224bb82ec1c
+    last_write_checksum: sha1:5324d6231af0553c16f0a4b4cd0f5901039df54e
+    pristine_git_object: d40024f30b3042936952e00b82fe4c89776b968d
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:1e74179819bc2daf323357c4ac20ff76f6258cac
-    pristine_git_object: 218aa9a6aadf6f95631f894760f526ae58fd0b6e
+    last_write_checksum: sha1:e73d0c8e0f665123b7dd84b5d39b9826fdb2a450
+    pristine_git_object: e01b0a1b9544f91976a2d112429aa7253d43269d
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -4872,8 +4872,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:419b4b603540ae825f536f6993d1a17485960b6b
-    pristine_git_object: b4ce96fbe3ea1a7f8fe7fb650843449b7ea5dc66
+    last_write_checksum: sha1:5851546a256d004cf56ccefe04902eae46378e50
+    pristine_git_object: e5bfa3355e2de989dec548853b4af432e1142d15
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
